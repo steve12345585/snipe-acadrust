@@ -182,7 +182,7 @@
 //! and `window` build an AC1032 drawing from parameters. `decode` reads any
 //! Arch class, and supported setters update native parameters together with
 //! cached graphics. The calling guide is
-//! [src/classes/arch/API.md](https://github.com/hakanaktt/acadrust/blob/main/src/classes/arch/API.md).
+//! [src/classes/arch/API.md](https://github.com/steve12345585/snipe-acadrust/blob/main/src/classes/arch/API.md).
 //!
 //! ## Module Overview
 //!
@@ -220,7 +220,7 @@
 //!
 //! `R/W` describes the format-level reader and writer paths. Entity
 //! availability varies by file version. See the
-//! [R11/R12 support status](https://github.com/hakanaktt/acadrust/blob/main/src/docs/ac1009_support.md)
+//! [R11/R12 support status](https://github.com/steve12345585/snipe-acadrust/blob/main/src/docs/ac1009_support.md)
 //! for confirmed AC1009 fidelity gaps. DXF export promotes R11/R12 documents to
 //! R13 or later. Compatibility results describe tested fixtures and CAD-engine
 //! audits rather than a guarantee for every possible drawing.

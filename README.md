@@ -1,6 +1,8 @@
+![Snipe Acadrust](assets/snipe-acadrust-wordmark.png)
+
 # acadrust
 
-[![CI](https://github.com/hakanaktt/acadrust/actions/workflows/ci.yml/badge.svg)](https://github.com/hakanaktt/acadrust/actions/workflows/ci.yml)
+[![CI](https://github.com/steve12345585/snipe-acadrust/actions/workflows/ci.yml/badge.svg)](https://github.com/steve12345585/snipe-acadrust/actions/workflows/ci.yml)
 [![Crates.io](https://img.shields.io/crates/v/acadrust.svg)](https://crates.io/crates/acadrust)
 [![Documentation](https://docs.rs/acadrust/badge.svg)](https://docs.rs/acadrust)
 [![License: MPL 2.0](https://img.shields.io/badge/License-MPL%202.0-brightgreen.svg)](https://opensource.org/licenses/MPL-2.0)
@@ -324,7 +326,7 @@ then fails and names it.
 If you find this project useful and want to support ongoing maintenance and new features, consider buying me a coffee or becoming a patron!
 
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Donate-yellow.svg?style=for-the-badge&logo=buy-me-a-coffee)](https://www.buymeacoffee.com/hakanak)
-[![Patreon](https://img.shields.io/badge/Patreon-Support-orange.svg?style=for-the-badge&logo=patreon)](https://www.patreon.com/hakanaktt)
+[![Donate](https://img.shields.io/badge/Donate-PayPal-blue.svg?style=for-the-badge&logo=paypal)](https://www.paypal.com/donate/?hosted_button_id=U9J63JBQHJSSA)
 
 Every contribution helps keep this project active and well-maintained. Thank you!
 

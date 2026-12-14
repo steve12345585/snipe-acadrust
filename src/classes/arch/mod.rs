@@ -8,7 +8,7 @@
 //! unchanged.
 //!
 //! The calling guide is
-//! [src/classes/arch/API.md](https://github.com/hakanaktt/acadrust/blob/main/src/classes/arch/API.md).
+//! [src/classes/arch/API.md](https://github.com/steve12345585/snipe-acadrust/blob/main/src/classes/arch/API.md).
 //!
 //! Multi-view blocks: [`mvblock::add_mv_block_def`] writes a multi-view block
 //! definition (one record per name in the drawing's `AEC_MVBLOCK_DEFS`
