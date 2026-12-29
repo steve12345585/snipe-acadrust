@@ -2,10 +2,10 @@
 //! able to name it to read the surface parameters.
 #![cfg(feature = "render")]
 
-use acadrust::render::{
+use snipe_acadrust::render::{
     CurvedSurface, DrawPath, EntityRef, Fill, LightingModel, Style,
 };
-use acadrust::types::{Handle, Vector3};
+use snipe_acadrust::types::{Handle, Vector3};
 
 fn fill_with(surface: CurvedSurface) -> Fill {
     Fill {

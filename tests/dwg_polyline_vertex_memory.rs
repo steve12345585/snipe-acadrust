@@ -9,9 +9,9 @@ use std::io::Cursor;
 use std::mem::size_of;
 use std::sync::atomic::{AtomicIsize, Ordering};
 
-use acadrust::entities::{EntityCommon, EntityType, Polyline2D, Polyline3D, Vertex2D};
-use acadrust::types::Vector3;
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::entities::{EntityCommon, EntityType, Polyline2D, Polyline3D, Vertex2D};
+use snipe_acadrust::types::Vector3;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 /// Counts the bytes currently allocated by the whole process, and the most
 /// that were allocated at once. This file holds one test, so no other test

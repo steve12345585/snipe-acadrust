@@ -1,8 +1,8 @@
 use std::io::Cursor;
 
-use acadrust::entities::EntityType;
-use acadrust::types::{DxfVersion, Handle};
-use acadrust::{CadDocument, DwgReader, DwgWriter, SemanticEntityV1, SemanticPartV1};
+use snipe_acadrust::entities::EntityType;
+use snipe_acadrust::types::{DxfVersion, Handle};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, SemanticEntityV1, SemanticPartV1};
 
 /// A drawing without an `AcadAnnotative` application id (older DWGs carry
 /// none) whose *Paper_Space ENDBLK sits on the handle a fresh document gives

@@ -6,13 +6,13 @@
 //! The reader treated both places as fixed zeros; the application's
 //! records keep the same 138-bit span with the site's data in it.
 
-use acadrust::classes::civil::AlignmentElementKind;
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::types::Vector2;
-use acadrust::DwgReader;
+use snipe_acadrust::classes::civil::AlignmentElementKind;
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::types::Vector2;
+use snipe_acadrust::DwgReader;
 
 /// The application's tutorial drawing, from `ACADRUST_CIVIL_TUTORIALS_DIR`.
-fn app_drawing(name: &str) -> Option<acadrust::CadDocument> {
+fn app_drawing(name: &str) -> Option<snipe_acadrust::CadDocument> {
     let dir = std::env::var_os("ACADRUST_CIVIL_TUTORIALS_DIR")?;
     let path = std::path::Path::new(&dir).join(name);
     if !path.exists() {
@@ -21,7 +21,7 @@ fn app_drawing(name: &str) -> Option<acadrust::CadDocument> {
     Some(DwgReader::from_file(&path).unwrap().read().unwrap())
 }
 
-fn alignments(doc: &acadrust::CadDocument) -> Vec<(u64, String, Vec<AlignmentElementKind>)> {
+fn alignments(doc: &snipe_acadrust::CadDocument) -> Vec<(u64, String, Vec<AlignmentElementKind>)> {
     let mut out = Vec::new();
     for e in doc.entities() {
         if let EntityType::Extended(x) = e {

@@ -1,9 +1,9 @@
 //! A DWG whose model or paper space block record has a damaged name: the header still names
 //! both records by handle, so their entities stay in model and paper space, on DXF output too.
 
-use acadrust::entities::{EntityType, Line};
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DwgReadOptions, DwgReader, DwgWriter, DxfWriter};
+use snipe_acadrust::entities::{EntityType, Line};
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DwgReadOptions, DwgReader, DwgWriter, DxfWriter};
 use std::io::Cursor;
 
 const LINES: usize = 200;
@@ -40,7 +40,7 @@ fn damaged(bytes: &[u8], from: &[u8], to: &[u8]) -> (Vec<u8>, usize) {
     (out, n)
 }
 
-fn read(bytes: Vec<u8>) -> acadrust::io::read::ReadOutcome {
+fn read(bytes: Vec<u8>) -> snipe_acadrust::io::read::ReadOutcome {
     DwgReader::from_stream_with_options(Cursor::new(bytes), DwgReadOptions::failsafe())
         .read_with_stats()
         .unwrap()

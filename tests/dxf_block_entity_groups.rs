@@ -4,7 +4,7 @@
 //! then a second `8 0`, plus the paper-space `67 1` after the first `8`
 //! (AutoCAD: `67` before `8`, one `8`).
 
-use acadrust::{DxfReader, DxfWriter};
+use snipe_acadrust::{DxfReader, DxfWriter};
 use std::io::Cursor;
 
 /// The fixture written by AutoCAD (see `tests/datatable/README.md`).

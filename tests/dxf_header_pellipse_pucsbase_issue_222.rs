@@ -1,9 +1,9 @@
 //! Issue 222: the DXF header reader skipped `$PELLIPSE` and `$PUCSBASE`.
 
-use acadrust::DxfReader;
+use snipe_acadrust::DxfReader;
 use std::io::Cursor;
 
-fn header(vars: &str) -> acadrust::document::HeaderVariables {
+fn header(vars: &str) -> snipe_acadrust::document::HeaderVariables {
     let text = format!(
         "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1032\n{vars}  0\nENDSEC\n  0\nEOF\n"
     );

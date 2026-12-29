@@ -13,10 +13,10 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{Circle, EntityType, Line, Text};
-use acadrust::tables::Layer;
-use acadrust::types::{Color, DxfVersion, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::entities::{Circle, EntityType, Line, Text};
+use snipe_acadrust::tables::Layer;
+use snipe_acadrust::types::{Color, DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 fn sample_document() -> CadDocument {
     let mut doc = CadDocument::with_version(DxfVersion::AC1015);

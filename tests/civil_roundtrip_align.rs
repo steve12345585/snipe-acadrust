@@ -15,14 +15,14 @@
 //!   only; the sampled chain is written by `add_surface_profile_with_chain`
 //!   (tests/civil_write_surface_profile_chains.rs).
 
-use acadrust::classes::arch::ArchEntityData;
-use acadrust::classes::civil::{
+use snipe_acadrust::classes::arch::ArchEntityData;
+use snipe_acadrust::classes::civil::{
     add_alignment, add_alignment_of_kind, add_alignment_with_best_fit_regression, add_alignment_with_curves, add_curb_return, add_curb_return_with, add_curb_return_with_profile, add_design_speeds, add_offset_alignment, add_offset_alignment_with_widenings, add_offset_profile, add_profile, add_profile_entities, add_profile_with_curves, add_station_equations, add_surface_profile, add_tin_surface, ensure_civil, display_station, AlignmentElement, AlignmentElementKind, AlignmentKind, BestFitPoint, BestFitRegression, AlignmentPiece, AlignmentType, CurbReturnCurve, CurbReturnProfile, DesignSpeed, ProfileEntity, ProfilePiece, StationEquation, VertexCurve, VerticalCurve, Widening,
 };
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::io::dwg::{DwgReader, DwgWriter};
-use acadrust::types::{DxfVersion, Handle, Vector2};
-use acadrust::CadDocument;
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::io::dwg::{DwgReader, DwgWriter};
+use snipe_acadrust::types::{DxfVersion, Handle, Vector2};
+use snipe_acadrust::CadDocument;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 static SCRATCH: AtomicUsize = AtomicUsize::new(0);
@@ -290,7 +290,7 @@ fn rt_align_curb_returns_round_trip() {
     let b = add_alignment(&mut doc, "AL2", &[v(100.0, -100.0), v(100.0, 100.0)], None).unwrap();
     let one = add_curb_return(&mut doc, "CR1", a, -10.0, b, -10.0, true, 10.0, (5.0, 5.0), None).unwrap();
     let three = add_curb_return_with(&mut doc, "CR2", a, -10.0, b, -10.0, true, CurbReturnCurve::ThreeCentered { first: (25.0, 6.0), middle: 10.0, last: (25.0, 6.0) }, (5.0, 5.0), None).unwrap();
-    let scs = add_curb_return_with(&mut doc, "CR3", a, -10.0, b, -10.0, true, CurbReturnCurve::SpiralCurveSpiral { spiral_in: 6.0, radius: 10.0, spiral_out: 6.0, shape: acadrust::classes::civil::SpiralShape::Clothoid }, (5.0, 5.0), None).unwrap();
+    let scs = add_curb_return_with(&mut doc, "CR3", a, -10.0, b, -10.0, true, CurbReturnCurve::SpiralCurveSpiral { spiral_in: 6.0, radius: 10.0, spiral_out: 6.0, shape: snipe_acadrust::classes::civil::SpiralShape::Clothoid }, (5.0, 5.0), None).unwrap();
     let back = roundtrip(&doc, "curb");
 
     // One arc: a connected alignment of line, free arc (the given radius),
@@ -319,7 +319,7 @@ fn rt_align_curb_returns_round_trip() {
     let kinds: Vec<AlignmentPiece> = r.alignment_pieces().iter().map(|p| p.0).collect();
     assert_eq!(kinds, [AlignmentPiece::Line, AlignmentPiece::Spiral, AlignmentPiece::Curve, AlignmentPiece::Spiral, AlignmentPiece::Line]);
     match (&elements[2].kind, &elements[4].kind) {
-        (AlignmentElementKind::SpiralIn { length, radius, shape: acadrust::classes::civil::SpiralShape::Clothoid, .. }, AlignmentElementKind::SpiralOut { length: out, radius: r_out, shape: acadrust::classes::civil::SpiralShape::Clothoid, .. }) => {
+        (AlignmentElementKind::SpiralIn { length, radius, shape: snipe_acadrust::classes::civil::SpiralShape::Clothoid, .. }, AlignmentElementKind::SpiralOut { length: out, radius: r_out, shape: snipe_acadrust::classes::civil::SpiralShape::Clothoid, .. }) => {
             assert_eq!((length, radius), (&6.0, &10.0));
             assert_eq!((out, r_out), (&6.0, &10.0));
         }
@@ -607,7 +607,7 @@ fn rt_align_surface_profile_round_trip() {
     let v = Vector2::new;
     let mut doc = drawing();
     let al = add_alignment(&mut doc, "AL1", &[v(0.0, 0.0), v(100.0, 0.0)], None).unwrap();
-    let pts = [(0.0, -10.0), (100.0, -10.0), (0.0, 10.0), (100.0, 10.0)].map(|(x, y)| acadrust::types::Vector3::new(x, y, 5.0));
+    let pts = [(0.0, -10.0), (100.0, -10.0), (0.0, 10.0), (100.0, 10.0)].map(|(x, y)| snipe_acadrust::types::Vector3::new(x, y, 5.0));
     let s = add_tin_surface(&mut doc, "S1", &pts, None).unwrap();
     let eg = add_surface_profile(&mut doc, al, s, "EG", 5.0, Some((10.0, 90.0)), None).unwrap();
     let back = roundtrip(&doc, "surface");
@@ -812,7 +812,7 @@ fn rt_align_transitions_over_arcs_round_trip() {
     let crossing = &piece(o.transitions[1].element).kind;
     let AlignmentElementKind::Points { points } = crossing else { panic!() };
     let (first, last) = (points[0], points[points.len() - 1]);
-    let region_piece = |region: &acadrust::classes::civil::OffsetRegion, first_point: bool| {
+    let region_piece = |region: &snipe_acadrust::classes::civil::OffsetRegion, first_point: bool| {
         let id = if first_point { region.first_element } else { region.last_element };
         match &piece(id).kind {
             AlignmentElementKind::FixedLine { start, end } => if first_point { *start } else { *end },
@@ -949,7 +949,7 @@ fn rt_align_the_oracle_fixed_arcs_rebuild_station_exact() {
         // vertices are the written lines' ends; the one curve spans the
         // segment between them (a free arc fitted between two lines that
         // do not share a vertex, or a fixed arc through its three points).
-        let lines: Vec<(acadrust::types::Vector2, acadrust::types::Vector2)> = elements
+        let lines: Vec<(snipe_acadrust::types::Vector2, snipe_acadrust::types::Vector2)> = elements
             .iter()
             .filter_map(|e| match &e.kind {
                 AlignmentElementKind::FixedLine { start, end } => Some((*start, *end)),
@@ -986,7 +986,7 @@ fn rt_align_the_oracle_fixed_arcs_rebuild_station_exact() {
                 assert_eq!(rp.y.to_bits(), op.y.to_bits(), "polyline y bit-exact");
             }
         }
-        let length = |run: &[Vec<acadrust::types::Vector2>]| -> f64 { run[0].windows(2).map(|w| w[0].distance(&w[1])).sum() };
+        let length = |run: &[Vec<snipe_acadrust::types::Vector2>]| -> f64 { run[0].windows(2).map(|w| w[0].distance(&w[1])).sum() };
         assert_eq!(length(&run).to_bits(), length(oracle_run).to_bits(), "ending station bit-exact");
     }
 }

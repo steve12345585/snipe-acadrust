@@ -5,7 +5,7 @@
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use acadrust::io::interchange::{
+use snipe_acadrust::io::interchange::{
     read_file, write_file, Format, Material, MeshData, Node, ReadOptions, Scene, TriangleGroup,
     UnitSource, UpAxis, IDENTITY,
 };

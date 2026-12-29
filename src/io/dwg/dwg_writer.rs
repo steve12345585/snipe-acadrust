@@ -10,8 +10,8 @@
 //! ## Usage
 //!
 //! ```no_run
-//! use acadrust::document::CadDocument;
-//! use acadrust::io::dwg::DwgWriter;
+//! use snipe_acadrust::document::CadDocument;
+//! use snipe_acadrust::io::dwg::DwgWriter;
 //!
 //! let doc = CadDocument::new();
 //! DwgWriter::write_to_file("output.dwg", &doc).unwrap();

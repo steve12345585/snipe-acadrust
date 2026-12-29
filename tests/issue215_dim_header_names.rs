@@ -4,9 +4,9 @@
 
 use std::io::Cursor;
 
-use acadrust::tables::{LineType, TextStyle};
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, TableEntry};
+use snipe_acadrust::tables::{LineType, TextStyle};
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, TableEntry};
 
 /// A drawing that defines the styles the dimension header names, the way a
 /// file that uses them does.
@@ -165,10 +165,10 @@ fn a_name_only_header_resolves_to_the_named_entries_in_a_dwg() {
         source.header.dim_linetype_name = "BATTING".into();
         source.header.dim_linetype1_name = "TRACKS".into();
         source.header.dim_linetype2_name = "HIDDEN2".into();
-        source.header.dim_text_style_handle = acadrust::types::Handle::NULL;
-        source.header.dim_linetype_handle = acadrust::types::Handle::NULL;
-        source.header.dim_linetype1_handle = acadrust::types::Handle::NULL;
-        source.header.dim_linetype2_handle = acadrust::types::Handle::NULL;
+        source.header.dim_text_style_handle = snipe_acadrust::types::Handle::NULL;
+        source.header.dim_linetype_handle = snipe_acadrust::types::Handle::NULL;
+        source.header.dim_linetype1_handle = snipe_acadrust::types::Handle::NULL;
+        source.header.dim_linetype2_handle = snipe_acadrust::types::Handle::NULL;
 
         let written = DwgWriter::write_to_vec(&source).expect("write dwg");
         assert_names(&read_dwg(written), version, "dwg from names");

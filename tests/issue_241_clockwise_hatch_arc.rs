@@ -6,15 +6,15 @@
 //! Hatch explosion (`flatten` and `explode`) must respect the stored angle convention
 //! so that clockwise circular and elliptic edges evaluate on the correct side of the circle/ellipse.
 
-use acadrust::document::CadDocument;
-use acadrust::entities::hatch::{
+use snipe_acadrust::document::CadDocument;
+use snipe_acadrust::entities::hatch::{
     BoundaryEdge, BoundaryPath, BoundaryPathFlags, CircularArcEdge, EllipticArcEdge,
     HatchPattern, HatchPatternLine, HatchPatternType, LineEdge,
 };
-use acadrust::entities::{EntityType, Hatch};
-use acadrust::io::dwg::{DwgReader, DwgWriter};
-use acadrust::io::dxf::{DxfReader, DxfWriter};
-use acadrust::types::{DxfVersion, Vector2};
+use snipe_acadrust::entities::{EntityType, Hatch};
+use snipe_acadrust::io::dwg::{DwgReader, DwgWriter};
+use snipe_acadrust::io::dxf::{DxfReader, DxfWriter};
+use snipe_acadrust::types::{DxfVersion, Vector2};
 use std::f64::consts::{FRAC_PI_2, PI};
 use std::io::Cursor;
 

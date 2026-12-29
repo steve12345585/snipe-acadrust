@@ -3,10 +3,10 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{AttributeEntity, EntityType, Insert};
-use acadrust::tables::BlockRecord;
-use acadrust::types::{Handle, Vector3};
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::entities::{AttributeEntity, EntityType, Insert};
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::types::{Handle, Vector3};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 
 fn drawing() -> (CadDocument, Handle, Handle) {
     let mut doc = CadDocument::new();

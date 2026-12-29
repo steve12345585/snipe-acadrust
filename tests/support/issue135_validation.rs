@@ -2,10 +2,10 @@ use std::collections::BTreeMap;
 use std::error::Error;
 use std::path::Path;
 
-use acadrust::objects::{
+use snipe_acadrust::objects::{
     Assoc2dConstraintGroup, AssocConstraintNodeData, AssociativeData, ObjectType,
 };
-use acadrust::{CadDocument, DwgReader, DxfReader, Handle, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DxfReader, Handle, Vector3};
 
 pub type ValidationResult<T> = Result<T, Box<dyn Error>>;
 pub type ConstraintGroups = BTreeMap<Handle, Assoc2dConstraintGroup>;

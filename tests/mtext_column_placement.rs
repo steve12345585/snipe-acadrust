@@ -9,9 +9,9 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{EntityType, MText};
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::entities::{EntityType, MText};
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 
 fn document(version: DxfVersion, rotation: f64) -> CadDocument {
     let mut m = MText::with_value("two\nlines", Vector3::new(1.0, 2.0, 0.0));

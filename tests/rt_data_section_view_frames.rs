@@ -10,10 +10,10 @@
 //! old grammar) and one zero-gap view of Sections-Data-Band.dwg (the form
 //! the old grammar already admitted, pinned so it stays admitted).
 
-use acadrust::classes::arch::{ArchEntityData, ArchKind};
-use acadrust::classes::civil::SectionViewFrame;
-use acadrust::types::{DxfVersion, Handle};
-use acadrust::{DwgReader, document::CadDocument, entities::EntityType, entities::ExtendedEntityData};
+use snipe_acadrust::classes::arch::{ArchEntityData, ArchKind};
+use snipe_acadrust::classes::civil::SectionViewFrame;
+use snipe_acadrust::types::{DxfVersion, Handle};
+use snipe_acadrust::{DwgReader, document::CadDocument, entities::EntityType, entities::ExtendedEntityData};
 
 /// Sections-Project-Objects.dwg view 0x69af (the keyed class head, `BL 5`
 /// with two keys), entity type code 1032, handle bits 360.
@@ -196,7 +196,7 @@ fn the_keyed_head_view_s_frame_reads() {
     assert_eq!(
         r.section_view_frame(),
         Some(SectionViewFrame {
-            origin: acadrust::types::Vector2::new(7962.002992327289, 2753.4147138894978),
+            origin: snipe_acadrust::types::Vector2::new(7962.002992327289, 2753.4147138894978),
             offset_min: -300.0,
             offset_max: 300.0,
             elevation_min: 580.0,
@@ -213,7 +213,7 @@ fn the_plain_head_view_s_frame_reads() {
     assert_eq!(
         r.section_view_frame(),
         Some(SectionViewFrame {
-            origin: acadrust::types::Vector2::new(9072.002992327289, 2753.4147138894978),
+            origin: snipe_acadrust::types::Vector2::new(9072.002992327289, 2753.4147138894978),
             offset_min: -300.0,
             offset_max: 300.0,
             elevation_min: 590.0,
@@ -231,7 +231,7 @@ fn the_zero_gap_data_band_view_s_frame_still_reads() {
     assert_eq!(
         r.section_view_frame(),
         Some(SectionViewFrame {
-            origin: acadrust::types::Vector2::new(9245.300531839797, 3583.6190928055576),
+            origin: snipe_acadrust::types::Vector2::new(9245.300531839797, 3583.6190928055576),
             offset_min: -150.0,
             offset_max: 150.0,
             elevation_min: 600.0,

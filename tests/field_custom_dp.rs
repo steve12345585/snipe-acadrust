@@ -1,8 +1,8 @@
 //! `%<\AcVar CustomDP.<Name>>%`: AutoCAD's field code for a custom drawing
 //! property resolves to the stored value verbatim.
 
-use acadrust::fields::{self, FieldContext};
-use acadrust::CadDocument;
+use snipe_acadrust::fields::{self, FieldContext};
+use snipe_acadrust::CadDocument;
 
 struct Context;
 

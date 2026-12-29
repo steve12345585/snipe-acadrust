@@ -3,10 +3,10 @@
 //! page can hold, but a `\U+XXXX` the file does contain for one is decoded all
 //! the same, in a DXF as in a DWG: AutoCAD 2027 does so (#260).
 
-use acadrust::entities::{EntityType, Text};
-use acadrust::io::dxf::{DxfReader, DxfWriter};
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::entities::{EntityType, Text};
+use snipe_acadrust::io::dxf::{DxfReader, DxfWriter};
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 use std::io::Cursor;
 
 fn doc_with(text: &str, page: &str, version: DxfVersion) -> CadDocument {

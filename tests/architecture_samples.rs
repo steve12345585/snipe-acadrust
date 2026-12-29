@@ -1,11 +1,11 @@
 //! Optional checks against local ACAD Arch project drawings.
 //! Run with `--ignored` after supplying the named fixtures.
 
-use acadrust::classes::arch::{is_architecture_name, reshape_rectangle, ArchKind};
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::objects::ObjectType;
-use acadrust::types::Vector3;
-use acadrust::{DwgReader, DwgWriter};
+use snipe_acadrust::classes::arch::{is_architecture_name, reshape_rectangle, ArchKind};
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::objects::ObjectType;
+use snipe_acadrust::types::Vector3;
+use snipe_acadrust::{DwgReader, DwgWriter};
 
 const SHELL: &str = r"C:\Users\Hakan\Documents\Autodesk\My Projects\Sample Project 2027\Constructs\Architectural\Shell\01 Masonry Shell.dwg";
 

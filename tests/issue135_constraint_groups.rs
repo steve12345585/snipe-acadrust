@@ -1,4 +1,4 @@
-use acadrust::io::dwg::{
+use snipe_acadrust::io::dwg::{
     dwg_stream_readers::{
         bit_reader::DwgBitReader, merged_reader::DwgMergedReader,
         object_reader::associative::read_associative_data,
@@ -6,8 +6,8 @@ use acadrust::io::dwg::{
     dwg_stream_writers::bit_writer::DwgBitWriter,
     DwgVersion,
 };
-use acadrust::objects::{AssocConstraintNodeData, AssociativeData};
-use acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::objects::{AssocConstraintNodeData, AssociativeData};
+use snipe_acadrust::types::{DxfVersion, Vector3};
 
 fn group_stream(
     dxf: DxfVersion,

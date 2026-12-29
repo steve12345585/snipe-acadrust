@@ -1,5 +1,5 @@
 //! Bounded diagnostic cases for independent FileDepList reader qualification.
-use acadrust::{document::FileDependency, types::DxfVersion, CadDocument, DwgWriter};
+use snipe_acadrust::{document::FileDependency, types::DxfVersion, CadDocument, DwgWriter};
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let dir = std::path::PathBuf::from(std::env::args().nth(1).ok_or("output directory required")?);
     std::fs::create_dir_all(&dir)?;

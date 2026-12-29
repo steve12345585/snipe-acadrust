@@ -9,8 +9,8 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{AttachmentPoint, EntityType, MText};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader};
+use snipe_acadrust::entities::{AttachmentPoint, EntityType, MText};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader};
 
 /// Build a DXF containing an MTEXT entity with the specified entity group 71
 /// and optional embedded object group 70 and column layout.

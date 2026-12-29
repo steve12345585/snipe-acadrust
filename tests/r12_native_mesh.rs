@@ -1,6 +1,6 @@
 use std::{fs, io::Cursor, path::PathBuf};
 
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfVersion, EntityType, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfVersion, EntityType, Vector3};
 
 #[derive(Debug, PartialEq)]
 struct NativeGeometry {

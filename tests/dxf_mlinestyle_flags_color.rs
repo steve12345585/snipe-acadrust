@@ -3,9 +3,9 @@
 
 use std::io::Cursor;
 
-use acadrust::objects::{MLineStyle, MLineStyleElement, ObjectType};
-use acadrust::types::{Color, DxfVersion, Handle};
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::objects::{MLineStyle, MLineStyleElement, ObjectType};
+use snipe_acadrust::types::{Color, DxfVersion, Handle};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 
 fn drawing(version: DxfVersion) -> (CadDocument, Handle) {
     let mut doc = CadDocument::with_version(version);

@@ -1,6 +1,6 @@
 use std::io::Cursor;
 
-use acadrust::{
+use snipe_acadrust::{
     objects::{Dictionary, ObjectType},
     CadDocument, DxfReader, DxfWriter, Handle,
 };

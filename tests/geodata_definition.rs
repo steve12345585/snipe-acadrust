@@ -8,9 +8,9 @@
 
 use std::io::Cursor;
 
-use acadrust::objects::{GeoData, ObjectType};
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::objects::{GeoData, ObjectType};
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 
 const GEO_KEY: &str = "ACAD_GEOGRAPHICDATA";
 /// The longest string AutoCAD reads in one DXF group (R2007 and later).

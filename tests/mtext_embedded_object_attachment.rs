@@ -7,9 +7,9 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{AttachmentPoint, EntityType, MText};
-use acadrust::types::Vector3;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfVersion, DxfWriter};
+use snipe_acadrust::entities::{AttachmentPoint, EntityType, MText};
+use snipe_acadrust::types::Vector3;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfVersion, DxfWriter};
 
 /// An AC1032 DXF whose only MTEXT has dynamic columns, group 71 = 5 and an
 /// embedded object with group 70 = `embedded_attachment`.

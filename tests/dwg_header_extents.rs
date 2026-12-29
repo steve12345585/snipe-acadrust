@@ -5,9 +5,9 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{EntityType, Line, XLine};
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::entities::{EntityType, Line, XLine};
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 fn drawing(version: DxfVersion) -> CadDocument {
     let mut doc = CadDocument::with_version(version);

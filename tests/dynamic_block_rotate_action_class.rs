@@ -7,7 +7,7 @@
 //! entry of the default table, so every DWG written by the library declared
 //! BLOCKROTATEACTION under the marker's name, whatever the source file said.
 
-use acadrust::{
+use snipe_acadrust::{
     objects::{
         BlockActionWithBasePoint, BlockBasePointAction, BlockConnection, DynamicBlockData,
         DynamicBlockObject, ObjectType,

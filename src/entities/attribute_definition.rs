@@ -171,8 +171,8 @@ impl MTextFlag {
 ///
 /// # Example
 /// ```ignore
-/// use acadrust::entities::AttributeDefinition;
-/// use acadrust::types::Vector3;
+/// use snipe_acadrust::entities::AttributeDefinition;
+/// use snipe_acadrust::types::Vector3;
 ///
 /// let mut attdef = AttributeDefinition::new(
 ///     "PART_NUMBER".to_string(),

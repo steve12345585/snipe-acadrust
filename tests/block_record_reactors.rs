@@ -2,12 +2,12 @@
 //! from its anonymous blocks) can be set through the public API and survive
 //! DXF and DWG.
 
-use acadrust::tables::BlockRecord;
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 use std::io::Cursor;
 
-fn with_reactor() -> (CadDocument, acadrust::Handle) {
+fn with_reactor() -> (CadDocument, snipe_acadrust::Handle) {
     let mut doc = CadDocument::with_version(DxfVersion::AC1032);
     let mut record = BlockRecord::new("*U1");
     record.handle = doc.allocate_handle();
@@ -21,7 +21,7 @@ fn with_reactor() -> (CadDocument, acadrust::Handle) {
     (doc, reactor)
 }
 
-fn check(read: &CadDocument, reactor: acadrust::Handle, what: &str) {
+fn check(read: &CadDocument, reactor: snipe_acadrust::Handle, what: &str) {
     let record = read.block_records.get("*U1").expect("block record");
     assert_eq!(read.object_reactors(record.handle), &[reactor], "{what}");
 }

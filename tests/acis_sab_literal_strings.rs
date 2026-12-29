@@ -2,9 +2,9 @@
 //! in SAB (tag 0x12). In SAT those are the record's own fields, not a counted
 //! string: `transform $-1 -1 1 0 0 0 ... no_shear #`.
 
-use acadrust::entities::acis::{SabReader, SabWriter, SatDocument, SatToken};
-use acadrust::entities::{AcisData, EntityType, Region};
-use acadrust::{CadDocument, DxfVersion, DxfWriter};
+use snipe_acadrust::entities::acis::{SabReader, SabWriter, SatDocument, SatToken};
+use snipe_acadrust::entities::{AcisData, EntityType, Region};
+use snipe_acadrust::{CadDocument, DxfVersion, DxfWriter};
 
 const TRANSFORM_FIELDS: &str =
     "1 0 0 0 1 0 0 0 1 -780398.97062141041 57711.560415780958 0 1 no_rotate no_reflect no_shear ";

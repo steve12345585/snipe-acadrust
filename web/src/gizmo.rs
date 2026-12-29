@@ -6,7 +6,7 @@
 
 use std::cmp::Ordering;
 
-use acadrust::Vector3;
+use snipe_acadrust::Vector3;
 use wasm_bindgen::prelude::*;
 use wasm_bindgen::JsCast;
 use web_sys::{CanvasRenderingContext2d, HtmlCanvasElement};

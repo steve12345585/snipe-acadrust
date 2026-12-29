@@ -7,10 +7,10 @@
 //! root dictionary as its `{ACAD_XDICTIONARY`. Strict readers reject such a
 //! file; a Leica field controller refuses to list its layers.
 
-use acadrust::entities::{EntityType, Line};
-use acadrust::tables::{AppId, Layer};
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::entities::{EntityType, Line};
+use snipe_acadrust::tables::{AppId, Layer};
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 use std::io::Cursor;
 
 fn read_dxf(bytes: &[u8]) -> CadDocument {

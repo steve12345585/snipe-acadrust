@@ -5,9 +5,9 @@
 //! every non-ASCII byte then written as its `\U+XXXX` escape; AutoCAD opens
 //! them with the layer `Électricité` current and the text `Cote 94°`.
 
-use acadrust::entities::{EntityType, Text};
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::entities::{EntityType, Text};
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 use std::io::Cursor;
 
 fn fixture(name: &str) -> std::path::PathBuf {

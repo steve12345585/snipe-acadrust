@@ -1,10 +1,10 @@
 use std::io::Cursor;
 
-use acadrust::entities::polygon_mesh::{PolygonMesh, PolygonMeshVertex};
-use acadrust::entities::EntityType;
-use acadrust::tables::Layer;
-use acadrust::types::{Color, LineWeight};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, Handle, Vector3};
+use snipe_acadrust::entities::polygon_mesh::{PolygonMesh, PolygonMeshVertex};
+use snipe_acadrust::entities::EntityType;
+use snipe_acadrust::tables::Layer;
+use snipe_acadrust::types::{Color, LineWeight};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, Handle, Vector3};
 
 fn roundtrip(version: DxfVersion) -> PolygonMesh {
     let mut doc = CadDocument::with_version(version);

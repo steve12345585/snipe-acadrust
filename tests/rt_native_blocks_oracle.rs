@@ -6,9 +6,9 @@
 //! Oracle: Sections-Project-Objects.dwg — 64 block records, 19 inserts in
 //! model space, 659 member entities.
 
-use acadrust::entities::EntityType;
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::entities::EntityType;
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 fn oracle() -> Option<CadDocument> {
     let dir = std::env::var_os("ACADRUST_CIVIL_TUTORIALS_DIR")?;
@@ -136,7 +136,7 @@ fn the_aec_mv_block_records_survive_the_same_save() {
             .entities()
             .filter_map(|e| match e {
                 EntityType::Extended(x) => match &x.data {
-                    acadrust::entities::ExtendedEntityData::Arch(a)
+                    snipe_acadrust::entities::ExtendedEntityData::Arch(a)
                         if a.dxf_name == "AEC_MVBLOCK_REF" =>
                     {
                         Some((x.common.handle.value(), a.raw_dwg_data.clone().unwrap_or_default()))
@@ -162,7 +162,7 @@ fn the_aec_mv_block_records_survive_the_same_save() {
         doc.objects
             .values()
             .find_map(|o| match o {
-                acadrust::objects::ObjectType::Arch(a) if a.dxf_name == "AEC_MVBLOCK_DEF" => {
+                snipe_acadrust::objects::ObjectType::Arch(a) if a.dxf_name == "AEC_MVBLOCK_DEF" => {
                     a.raw_dwg_data.clone()
                 }
                 _ => None,

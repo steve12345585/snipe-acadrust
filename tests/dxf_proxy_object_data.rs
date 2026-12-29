@@ -7,7 +7,7 @@
 //! only binary data (none here) and let the data groups' own 70/90 overwrite
 //! the header; the writer then wrote `162 0 / 161 0 / 94 0` after `70 1`.
 
-use acadrust::{DxfReader, DxfWriter};
+use snipe_acadrust::{DxfReader, DxfWriter};
 use std::io::Cursor;
 
 /// The fixture written by AutoCAD (see `tests/datatable/README.md`).
@@ -125,9 +125,9 @@ fn binary_proxy_objects_are_written_with_dwg_data_format() {
     // A DWG read can carry `from_dxf` (the object's original data format
     // was DXF) together with binary data. In a DXF file binary data after
     // `70 1` makes AutoCAD discard the drawing; AutoCAD itself writes `70 0`.
-    use acadrust::objects::{ObjectType, ProxyObject, ProxyPayload};
-    use acadrust::types::DxfVersion;
-    use acadrust::CadDocument;
+    use snipe_acadrust::objects::{ObjectType, ProxyObject, ProxyPayload};
+    use snipe_acadrust::types::DxfVersion;
+    use snipe_acadrust::CadDocument;
     let mut doc = CadDocument::with_version(DxfVersion::AC1032);
     let handle = doc.allocate_handle();
     let object = ProxyObject {
@@ -162,11 +162,11 @@ fn decode_hex(value: &str) -> Vec<u8> {
 }
 
 fn written_proxy_groups(
-    object: acadrust::objects::ProxyObject,
-    version: acadrust::types::DxfVersion,
+    object: snipe_acadrust::objects::ProxyObject,
+    version: snipe_acadrust::types::DxfVersion,
 ) -> Vec<(i32, String)> {
-    use acadrust::objects::ObjectType;
-    use acadrust::CadDocument;
+    use snipe_acadrust::objects::ObjectType;
+    use snipe_acadrust::CadDocument;
     let mut document = CadDocument::with_version(version);
     let handle = object.handle;
     document
@@ -190,8 +190,8 @@ fn dwg_dxf_format_proxy_object_is_decoded_into_dxf_groups() {
     // ODA writes these exact streams for the McDbContainer2 proxy 9FCBC of
     // dwg__120272: BL 499, BL 543, BS 100, BS 0 in the main stream and
     // BS 14 + UTF-16LE "McDbContainer2" in the string stream.
-    use acadrust::objects::{ProxyObject, ProxyPayload};
-    use acadrust::types::{DxfVersion, Handle};
+    use snipe_acadrust::objects::{ProxyObject, ProxyPayload};
+    use snipe_acadrust::types::{DxfVersion, Handle};
     let object = ProxyObject {
         handle: Handle::from(0x9FCBC),
         proxy_id: 499,
@@ -221,10 +221,10 @@ fn dwg_dxf_format_proxy_object_decodes_every_group_value_type() {
     // Synthetic McDbContainer2 DXF -> DWG -> DXF through ODA. Every value
     // below round-trips there; 330 consumes the handle stream and 1005 is a
     // string in the text stream. The streams end exactly after BS 0.
-    use acadrust::objects::{
+    use snipe_acadrust::objects::{
         ProxyObject, ProxyObjectReference, ProxyPayload, ProxyReferenceKind,
     };
-    use acadrust::types::{DxfVersion, Handle};
+    use snipe_acadrust::types::{DxfVersion, Handle};
     let object = ProxyObject {
         handle: Handle::from(0x9FCBC),
         proxy_id: 499,

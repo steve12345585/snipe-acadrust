@@ -3,10 +3,10 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::acis::primitives::build_box;
-use acadrust::entities::solid3d::{AcisData, Body, Region, Solid3D};
-use acadrust::entities::surface::{Surface, SurfaceKind};
-use acadrust::{CadDocument, DxfReader, DxfVersion, DxfWriter, EntityType, Handle};
+use snipe_acadrust::entities::acis::primitives::build_box;
+use snipe_acadrust::entities::solid3d::{AcisData, Body, Region, Solid3D};
+use snipe_acadrust::entities::surface::{Surface, SurfaceKind};
+use snipe_acadrust::{CadDocument, DxfReader, DxfVersion, DxfWriter, EntityType, Handle};
 
 const VERSIONS: [DxfVersion; 3] = [DxfVersion::AC1015, DxfVersion::AC1024, DxfVersion::AC1027];
 

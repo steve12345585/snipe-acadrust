@@ -4,10 +4,10 @@
 //! 424 bytes and stops three bits after the four trailing BitShorts, so the two BitLongs and the
 //! bit that AutoCAD writes after them are missing. The reader failed the whole file with
 //! "Truncated DWG stream at bit 3389".
-use acadrust::{CadDocument, DwgReader, DxfVersion, EntityType};
+use snipe_acadrust::{CadDocument, DwgReader, DxfVersion, EntityType};
 use std::io::Cursor;
 
-fn read() -> Result<CadDocument, acadrust::DxfError> {
+fn read() -> Result<CadDocument, snipe_acadrust::DxfError> {
     let bytes = include_bytes!("r2004_short_header_trailer.dwg").to_vec();
     DwgReader::from_stream(Cursor::new(bytes)).read()
 }

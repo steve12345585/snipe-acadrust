@@ -3,10 +3,10 @@
 //! does contain is the text itself. Only the double-byte `\M+` escapes are
 //! transport there.
 
-use acadrust::entities::{EntityType, Text};
-use acadrust::io::dxf::{DxfReader, DxfWriter};
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::entities::{EntityType, Text};
+use snipe_acadrust::io::dxf::{DxfReader, DxfWriter};
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 use std::io::Cursor;
 
 const LATE: [DxfVersion; 2] = [DxfVersion::AC1021, DxfVersion::AC1032];

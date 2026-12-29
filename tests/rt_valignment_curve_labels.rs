@@ -8,8 +8,8 @@
 //! `AECC_VALIGNMENT_*_LABEL_GROUP` record across its drawings.
 //! Runs when `ACADRUST_CIVIL_TUTORIALS_DIR` is set.
 
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::DwgReader;
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::DwgReader;
 
 #[test]
 fn corpus_valignment_label_groups_round_trip() {

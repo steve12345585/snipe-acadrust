@@ -1,9 +1,9 @@
 use std::io::Cursor;
 
-use acadrust::entities::{AttributeDefinition, AttributeEntity, Circle, EntityType, Insert};
-use acadrust::tables::BlockRecord;
-use acadrust::types::{DxfVersion, Handle, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::entities::{AttributeDefinition, AttributeEntity, Circle, EntityType, Insert};
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::types::{DxfVersion, Handle, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 const VERSIONS: [DxfVersion; 4] = [
     DxfVersion::AC1015,

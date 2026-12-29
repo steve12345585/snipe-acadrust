@@ -3,13 +3,13 @@
 //! viewports clip away.
 #![cfg(feature = "render")]
 
-use acadrust::entities::{
+use snipe_acadrust::entities::{
     BoundaryEdge, BoundaryPath, EntityType, Hatch, HatchPattern, HatchPatternLine, Line, LineEdge,
     Viewport,
 };
-use acadrust::render::{compile, CompileOptions, DisplaySpace, Scene, VERTEX_BUDGET_EXCEEDED};
-use acadrust::types::{Vector2, Vector3};
-use acadrust::CadDocument;
+use snipe_acadrust::render::{compile, CompileOptions, DisplaySpace, Scene, VERTEX_BUDGET_EXCEEDED};
+use snipe_acadrust::types::{Vector2, Vector3};
+use snipe_acadrust::CadDocument;
 
 fn vertices(scene: &Scene) -> usize {
     scene.strokes.iter().map(|s| s.points.len()).sum::<usize>()

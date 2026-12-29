@@ -12,13 +12,13 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::acis::{SabReader, SatDocument};
-use acadrust::entities::solid3d::AcisData;
-use acadrust::entities::surface::{Surface, SurfaceKind};
-use acadrust::entities::{Body, EntityType, Region, Solid3D};
-use acadrust::io::dwg::dwg_stream_readers::object_reader::DwgObjectReader;
-use acadrust::io::dwg::dwg_stream_writers::object_writer::DwgObjectWriter;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, Handle};
+use snipe_acadrust::entities::acis::{SabReader, SatDocument};
+use snipe_acadrust::entities::solid3d::AcisData;
+use snipe_acadrust::entities::surface::{Surface, SurfaceKind};
+use snipe_acadrust::entities::{Body, EntityType, Region, Solid3D};
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::DwgObjectReader;
+use snipe_acadrust::io::dwg::dwg_stream_writers::object_writer::DwgObjectWriter;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, Handle};
 
 /// Versions that store the modeler body in the entity record.
 const INLINE: [DxfVersion; 5] = [

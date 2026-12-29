@@ -9,7 +9,7 @@
 //! dropping the entity's data. ACAD_PROXY_OBJECT already keeps its groups
 //! (ProxyObject::dxf_data); entities need the same.
 
-use acadrust::{DxfReader, DxfWriter};
+use snipe_acadrust::{DxfReader, DxfWriter};
 use std::io::Cursor;
 
 /// The fixture written by AutoCAD (see `tests/datatable/README.md`).
@@ -146,12 +146,12 @@ fn binary_proxy_entities_are_written_with_dwg_data_format() {
     // was DXF) together with binary data. In a DXF file binary data after
     // `70 1` makes AutoCAD discard the drawing; AutoCAD itself writes
     // `70 0`.
-    use acadrust::entities::{
+    use snipe_acadrust::entities::{
         EntityCommon, EntityType, ExtendedEntity, ExtendedEntityData, ProxyEntityData,
     };
-    use acadrust::objects::ProxyPayload;
-    use acadrust::types::DxfVersion;
-    use acadrust::CadDocument;
+    use snipe_acadrust::objects::ProxyPayload;
+    use snipe_acadrust::types::DxfVersion;
+    use snipe_acadrust::CadDocument;
     let mut doc = CadDocument::with_version(DxfVersion::AC1032);
     let entity = ExtendedEntity {
         common: EntityCommon::new(),

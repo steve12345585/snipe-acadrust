@@ -5,10 +5,10 @@
 //! model-space mode (2) inside the block's list. This crate's reader places
 //! entities by the list and does not notice; a reader that goes by the mode
 //! drops the entity from the block.
-use acadrust::entities::{Circle, Insert, Line, MText};
-use acadrust::tables::BlockRecord;
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, EntityType, Handle};
+use snipe_acadrust::entities::{Circle, Insert, Line, MText};
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, EntityType, Handle};
 use std::io::Cursor;
 
 /// An empty block record `name`, with handles for its BLOCK and ENDBLK.

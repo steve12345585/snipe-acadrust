@@ -3,10 +3,10 @@
 //! font instead of pointing at a path.
 #![cfg(feature = "render")]
 
-use acadrust::entities::{EntityType, Text};
-use acadrust::render::{compile, glyph_run_strokes, CompileOptions};
-use acadrust::types::Vector3;
-use acadrust::CadDocument;
+use snipe_acadrust::entities::{EntityType, Text};
+use snipe_acadrust::render::{compile, glyph_run_strokes, CompileOptions};
+use snipe_acadrust::types::Vector3;
+use snipe_acadrust::CadDocument;
 
 const FONT: &[u8] = include_bytes!("data/acadrust-test.ttf");
 

@@ -6,10 +6,10 @@
 //! written from a named-plot-style DXF (`$PSTYLEMODE 0`) loses every plot
 //! style assignment, although the ACDBPLACEHOLDER objects are kept.
 
-use acadrust::entities::EntityType;
-use acadrust::objects::ObjectType;
-use acadrust::types::Handle;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::entities::EntityType;
+use snipe_acadrust::objects::ObjectType;
+use snipe_acadrust::types::Handle;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 use std::io::Cursor;
 
 /// Root dictionary C, ACAD_PLOTSTYLENAME dictionary E with placeholders

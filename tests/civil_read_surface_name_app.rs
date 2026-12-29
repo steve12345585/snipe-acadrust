@@ -7,11 +7,11 @@
 //! name, the definitions' names, the surface's name, its description.
 //! This crate's records keep the name right after the definitions' texts.
 
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::DwgReader;
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::DwgReader;
 
 /// The application's tutorial drawing, from `ACADRUST_CIVIL_TUTORIALS_DIR`.
-fn app_drawing(name: &str) -> Option<acadrust::CadDocument> {
+fn app_drawing(name: &str) -> Option<snipe_acadrust::CadDocument> {
     let dir = std::env::var_os("ACADRUST_CIVIL_TUTORIALS_DIR")?;
     let path = std::path::Path::new(&dir).join(name);
     if !path.exists() {
@@ -20,7 +20,7 @@ fn app_drawing(name: &str) -> Option<acadrust::CadDocument> {
     Some(DwgReader::from_file(&path).unwrap().read().unwrap())
 }
 
-fn surface_names(doc: &acadrust::CadDocument) -> Vec<Option<String>> {
+fn surface_names(doc: &snipe_acadrust::CadDocument) -> Vec<Option<String>> {
     let mut out = Vec::new();
     for e in doc.entities() {
         if let EntityType::Extended(x) = e {

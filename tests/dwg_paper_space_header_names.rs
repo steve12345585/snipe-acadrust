@@ -1,13 +1,13 @@
 use std::collections::BTreeMap;
 use std::io::Cursor;
 
-use acadrust::entities::Line;
-use acadrust::io::dwg::dwg_stream_readers::{
+use snipe_acadrust::entities::Line;
+use snipe_acadrust::io::dwg::dwg_stream_readers::{
     handle_reader::read_handles,
     object_reader::{tables, DwgObjectReader},
 };
-use acadrust::io::dwg::dwg_version::DwgVersion;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, EntityType, Handle, Vector3};
+use snipe_acadrust::io::dwg::dwg_version::DwgVersion;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, EntityType, Handle, Vector3};
 
 fn paper_names(doc: &CadDocument) -> BTreeMap<Handle, String> {
     doc.block_records

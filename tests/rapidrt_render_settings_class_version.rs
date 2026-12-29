@@ -11,14 +11,14 @@
 
 use std::io::Cursor;
 
-use acadrust::classes::DxfClass;
-use acadrust::io::dwg::dwg_stream_readers::object_reader::class_object::read_class_object_data;
-use acadrust::io::dwg::dwg_stream_readers::object_reader::DwgObjectReader;
-use acadrust::io::dwg::dwg_stream_writers::object_writer::DwgObjectWriter;
-use acadrust::objects::{
+use snipe_acadrust::classes::DxfClass;
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::class_object::read_class_object_data;
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::DwgObjectReader;
+use snipe_acadrust::io::dwg::dwg_stream_writers::object_writer::DwgObjectWriter;
+use snipe_acadrust::objects::{
     ClassObject, ClassObjectData, ObjectType, RapidRtRenderSettings, RenderSettings,
 };
-use acadrust::{CadDocument, DxfReader, DxfVersion, DxfWriter, Handle};
+use snipe_acadrust::{CadDocument, DxfReader, DxfVersion, DxfWriter, Handle};
 
 /// The class version AutoCAD and the reference application store.
 const CLASS_VERSION: i32 = 2;

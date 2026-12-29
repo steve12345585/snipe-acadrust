@@ -3,11 +3,11 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{EntityType, Line};
-use acadrust::tables::AppId;
-use acadrust::types::Vector3;
-use acadrust::xdata::{ExtendedDataRecord, XDataValue};
-use acadrust::{CadDocument, DxfReader, DxfWriter, Handle};
+use snipe_acadrust::entities::{EntityType, Line};
+use snipe_acadrust::tables::AppId;
+use snipe_acadrust::types::Vector3;
+use snipe_acadrust::xdata::{ExtendedDataRecord, XDataValue};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter, Handle};
 
 const APP: &str = "SURVEY_APP";
 

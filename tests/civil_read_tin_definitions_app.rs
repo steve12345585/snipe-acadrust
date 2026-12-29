@@ -13,12 +13,12 @@
 //! previous definition's name (`Surface-3.dwg`'s boundary read
 //! "XGND-Breakline" where Civil 3D names it "XGND-Boundary").
 
-use acadrust::classes::civil::{TinBoundaryType, TinOperation};
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::DwgReader;
+use snipe_acadrust::classes::civil::{TinBoundaryType, TinOperation};
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::DwgReader;
 
 /// The application's tutorial drawing, from `ACADRUST_CIVIL_TUTORIALS_DIR`.
-fn app_drawing(name: &str) -> Option<acadrust::CadDocument> {
+fn app_drawing(name: &str) -> Option<snipe_acadrust::CadDocument> {
     let dir = std::env::var_os("ACADRUST_CIVIL_TUTORIALS_DIR")?;
     let path = std::path::Path::new(&dir).join(name);
     if !path.exists() {
@@ -27,7 +27,7 @@ fn app_drawing(name: &str) -> Option<acadrust::CadDocument> {
     Some(DwgReader::from_file(&path).unwrap().read().unwrap())
 }
 
-fn surfaces(doc: &acadrust::CadDocument) -> Vec<acadrust::classes::arch::ArchEntityData> {
+fn surfaces(doc: &snipe_acadrust::CadDocument) -> Vec<snipe_acadrust::classes::arch::ArchEntityData> {
     doc.entities()
         .filter_map(|e| match e {
             EntityType::Extended(x) => match &x.data {
@@ -166,6 +166,6 @@ fn an_import_keeps_its_name_and_file_texts() {
     assert_eq!(surfaces[0].surface_name().as_deref(), Some("Composite"));
 }
 
-fn data_texts(d: &acadrust::classes::civil::TinDefinition) -> Vec<String> {
+fn data_texts(d: &snipe_acadrust::classes::civil::TinDefinition) -> Vec<String> {
     d.texts.clone()
 }

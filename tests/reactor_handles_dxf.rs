@@ -1,9 +1,9 @@
 //! Tests writing of entity and layout reactors in DXF export.
 
-use acadrust::entities::{Circle, EntityType, Line};
-use acadrust::io::dxf::{DxfReader, DxfTextWriter, DxfWriter, SectionWriter};
-use acadrust::types::{Handle, Vector3};
-use acadrust::CadDocument;
+use snipe_acadrust::entities::{Circle, EntityType, Line};
+use snipe_acadrust::io::dxf::{DxfReader, DxfTextWriter, DxfWriter, SectionWriter};
+use snipe_acadrust::types::{Handle, Vector3};
+use snipe_acadrust::CadDocument;
 use std::io::Cursor;
 
 fn dxf_entity_reactors(text: &str, entity_type: &str) -> Vec<String> {
@@ -122,7 +122,7 @@ fn dxf_record_codes(text: &str, record_type: &str, code: &str) -> Vec<String> {
 
 #[test]
 fn test_associative_object_header_handles_filtered() {
-    use acadrust::objects::{AssocVariable, AssociativeData, AssociativeObject, ObjectType};
+    use snipe_acadrust::objects::{AssocVariable, AssociativeData, AssociativeObject, ObjectType};
 
     let mut document = CadDocument::new();
 

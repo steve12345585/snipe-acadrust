@@ -4,11 +4,11 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{Circle, EntityType};
-use acadrust::tables::AppId;
-use acadrust::types::DxfVersion;
-use acadrust::xdata::{ExtendedDataRecord, XDataValue};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::entities::{Circle, EntityType};
+use snipe_acadrust::tables::AppId;
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::xdata::{ExtendedDataRecord, XDataValue};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 const APP: &str = "ACME_BIG";
 
@@ -27,7 +27,7 @@ fn drawing(version: DxfVersion, strings: usize) -> CadDocument {
     doc
 }
 
-fn write(doc: &CadDocument) -> acadrust::error::Result<Vec<u8>> {
+fn write(doc: &CadDocument) -> snipe_acadrust::error::Result<Vec<u8>> {
     let mut out = Cursor::new(Vec::new());
     DwgWriter::write_to_writer(&mut out, doc)?;
     Ok(out.into_inner())

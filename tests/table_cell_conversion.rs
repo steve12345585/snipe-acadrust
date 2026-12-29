@@ -1,12 +1,12 @@
 use std::borrow::Cow;
 use std::io::Cursor;
 
-use acadrust::entities::table::{
+use snipe_acadrust::entities::table::{
     BorderPropertyFlags, CellEdgeFlags, CellStyle, CellStylePropertyFlags, TableCell,
 };
-use acadrust::entities::{EntityType, Table};
-use acadrust::types::{Color, DxfVersion, Handle, LineWeight, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::entities::{EntityType, Table};
+use snipe_acadrust::types::{Color, DxfVersion, Handle, LineWeight, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 
 fn dxf_document_with_style(version: DxfVersion, style: CellStyle) -> (CadDocument, Handle) {
     let mut document = CadDocument::with_version(version);

@@ -5,7 +5,7 @@
 //! emit the record under the placeholder type code 500, the reader resolved it
 //! to another class or dropped it, and the reference lost its definition.
 
-use acadrust::{
+use snipe_acadrust::{
     objects::{BlockRepresentationData, DynamicBlockData, DynamicBlockObject, ObjectType},
     types::DxfVersion,
     CadDocument, DwgReader, DwgWriter, Handle,

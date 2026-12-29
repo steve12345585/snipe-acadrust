@@ -1,14 +1,14 @@
 use std::io::Cursor;
 
-use acadrust::classes::DxfClass;
-use acadrust::io::dwg::dwg_stream_readers::object_reader::associative::read_associative_data;
-use acadrust::io::dwg::dwg_stream_readers::object_reader::DwgObjectReader;
-use acadrust::io::dwg::dwg_stream_writers::object_writer::DwgObjectWriter;
-use acadrust::objects::{
+use snipe_acadrust::classes::DxfClass;
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::associative::read_associative_data;
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::DwgObjectReader;
+use snipe_acadrust::io::dwg::dwg_stream_writers::object_writer::DwgObjectWriter;
+use snipe_acadrust::objects::{
     Assoc2dConstraintGroup, AssocAction, AssociativeData, AssociativeObject, ClassObject,
     ClassObjectData, MentalRayRenderSettings, ObjectType, RenderSettings,
 };
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfVersion, DxfWriter, Handle};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfVersion, DxfWriter, Handle};
 
 fn document() -> (CadDocument, Handle) {
     let mut document = CadDocument::with_version(DxfVersion::AC1032);

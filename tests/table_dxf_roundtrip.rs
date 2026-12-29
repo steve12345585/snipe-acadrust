@@ -7,11 +7,11 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::table::TableCellContentType;
-use acadrust::entities::{CellContent, EntityType, Table, TableCell};
-use acadrust::tables::BlockRecord;
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::entities::table::TableCellContentType;
+use snipe_acadrust::entities::{CellContent, EntityType, Table, TableCell};
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 
 #[test]
 fn table_keeps_ordered_block_and_value_items_in_both_dxf_encodings() {

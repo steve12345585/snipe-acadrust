@@ -2,9 +2,9 @@
 //! case hex, the same text as before the writer encoded them itself instead of making a string
 //! per byte (which made a drawing with a 10 MB OLE object take seconds to write).
 
-use acadrust::compound_file::BinaryRecord;
-use acadrust::entities::{EntityType, Ole2Frame, OleFrameEnvelope};
-use acadrust::{CadDocument, DxfWriter};
+use snipe_acadrust::compound_file::BinaryRecord;
+use snipe_acadrust::entities::{EntityType, Ole2Frame, OleFrameEnvelope};
+use snipe_acadrust::{CadDocument, DxfWriter};
 
 #[test]
 fn ole_data_is_written_as_upper_case_hex_chunks() {
@@ -56,7 +56,7 @@ fn ole_data_survives_a_binary_dxf_round_trip() {
     DxfWriter::new_binary(&doc)
         .write_to_writer(&mut out)
         .unwrap();
-    let back = acadrust::DxfReader::from_reader(std::io::Cursor::new(out))
+    let back = snipe_acadrust::DxfReader::from_reader(std::io::Cursor::new(out))
         .unwrap()
         .read()
         .unwrap();

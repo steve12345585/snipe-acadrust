@@ -12,10 +12,10 @@
 //!   (save BLDG9's first vertex). LOT3's closed-loop lengths recompute
 //!   within the same tolerance of the live `Length2D` / `Length3D`.
 
-use acadrust::classes::civil::SurveyFigure;
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::io::dwg::DwgReader;
-use acadrust::types::Vector3;
+use snipe_acadrust::classes::civil::SurveyFigure;
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::io::dwg::DwgReader;
+use snipe_acadrust::types::Vector3;
 use std::path::Path;
 
 fn figures(dir: &std::ffi::OsStr, drawing: &str) -> Vec<SurveyFigure> {
@@ -32,7 +32,7 @@ fn figures(dir: &std::ffi::OsStr, drawing: &str) -> Vec<SurveyFigure> {
         .collect()
 }
 
-fn geometries(dir: &std::ffi::OsStr, drawing: &str) -> Vec<(SurveyFigure, acadrust::classes::civil::SurveyFigureGeometry)> {
+fn geometries(dir: &std::ffi::OsStr, drawing: &str) -> Vec<(SurveyFigure, snipe_acadrust::classes::civil::SurveyFigureGeometry)> {
     let path = Path::new(dir).join(drawing);
     let doc = DwgReader::from_file(&path).unwrap().read().unwrap();
     doc.entities()
@@ -59,7 +59,7 @@ fn same_solved_point(a: Vector3, b: Vector3) -> bool {
 
 /// Census gate: every figure of the drawing decodes, with vertices and the
 /// elevation range (85 figures, none without geometry).
-fn assert_census(all: &[(SurveyFigure, acadrust::classes::civil::SurveyFigureGeometry)]) {
+fn assert_census(all: &[(SurveyFigure, snipe_acadrust::classes::civil::SurveyFigureGeometry)]) {
     assert_eq!(all.len(), 85);
     assert!(all.iter().all(|(_, g)| g.vertices.len() >= 2
         && g.max_elevation >= g.min_elevation));
@@ -136,7 +136,7 @@ fn survey_3_figures_census_lot_vertices_and_elevations() {
     assert_oracles(&all);
 }
 
-fn assert_oracles(all: &[(SurveyFigure, acadrust::classes::civil::SurveyFigureGeometry)]) {
+fn assert_oracles(all: &[(SurveyFigure, snipe_acadrust::classes::civil::SurveyFigureGeometry)]) {
     for (name, count, pis) in lot_oracles() {
         let (_, g) = all.iter().find(|(f, _)| f.name == name).unwrap();
         // the closure entry (a closed figure with curves repeats its first

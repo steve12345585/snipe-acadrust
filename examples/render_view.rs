@@ -14,10 +14,10 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use acadrust::entities::{EntityType, Line};
-use acadrust::render::{compile, CompileOptions, Renderer, RendererConfig, View};
-use acadrust::types::{Color, LineWeight};
-use acadrust::{CadDocument, DwgReader, DxfReader};
+use snipe_acadrust::entities::{EntityType, Line};
+use snipe_acadrust::render::{compile, CompileOptions, Renderer, RendererConfig, View};
+use snipe_acadrust::types::{Color, LineWeight};
+use snipe_acadrust::{CadDocument, DwgReader, DxfReader};
 use winit::application::ApplicationHandler;
 use winit::event::{MouseButton, MouseScrollDelta, WindowEvent};
 use winit::event_loop::{ActiveEventLoop, EventLoop};
@@ -130,7 +130,7 @@ struct Gpu {
     queue: wgpu::Queue,
     config: wgpu::SurfaceConfiguration,
     renderer: Renderer,
-    scene: acadrust::render::Scene,
+    scene: snipe_acadrust::render::Scene,
     view: View,
     prepared: bool,
     dragging: bool,

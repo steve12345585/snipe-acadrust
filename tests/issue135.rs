@@ -1,16 +1,16 @@
 use std::io::Cursor;
 
-use acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
-use acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
-use acadrust::io::dwg::dwg_stream_readers::object_reader::associative::read_associative_data;
-use acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
-use acadrust::io::dwg::dwg_version::DwgVersion;
-use acadrust::objects::{
+use snipe_acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::associative::read_associative_data;
+use snipe_acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
+use snipe_acadrust::io::dwg::dwg_version::DwgVersion;
+use snipe_acadrust::objects::{
     AssocDependency, AssocGeomDependency, AssocPersistentSubentId, AssociativeData,
     AssociativeObject, ObjectType,
 };
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 fn document_with_geom_dependency(version: DxfVersion) -> CadDocument {
     let mut document = CadDocument::with_version(version);

@@ -650,8 +650,8 @@ impl Default for AcisData {
 /// # Example
 ///
 /// ```ignore
-/// use acadrust::entities::Solid3D;
-/// use acadrust::types::Vector3;
+/// use snipe_acadrust::entities::Solid3D;
+/// use snipe_acadrust::types::Vector3;
 ///
 /// // Create a 3D solid (typically from DXF/DWG import)
 /// let mut solid = Solid3D::new();

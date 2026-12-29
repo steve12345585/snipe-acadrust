@@ -6,10 +6,10 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::hatch::{BoundaryEdge, Hatch};
-use acadrust::entities::EntityType;
-use acadrust::objects::{AssocVariable, AssociativeData, ObjectType};
-use acadrust::{CadDocument, DxfReader};
+use snipe_acadrust::entities::hatch::{BoundaryEdge, Hatch};
+use snipe_acadrust::entities::EntityType;
+use snipe_acadrust::objects::{AssocVariable, AssociativeData, ObjectType};
+use snipe_acadrust::{CadDocument, DxfReader};
 
 /// Well past anything the files below hold, and small enough that a reader
 /// which trusts it still finishes quickly.

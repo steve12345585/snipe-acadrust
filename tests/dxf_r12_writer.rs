@@ -2,10 +2,10 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::*;
-use acadrust::tables::Layer;
-use acadrust::types::{DxfVersion, Vector2, Vector3};
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::entities::*;
+use snipe_acadrust::tables::Layer;
+use snipe_acadrust::types::{DxfVersion, Vector2, Vector3};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 
 /// (group code, value) pairs of an ASCII DXF.
 fn pairs(text: &str) -> Vec<(i32, String)> {

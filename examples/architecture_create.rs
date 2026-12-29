@@ -2,9 +2,9 @@
 //!
 //! Run `cargo run --example architecture_create -- target/architecture-created`.
 
-use acadrust::classes::arch::{door, wall, window};
-use acadrust::types::Vector3;
-use acadrust::DwgWriter;
+use snipe_acadrust::classes::arch::{door, wall, window};
+use snipe_acadrust::types::Vector3;
+use snipe_acadrust::DwgWriter;
 use std::path::PathBuf;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {

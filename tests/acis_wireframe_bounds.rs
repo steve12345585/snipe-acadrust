@@ -1,14 +1,14 @@
-use acadrust::entities::solid3d::{
+use snipe_acadrust::entities::solid3d::{
     AcisData, AcisMaterial, AcisRevision, Body, Region, Silhouette, Solid3D,
 };
-use acadrust::entities::surface::{Surface, SurfaceKind};
-use acadrust::io::dwg::dwg_reference_type::DwgReferenceType;
-use acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
-use acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
-use acadrust::io::dwg::dwg_stream_readers::object_reader::entities::read_acis_entity;
-use acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
-use acadrust::io::dwg::DwgVersion;
-use acadrust::{
+use snipe_acadrust::entities::surface::{Surface, SurfaceKind};
+use snipe_acadrust::io::dwg::dwg_reference_type::DwgReferenceType;
+use snipe_acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::entities::read_acis_entity;
+use snipe_acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
+use snipe_acadrust::io::dwg::DwgVersion;
+use snipe_acadrust::{
     CadDocument, DwgReader, DwgWriter, DxfVersion, EntityType, Handle, SabWriter, Vector3,
 };
 use std::io::Cursor;
@@ -280,9 +280,9 @@ fn silhouettes_without_isolines_preserve_materials_and_revision() {
 fn acds_material_bindings_survive_modeler_entity_roundtrips() {
     for version in [DxfVersion::AC1027, DxfVersion::AC1032] {
         let mut document = CadDocument::with_version(version);
-        let geometry = acadrust::entities::acis::primitives::build_box([0.0; 3], 2.0, 3.0, 4.0);
+        let geometry = snipe_acadrust::entities::acis::primitives::build_box([0.0; 3], 2.0, 3.0, 4.0);
         let mut data = AcisData::from_sab(SabWriter::write(&geometry));
-        let mut material = acadrust::objects::Material::new();
+        let mut material = snipe_acadrust::objects::Material::new();
         material.handle = document.allocate_handle();
         material.name = "Test material".to_owned();
         data.materials.push(AcisMaterial {
@@ -292,7 +292,7 @@ fn acds_material_bindings_survive_modeler_entity_roundtrips() {
         });
         document.objects.insert(
             material.handle,
-            acadrust::objects::ObjectType::Material(material),
+            snipe_acadrust::objects::ObjectType::Material(material),
         );
         let mut solid = Solid3D::new();
         solid.acis_data = data.clone();
@@ -334,7 +334,7 @@ fn acds_material_bindings_survive_modeler_entity_roundtrips() {
 fn acds_wireframe_without_isolines_keeps_the_silhouette_count() {
     for version in [DxfVersion::AC1027, DxfVersion::AC1032] {
         let mut document = CadDocument::with_version(version);
-        let geometry = acadrust::entities::acis::primitives::build_box([0.0; 3], 2.0, 3.0, 4.0);
+        let geometry = snipe_acadrust::entities::acis::primitives::build_box([0.0; 3], 2.0, 3.0, 4.0);
         let mut data = AcisData::from_sab(SabWriter::write(&geometry));
         data.wireframe_data_present = true;
         data.wireframe_isoline_present = false;

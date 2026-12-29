@@ -2,13 +2,13 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{EntityType, Line, UnknownEntity};
-use acadrust::objects::{BookColor, ObjectType};
-use acadrust::tables::{
+use snipe_acadrust::entities::{EntityType, Line, UnknownEntity};
+use snipe_acadrust::objects::{BookColor, ObjectType};
+use snipe_acadrust::tables::{
     AppId, BlockRecord, DimStyle, Layer, LineType, TextStyle, Ucs, VPort, View,
 };
-use acadrust::xdata::{ExtendedData, ExtendedDataRecord, XDataValue};
-use acadrust::{
+use snipe_acadrust::xdata::{ExtendedData, ExtendedDataRecord, XDataValue};
+use snipe_acadrust::{
     CadDocument, Color, DwgReader, DwgWriter, DxfReader, DxfVersion, DxfWriter, Handle, Vector3,
 };
 
@@ -248,7 +248,7 @@ fn all_symbol_table_record_xdata_survives_ascii_binary_and_dwg() {
 
 #[test]
 fn clearing_modeled_table_metadata_preserves_other_values_for_the_same_app() {
-    use acadrust::Transparency;
+    use snipe_acadrust::Transparency;
 
     fn assert_metadata(document: &CadDocument, expected_cleared: bool, handles: [Handle; 4]) {
         let layer = document.layers.get("META_LAYER").unwrap();

@@ -2,9 +2,9 @@
 //! in the default display mode. It must not vanish from the compiled scene.
 #![cfg(feature = "render")]
 
-use acadrust::entities::{EntityType, Line};
-use acadrust::render::{compile, CompileOptions};
-use acadrust::CadDocument;
+use snipe_acadrust::entities::{EntityType, Line};
+use snipe_acadrust::render::{compile, CompileOptions};
+use snipe_acadrust::CadDocument;
 
 #[test]
 fn a_zero_length_line_draws_a_dot() {

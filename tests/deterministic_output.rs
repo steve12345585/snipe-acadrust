@@ -1,7 +1,7 @@
 //! Writing the same document repeatedly must produce identical bytes.
 
-use acadrust::objects::{Dictionary, ObjectType};
-use acadrust::{CadDocument, DwgWriter, DxfWriter};
+use snipe_acadrust::objects::{Dictionary, ObjectType};
+use snipe_acadrust::{CadDocument, DwgWriter, DxfWriter};
 
 // Exercise orphaned objects in both writers.
 const ORPHANED_DICTIONARIES: usize = 32;

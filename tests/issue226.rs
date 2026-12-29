@@ -4,7 +4,7 @@
 //! read allocates, so a crafted file cannot exhaust memory through section
 //! declarations alone.
 
-use acadrust::{DwgReadOptions, DwgReader};
+use snipe_acadrust::{DwgReadOptions, DwgReader};
 
 const FIXTURE: &str = "tests/fixtures/issue177/annotative_2018.dwg";
 

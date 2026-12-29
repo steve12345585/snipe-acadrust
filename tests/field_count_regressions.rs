@@ -1,10 +1,10 @@
-use acadrust::entities::table::{CellStylePropertyFlags, CellValue};
-use acadrust::entities::{Insert, Line, MText, Table};
-use acadrust::fields::{self, FieldContext, NewField};
-use acadrust::sheet_set::SheetSetDatabase;
-use acadrust::tables::{BlockRecord, TextStyle};
-use acadrust::types::{Color, Handle, Vector3};
-use acadrust::{count, CadDocument, EntityType};
+use snipe_acadrust::entities::table::{CellStylePropertyFlags, CellValue};
+use snipe_acadrust::entities::{Insert, Line, MText, Table};
+use snipe_acadrust::fields::{self, FieldContext, NewField};
+use snipe_acadrust::sheet_set::SheetSetDatabase;
+use snipe_acadrust::tables::{BlockRecord, TextStyle};
+use snipe_acadrust::types::{Color, Handle, Vector3};
+use snipe_acadrust::{count, CadDocument, EntityType};
 
 struct Context {
     sheet_set: SheetSetDatabase,
@@ -182,8 +182,8 @@ fn count_keeps_references_with_different_normals() {
 
 #[test]
 fn object_fields_measure_polylines() {
-    use acadrust::entities::{LwPolyline, LwVertex};
-    use acadrust::types::Vector2;
+    use snipe_acadrust::entities::{LwPolyline, LwVertex};
+    use snipe_acadrust::types::Vector2;
     let mut doc = CadDocument::new();
     // A 4 x 2 rectangle whose right side is a half circle bulging outward.
     let mut pline = LwPolyline::new();
@@ -237,8 +237,8 @@ fn table_formulas_keep_existing_aggregate_functions() {
 
 #[test]
 fn field_in_an_empty_table_cell_survives_refresh_and_serialization() {
-    use acadrust::entities::table::TableCellContentType;
-    use acadrust::{DwgReader, DwgWriter, DxfReader, DxfWriter};
+    use snipe_acadrust::entities::table::TableCellContentType;
+    use snipe_acadrust::{DwgReader, DwgWriter, DxfReader, DxfWriter};
     use std::io::Cursor;
 
     let mut doc = CadDocument::new();

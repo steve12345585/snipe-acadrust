@@ -14,21 +14,21 @@
 //! need a subassembly with targets (stock subassemblies have no writer,
 //! §3l) and are out of scope.
 
-use acadrust::classes::arch::ArchEntityData;
-use acadrust::classes::civil::pkt::{
+use snipe_acadrust::classes::arch::ArchEntityData;
+use snipe_acadrust::classes::civil::pkt::{
     chain, layout, link, new_part_name, parameter_double, parameter_grade, parameter_side,
     point_delta, point_slope, read_pkt, shape, write_pkt, PktPackage, PktSide, PktValue,
     PointTargets,
 };
-use acadrust::classes::civil::{
+use snipe_acadrust::classes::civil::{
     add_alignment_with_curves, add_assembly, add_corridor_with, add_pkt_subassembly,
     add_profile, ensure_civil, CorridorBaseline, CorridorBoundary, CorridorDefinition,
     CorridorRegion, CorridorSurfaceDefinition, CurveStations, ParameterValue, PktSource,
     RegionFrequency, TargetCurveStations,
 };
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::types::{DxfVersion, Handle, Vector2, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::types::{DxfVersion, Handle, Vector2, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 fn v2(x: f64, y: f64) -> Vector2 {
     Vector2::new(x, y)
@@ -107,7 +107,7 @@ fn unbuilt_corridor_definition_survives_save_reopen() {
         &mut doc,
         "AL1",
         &[v2(0.0, 0.0), v2(150.0, 0.0), v2(300.0, 60.0)],
-        &[acadrust::classes::civil::VertexCurve::None],
+        &[snipe_acadrust::classes::civil::VertexCurve::None],
         None,
     )
     .unwrap();

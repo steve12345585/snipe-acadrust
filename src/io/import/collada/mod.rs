@@ -8,8 +8,8 @@
 //! # Example
 //!
 //! ```rust,ignore
-//! use acadrust::io::import::collada::ColladaImporter;
-//! use acadrust::io::import::ImportConfig;
+//! use snipe_acadrust::io::import::collada::ColladaImporter;
+//! use snipe_acadrust::io::import::ImportConfig;
 //!
 //! let doc = ColladaImporter::from_file("scene.dae")?
 //!     .with_config(ImportConfig::default())

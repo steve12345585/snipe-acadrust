@@ -11,18 +11,18 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::acis::primitives::build_box;
-use acadrust::entities::acis::SabWriter;
-use acadrust::entities::solid3d::AcisData;
-use acadrust::entities::surface::{Surface, SurfaceKind};
-use acadrust::entities::EntityType;
-use acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
-use acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
-use acadrust::io::dwg::dwg_stream_readers::object_reader::entities::read_surface;
-use acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
-use acadrust::io::dwg::DwgVersion;
-use acadrust::types::{Color, DxfVersion, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::entities::acis::primitives::build_box;
+use snipe_acadrust::entities::acis::SabWriter;
+use snipe_acadrust::entities::solid3d::AcisData;
+use snipe_acadrust::entities::surface::{Surface, SurfaceKind};
+use snipe_acadrust::entities::EntityType;
+use snipe_acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::entities::read_surface;
+use snipe_acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
+use snipe_acadrust::io::dwg::DwgVersion;
+use snipe_acadrust::types::{Color, DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 fn sab() -> Vec<u8> {
     SabWriter::write(&build_box([10.0, 20.0, -5.0], 2.0, 3.0, 4.0))

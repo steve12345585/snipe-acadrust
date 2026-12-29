@@ -32,8 +32,8 @@ use std::path::{Path, PathBuf};
 use std::sync::mpsc;
 use std::time::{Duration, Instant};
 
-use acadrust::io::export::gltf::insunits_metres;
-use acadrust::io::interchange::{read_file, write_file, Format, ReadOptions, Scene, UpAxis};
+use snipe_acadrust::io::export::gltf::insunits_metres;
+use snipe_acadrust::io::interchange::{read_file, write_file, Format, ReadOptions, Scene, UpAxis};
 use serde_json::{json, Value};
 
 struct Args {

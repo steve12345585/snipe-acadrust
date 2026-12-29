@@ -7,16 +7,16 @@
 
 use std::time::{Duration, Instant};
 
-use acadrust::entities::{
+use snipe_acadrust::entities::{
     Arc, AttributeEntity, EntityType, Face3D, Insert, InvisibleEdgeFlags, Line, Viewport,
     ViewportRenderMode,
 };
-use acadrust::render::{compile, CompileOptions, DisplaySpace};
-use acadrust::tables::{
+use snipe_acadrust::render::{compile, CompileOptions, DisplaySpace};
+use snipe_acadrust::tables::{
     BlockRecord, LineType, LineTypeComplexContent, LineTypeComplexData, LineTypeElement, TableEntry,
 };
-use acadrust::types::{Handle, Vector3};
-use acadrust::CadDocument;
+use snipe_acadrust::types::{Handle, Vector3};
+use snipe_acadrust::CadDocument;
 
 /// A plan viewport of `width` x `height` paper units at `center`, showing
 /// model space around `view_center` at a scale of 2 paper units per unit.
@@ -163,7 +163,7 @@ fn many_detail_viewports_skip_inside_one_big_insert_too() {
 /// per entity they visit: the visits show whether culling ran.
 fn frozen_reference_sheet() -> CadDocument {
     let mut doc = detail_sheet(true);
-    let mut layer = acadrust::tables::Layer::new("HIDDEN");
+    let mut layer = snipe_acadrust::tables::Layer::new("HIDDEN");
     let frozen = doc.allocate_handle();
     layer.set_handle(frozen);
     doc.layers.add(layer).unwrap();
@@ -219,7 +219,7 @@ fn frozen_visits(doc: &CadDocument, max_vertices: Option<usize>) -> (usize, usiz
     let over = scene
         .skipped
         .iter()
-        .filter(|s| s.reason == acadrust::render::VERTEX_BUDGET_EXCEEDED)
+        .filter(|s| s.reason == snipe_acadrust::render::VERTEX_BUDGET_EXCEEDED)
         .count();
     (visits, over)
 }
@@ -267,7 +267,7 @@ fn block(doc: &mut CadDocument, name: &str) -> Handle {
     handle
 }
 
-fn strokes_from(scene: &acadrust::render::Scene, handle: Handle) -> usize {
+fn strokes_from(scene: &snipe_acadrust::render::Scene, handle: Handle) -> usize {
     scene
         .strokes
         .iter()
@@ -399,7 +399,7 @@ fn complex_linetype_far_from_the_window_is_still_culled() {
     let tagged = tagged_line(&mut doc, -100.0);
     // On a layer frozen in every viewport: each viewport that visits the line
     // records it as frozen, so the records count the visits.
-    let mut layer = acadrust::tables::Layer::new("PIPES");
+    let mut layer = snipe_acadrust::tables::Layer::new("PIPES");
     let frozen = doc.allocate_handle();
     layer.set_handle(frozen);
     doc.layers.add(layer).unwrap();

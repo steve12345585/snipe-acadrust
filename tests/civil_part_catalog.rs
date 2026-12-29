@@ -9,7 +9,7 @@
 //! gate carries no vendor GUIDs either: it finds each identity by the
 //! row-pick fields and the size name the in-DWG definition replays.
 
-use acadrust::classes::civil::partcatalog::{CatalogSet, PartFamily, Row, Value};
+use snipe_acadrust::classes::civil::partcatalog::{CatalogSet, PartFamily, Row, Value};
 use std::path::Path;
 
 /// A hand-written manifest: one chapter, one part, invented ids and names.

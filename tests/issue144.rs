@@ -1,7 +1,7 @@
 use std::io::Cursor;
 
-use acadrust::objects::{BlockOrientedGrip, DynamicBlockData, DynamicBlockObject, ObjectType};
-use acadrust::{CadDocument, DxfReader, DxfVersion, DxfWriter, Handle, Vector3};
+use snipe_acadrust::objects::{BlockOrientedGrip, DynamicBlockData, DynamicBlockObject, ObjectType};
+use snipe_acadrust::{CadDocument, DxfReader, DxfVersion, DxfWriter, Handle, Vector3};
 
 const ORIENTATION: Vector3 = Vector3::new(1.25, -2.5, 3.75);
 const SUBCLASS: &str = "AcDbBlockAlignmentGrip";

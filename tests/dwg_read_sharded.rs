@@ -1,9 +1,9 @@
 //! `DwgReader::read_sharded` reads model space in bounded shards that,
 //! merged, hold exactly the entities of a single read.
-use acadrust::entities::{AttributeEntity, Insert, Line, Polyline3D};
-use acadrust::tables::BlockRecord;
-use acadrust::types::Vector3;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfError, EntityType};
+use snipe_acadrust::entities::{AttributeEntity, Insert, Line, Polyline3D};
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::types::Vector3;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfError, EntityType};
 use std::collections::BTreeMap;
 use std::io::Cursor;
 use std::path::{Path, PathBuf};

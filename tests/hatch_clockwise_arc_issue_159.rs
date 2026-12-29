@@ -4,11 +4,11 @@
 //! raw, so the pair round-tripped and AutoCAD, ezdxf and anything else saw the other half of
 //! the circle.
 
-use acadrust::document::CadDocument;
-use acadrust::entities::hatch::{BoundaryEdge, BoundaryPath, BoundaryPathFlags, CircularArcEdge};
-use acadrust::entities::{EntityType, Hatch};
-use acadrust::io::dxf::{DxfReader, DxfWriter};
-use acadrust::types::{DxfVersion, Vector2};
+use snipe_acadrust::document::CadDocument;
+use snipe_acadrust::entities::hatch::{BoundaryEdge, BoundaryPath, BoundaryPathFlags, CircularArcEdge};
+use snipe_acadrust::entities::{EntityType, Hatch};
+use snipe_acadrust::io::dxf::{DxfReader, DxfWriter};
+use snipe_acadrust::types::{DxfVersion, Vector2};
 use std::f64::consts::{FRAC_PI_2, PI};
 use std::io::Cursor;
 

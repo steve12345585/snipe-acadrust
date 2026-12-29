@@ -368,8 +368,8 @@ impl Default for MLineVertex {
 /// # Example
 ///
 /// ```ignore
-/// use acadrust::entities::{MLine, MLineStyle};
-/// use acadrust::types::Vector3;
+/// use snipe_acadrust::entities::{MLine, MLineStyle};
+/// use snipe_acadrust::types::Vector3;
 ///
 /// // Create a style with 3 parallel lines
 /// let mut style = MLineStyle::new("Triple");

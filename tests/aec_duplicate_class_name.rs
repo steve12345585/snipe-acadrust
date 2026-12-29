@@ -3,14 +3,14 @@
 //! record was read with; resolving it again by name gives every object the
 //! same class, and AutoCAD refuses the file (ErrorStatus 53).
 
-use acadrust::classes::arch::ArchObject;
-use acadrust::classes::DxfClass;
-use acadrust::io::dwg::dwg_stream_readers::object_reader::DwgObjectReader;
-use acadrust::io::dwg::dwg_stream_writers::DwgMergedWriter;
-use acadrust::io::dwg::{DwgReferenceType, DwgVersion};
-use acadrust::objects::ObjectType;
-use acadrust::types::{DxfVersion, Handle};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::classes::arch::ArchObject;
+use snipe_acadrust::classes::DxfClass;
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::DwgObjectReader;
+use snipe_acadrust::io::dwg::dwg_stream_writers::DwgMergedWriter;
+use snipe_acadrust::io::dwg::{DwgReferenceType, DwgVersion};
+use snipe_acadrust::objects::ObjectType;
+use snipe_acadrust::types::{DxfVersion, Handle};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 use std::io::Cursor;
 
 const NAME: &str = "AEC_LIST_DEF";

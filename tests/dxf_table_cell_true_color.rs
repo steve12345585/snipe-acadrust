@@ -3,10 +3,10 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::table::{BorderPropertyFlags, CellEdgeFlags};
-use acadrust::entities::{CellStyle, CellStylePropertyFlags as P, EntityType, Table, TableCell};
-use acadrust::types::{Color, DxfVersion, Vector3};
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::entities::table::{BorderPropertyFlags, CellEdgeFlags};
+use snipe_acadrust::entities::{CellStyle, CellStylePropertyFlags as P, EntityType, Table, TableCell};
+use snipe_acadrust::types::{Color, DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 
 #[test]
 fn cell_true_colors_survive_dxf() {

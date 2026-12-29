@@ -3,10 +3,10 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{CellType, Circle, EntityType, Table, TableCell};
-use acadrust::tables::BlockRecord;
-use acadrust::types::{DxfVersion, Handle, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::entities::{CellType, Circle, EntityType, Table, TableCell};
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::types::{DxfVersion, Handle, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 
 fn drawing(version: DxfVersion) -> (CadDocument, Handle, Handle) {
     let mut doc = CadDocument::with_version(version);

@@ -1,9 +1,9 @@
 //! Signed AcDbText thickness on ATTDEF/ATTRIB, including multiline attributes.
 //! Source group 39 is injected into a valid DXF, so the regression compiles
 //! against the old public model and fails on lost data rather than a missing field.
-use acadrust::entities::{AttributeDefinition, AttributeEntity, Insert, MText, MTextFlag};
-use acadrust::tables::BlockRecord;
-use acadrust::{
+use snipe_acadrust::entities::{AttributeDefinition, AttributeEntity, Insert, MText, MTextFlag};
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::{
     CadDocument, DwgReader, DwgWriter, DxfReader, DxfVersion, DxfWriter, EntityType, Vector3,
 };
 use std::{collections::BTreeMap, io::Cursor};

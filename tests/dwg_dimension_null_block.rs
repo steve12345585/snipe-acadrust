@@ -4,9 +4,9 @@
 //! The DWG builder named the null block handle `*U0`, and the DXF writer then
 //! wrote `2 *U0`, a reference to a block that does not exist.
 
-use acadrust::entities::{Dimension, DimensionAligned, EntityType};
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfWriter};
+use snipe_acadrust::entities::{Dimension, DimensionAligned, EntityType};
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfWriter};
 use std::io::Cursor;
 
 #[test]

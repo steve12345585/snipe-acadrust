@@ -1,13 +1,13 @@
 //! A block record's own XDATA (a dynamic block's AcDbDynamicBlockTrueName,
 //! AcDbDynamicBlockGUID and AcDbBlockRepETag tags) survives DXF and DWG.
 
-use acadrust::tables::{AppId, BlockRecord};
-use acadrust::types::DxfVersion;
-use acadrust::xdata::{ExtendedDataRecord, XDataValue};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::tables::{AppId, BlockRecord};
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::xdata::{ExtendedDataRecord, XDataValue};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 use std::io::Cursor;
 
-fn tagged() -> (CadDocument, acadrust::Handle) {
+fn tagged() -> (CadDocument, snipe_acadrust::Handle) {
     let mut doc = CadDocument::with_version(DxfVersion::AC1032);
     for name in ["AcDbDynamicBlockTrueName", "AcDbBlockRepETag"] {
         let mut app = AppId::new(name);

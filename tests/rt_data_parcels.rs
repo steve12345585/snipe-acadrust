@@ -10,11 +10,11 @@
 #[path = "rt_data/mod.rs"]
 mod rt_data;
 
-use acadrust::classes::civil::{add_lot_line, add_parcel, add_site, Topology};
-use acadrust::types::{Handle, Vector2};
+use snipe_acadrust::classes::civil::{add_lot_line, add_parcel, add_site, Topology};
+use snipe_acadrust::types::{Handle, Vector2};
 
 /// The site entity named `name`.
-fn site_of(back: &acadrust::CadDocument, name: &str) -> Handle {
+fn site_of(back: &snipe_acadrust::CadDocument, name: &str) -> Handle {
     for (h, d) in rt_data::rt_data_entities(back, "AECC_PARCEL") {
         if let Some((n, _)) = d.face_name() {
             if n == name {
@@ -25,7 +25,7 @@ fn site_of(back: &acadrust::CadDocument, name: &str) -> Handle {
     panic!("site {name} missing");
 }
 
-fn container_of(back: &acadrust::CadDocument, site: Handle) -> acadrust::classes::arch::ArchObject {
+fn container_of(back: &snipe_acadrust::CadDocument, site: Handle) -> snipe_acadrust::classes::arch::ArchObject {
     rt_data::rt_data_objects(back, "AECC_FEATURE_STYLE")
         .into_iter()
         .find(|c| c.owner == site)
@@ -34,7 +34,7 @@ fn container_of(back: &acadrust::CadDocument, site: Handle) -> acadrust::classes
 
 /// The parcels (not the site): the `AECC_PARCEL` entities that name a
 /// site as their second reference, with number, face and label.
-fn parcels_of(back: &acadrust::CadDocument, site: Handle) -> Vec<(i32, i32, Vector2)> {
+fn parcels_of(back: &snipe_acadrust::CadDocument, site: Handle) -> Vec<(i32, i32, Vector2)> {
     let mut out: Vec<(i32, i32, Vector2)> = rt_data::rt_data_entities(back, "AECC_PARCEL")
         .into_iter()
         .filter(|(_, d)| d.parcel_site() == Some(site.value()))
@@ -154,7 +154,7 @@ fn a_lot_line_across_a_parcel_splits_face_and_parcel() {
     // line's ends are its own. All positions bit-exact, elevation 0.
     let (rect_e, line_e) = if closed_at == 0 { (&t.edges[0], &t.edges[1]) } else { (&t.edges[1], &t.edges[0]) };
     assert_eq!(rect_e.len(), 7, "four corners, two crossing nodes, and the closing copy of the first");
-    let crossings: Vec<&acadrust::classes::civil::TopologyVertex> = rect_e[..6].iter().filter(|v| v.point != rect[0] && v.point != rect[1] && v.point != rect[2] && v.point != rect[3]).collect();
+    let crossings: Vec<&snipe_acadrust::classes::civil::TopologyVertex> = rect_e[..6].iter().filter(|v| v.point != rect[0] && v.point != rect[1] && v.point != rect[2] && v.point != rect[3]).collect();
     assert_eq!(crossings.len(), 2);
     for c in &crossings {
         assert!(c.point == Vector2::new(50.0, 0.0) || c.point == Vector2::new(50.0, 100.0), "crossing at {:?}", c.point);

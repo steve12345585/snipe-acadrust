@@ -1,10 +1,10 @@
 //! Tests writing of HATCH boundary handles in DXF export.
 
-use acadrust::entities::hatch::{BoundaryEdge, BoundaryPath, LineEdge};
-use acadrust::entities::{EntityType, Hatch, Line};
-use acadrust::io::dxf::{DxfReader, DxfTextWriter, DxfWriter, SectionWriter};
-use acadrust::types::{Handle, Vector2, Vector3};
-use acadrust::CadDocument;
+use snipe_acadrust::entities::hatch::{BoundaryEdge, BoundaryPath, LineEdge};
+use snipe_acadrust::entities::{EntityType, Hatch, Line};
+use snipe_acadrust::io::dxf::{DxfReader, DxfTextWriter, DxfWriter, SectionWriter};
+use snipe_acadrust::types::{Handle, Vector2, Vector3};
+use snipe_acadrust::CadDocument;
 use std::io::Cursor;
 
 #[test]

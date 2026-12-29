@@ -5,12 +5,12 @@
 //! wrote none of them and the reader ignored 74/75, so flipped arrows came
 //! back unflipped (the DWG path keeps them).
 
-use acadrust::entities::{Dimension, DimensionAligned, EntityType};
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::entities::{Dimension, DimensionAligned, EntityType};
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 use std::io::Cursor;
 
-fn document() -> (CadDocument, acadrust::Handle) {
+fn document() -> (CadDocument, snipe_acadrust::Handle) {
     let mut doc = CadDocument::with_version(DxfVersion::AC1032);
     let mut dim = DimensionAligned::new(Vector3::new(0.0, 0.0, 0.0), Vector3::new(10.0, 0.0, 0.0));
     dim.base.flip_arrow1 = true;

@@ -2,10 +2,10 @@
 
 use std::f64::consts::{FRAC_1_SQRT_2, PI};
 
-use acadrust::entities::Spline;
-use acadrust::fields::{self, FieldContext};
-use acadrust::types::{Handle, Vector3};
-use acadrust::{CadDocument, EntityType};
+use snipe_acadrust::entities::Spline;
+use snipe_acadrust::fields::{self, FieldContext};
+use snipe_acadrust::types::{Handle, Vector3};
+use snipe_acadrust::{CadDocument, EntityType};
 
 struct Context;
 

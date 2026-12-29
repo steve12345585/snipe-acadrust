@@ -3,8 +3,8 @@
 //! Without them the parallel lines keep their old distance from the centre
 //! line.
 
-use acadrust::entities::{Entity, MLine, MLineSegment};
-use acadrust::types::{Transform, Vector3};
+use snipe_acadrust::entities::{Entity, MLine, MLineSegment};
+use snipe_acadrust::types::{Transform, Vector3};
 
 const TOLERANCE: f64 = 1e-12;
 

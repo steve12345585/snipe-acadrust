@@ -6,9 +6,9 @@
 //! reader did not read most of them and took the viewport's 348 for the
 //! entity's own visual style, which the writer then put in AcDbEntity.
 
-use acadrust::entities::{EntityType, Viewport};
-use acadrust::types::{Color, DxfVersion, Handle, Vector3};
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::entities::{EntityType, Viewport};
+use snipe_acadrust::types::{Color, DxfVersion, Handle, Vector3};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 use std::io::Cursor;
 
 /// The AcDbViewport groups of an AutoCAD-made paper-space viewport (AutoCAD
@@ -23,13 +23,13 @@ const AUTOCAD_ORDER: &[i32] = &[
 fn document() -> (CadDocument, Handle, Handle) {
     let mut doc = CadDocument::with_version(DxfVersion::AC1032);
     let visual_style = doc.allocate_handle();
-    let mut style = acadrust::objects::VisualStyle::new();
+    let mut style = snipe_acadrust::objects::VisualStyle::new();
     style.handle = visual_style;
     style.owner = doc.header.named_objects_dict_handle;
     style.description = "Wireframe".into();
     doc.objects.insert(
         visual_style,
-        acadrust::objects::ObjectType::VisualStyle(style),
+        snipe_acadrust::objects::ObjectType::VisualStyle(style),
     );
     let mut vp = Viewport::new();
     vp.center = Vector3::new(150.0, 100.0, 0.0);

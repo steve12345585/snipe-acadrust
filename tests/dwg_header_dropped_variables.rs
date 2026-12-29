@@ -2,8 +2,8 @@
 //! skipped: the orthographic UCS origins of both spaces, the R2010 dimension
 //! zero suppression variables and text direction, and the casting shadow mode.
 
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader};
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader};
 use std::io::Cursor;
 
 fn v(n: f64) -> Vector3 {
@@ -35,7 +35,7 @@ fn roundtrip(version: DxfVersion) -> CadDocument {
         .expect("read dwg")
 }
 
-fn check_origins(h: &acadrust::document::HeaderVariables, version: DxfVersion) {
+fn check_origins(h: &snipe_acadrust::document::HeaderVariables, version: DxfVersion) {
     for (i, o) in h.ucs_ortho_origins.iter().enumerate() {
         assert_eq!(*o, v(10.0 * (i as f64 + 1.0)), "{version:?} UCSORG #{i}");
     }

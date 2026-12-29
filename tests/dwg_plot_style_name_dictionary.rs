@@ -3,9 +3,9 @@
 //! DICTIONARY; the DWG writer promotes it, with `Normal` (else the first
 //! entry) as the default.
 
-use acadrust::objects::{Dictionary, ObjectType, PlaceHolder};
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, Handle};
+use snipe_acadrust::objects::{Dictionary, ObjectType, PlaceHolder};
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, Handle};
 use std::io::Cursor;
 
 const VERSIONS: [DxfVersion; 6] = [

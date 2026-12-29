@@ -6,7 +6,7 @@
 //! # Reading
 //!
 //! ```rust,ignore
-//! use acadrust::DxfReader;
+//! use snipe_acadrust::DxfReader;
 //!
 //! let doc = DxfReader::from_file("drawing.dxf")?.read()?;
 //! ```
@@ -14,7 +14,7 @@
 //! # Writing
 //!
 //! ```rust,ignore
-//! use acadrust::DxfWriter;
+//! use snipe_acadrust::DxfWriter;
 //!
 //! DxfWriter::new(&doc).write_to_file("output.dxf")?;
 //! ```

@@ -1,9 +1,9 @@
 use std::io::Cursor;
 
-use acadrust::entities::{AttributeEntity, Block, EntityType, Insert};
-use acadrust::tables::BlockRecord;
-use acadrust::types::{Handle, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::entities::{AttributeEntity, Block, EntityType, Insert};
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::types::{Handle, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 fn add_block(document: &mut CadDocument, name: &str) -> Handle {
     let mut record = BlockRecord::new(name);
@@ -42,7 +42,7 @@ fn nested_attributed_insert_explode_gets_fresh_ids_before_dwg_roundtrip() {
     // Keep the child definition valid even though this test only checks the
     // nested INSERT record emitted by EXPLODE.
     let mut child_line =
-        acadrust::entities::Line::from_points(Vector3::ZERO, Vector3::new(1.0, 0.0, 0.0));
+        snipe_acadrust::entities::Line::from_points(Vector3::ZERO, Vector3::new(1.0, 0.0, 0.0));
     child_line.common.owner_handle = child_owner;
     document.add_entity(EntityType::Line(child_line)).unwrap();
 

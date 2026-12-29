@@ -1,5 +1,5 @@
 #![allow(clippy::field_reassign_with_default)] // Deliberate independent public-field mutations.
-use acadrust::CadDocument;
+use snipe_acadrust::CadDocument;
 
 #[test]
 fn zero_is_total_noop() {
@@ -29,8 +29,8 @@ fn constructor_defaults_are_supported() {
 
 #[test]
 fn dangling_xrecord_target_is_never_reserved() {
-    use acadrust::objects::{ObjectType, XRecord, XRecordEntry, XRecordValue};
-    use acadrust::types::Handle;
+    use snipe_acadrust::objects::{ObjectType, XRecord, XRecordEntry, XRecordValue};
+    use snipe_acadrust::types::Handle;
     let mut doc = CadDocument::new();
     let mut x = XRecord::new();
     x.handle = Handle::new(700);
@@ -44,7 +44,7 @@ fn dangling_xrecord_target_is_never_reserved() {
 
 #[test]
 fn unused_ranges_are_consumed_and_new_public_references_are_seen() {
-    use acadrust::{
+    use snipe_acadrust::{
         objects::{ObjectType, XRecord},
         types::Handle,
     };
@@ -59,7 +59,7 @@ fn unused_ranges_are_consumed_and_new_public_references_are_seen() {
 }
 #[test]
 fn clone_insert_lookup_remove_restore_is_independent() {
-    use acadrust::entities::{EntityType, Line};
+    use snipe_acadrust::entities::{EntityType, Line};
     let original = CadDocument::new();
     let mut d = original.clone();
     let h = d.try_reserve_handles(1).unwrap().get(0).unwrap();
@@ -75,8 +75,8 @@ fn clone_insert_lookup_remove_restore_is_independent() {
 
 #[test]
 fn audit_clean_dangling_reference_still_reserves_its_number() {
-    use acadrust::objects::{ObjectType, XRecord, XRecordEntry};
-    use acadrust::types::Handle;
+    use snipe_acadrust::objects::{ObjectType, XRecord, XRecordEntry};
+    use snipe_acadrust::types::Handle;
     let mut d = CadDocument::new();
     let own = d.allocate_handle();
     let dangling = Handle::new(d.next_handle());
@@ -93,7 +93,7 @@ fn audit_clean_dangling_reference_still_reserves_its_number() {
 }
 #[test]
 fn stale_table_floor_is_reconciled_without_repair() {
-    use acadrust::{tables::Layer, types::Handle};
+    use snipe_acadrust::{tables::Layer, types::Handle};
     let mut d = CadDocument::new();
     let mut layer = Layer::new("high");
     layer.handle = Handle::new(9000);
@@ -107,7 +107,7 @@ fn assert_public_coverage_refusal(mut d: CadDocument) {
     let counters = (d.next_handle(), d.header.handle_seed);
     assert!(matches!(
         d.try_reserve_handles(1),
-        Err(acadrust::HandleReservationError::UninspectableData { .. })
+        Err(snipe_acadrust::HandleReservationError::UninspectableData { .. })
     ));
     assert_eq!((d.next_handle(), d.header.handle_seed), counters);
     assert_eq!(format!("{d:?}"), before);
@@ -115,7 +115,7 @@ fn assert_public_coverage_refusal(mut d: CadDocument) {
 
 #[test]
 fn every_common_raw_carrier_refuses_without_discard() {
-    use acadrust::entities::{EntityType, Line, R12EntityMetadata, RawRecord};
+    use snipe_acadrust::entities::{EntityType, Line, R12EntityMetadata, RawRecord};
     for case in 0..4 {
         let mut d = CadDocument::new();
         let version = d.version;
@@ -145,7 +145,7 @@ fn every_common_raw_carrier_refuses_without_discard() {
 
 #[test]
 fn layout_style_and_order_raw_replays_refuse_even_when_empty() {
-    use acadrust::objects::{Layout, ObjectType, SortEntitiesTable, TableStyle};
+    use snipe_acadrust::objects::{Layout, ObjectType, SortEntitiesTable, TableStyle};
     for case in 0..3 {
         let mut d = CadDocument::new();
         let h = d.allocate_handle();
@@ -177,7 +177,7 @@ fn layout_style_and_order_raw_replays_refuse_even_when_empty() {
 
 #[test]
 fn all_declared_text_field_carriers_refuse() {
-    use acadrust::entities::{
+    use snipe_acadrust::entities::{
         AttributeDefinition, AttributeEntity, Dimension, DimensionAligned, EntityType, MText, Text,
     };
     let mut text = Text::new();
@@ -206,17 +206,17 @@ fn all_declared_text_field_carriers_refuse() {
     }
     let mut d = CadDocument::new();
     let h = d.allocate_handle();
-    let mut style = acadrust::objects::MultiLeaderStyle::default();
+    let mut style = snipe_acadrust::objects::MultiLeaderStyle::default();
     style.handle = h;
     style.default_text = "%<field>".into();
     d.objects
-        .insert(h, acadrust::objects::ObjectType::MultiLeaderStyle(style));
+        .insert(h, snipe_acadrust::objects::ObjectType::MultiLeaderStyle(style));
     assert_public_coverage_refusal(d);
 }
 
 #[test]
 fn multiline_attribute_flags_and_embedded_payloads_refuse_independently() {
-    use acadrust::entities::{AttributeDefinition, AttributeEntity, EntityType, MText, MTextFlag};
+    use snipe_acadrust::entities::{AttributeDefinition, AttributeEntity, EntityType, MText, MTextFlag};
     for definition in [false, true] {
         for embedded in [false, true] {
             let e = if definition {
@@ -245,7 +245,7 @@ fn multiline_attribute_flags_and_embedded_payloads_refuse_independently() {
 
 #[test]
 fn null_primary_identity_refuses_but_zero_count_does_not_certify_it() {
-    use acadrust::{
+    use snipe_acadrust::{
         objects::{ObjectType, XRecord},
         types::Handle,
     };
@@ -255,7 +255,7 @@ fn null_primary_identity_refuses_but_zero_count_does_not_certify_it() {
     let before = format!("{d:?}");
     assert!(matches!(
         d.try_reserve_handles(1),
-        Err(acadrust::HandleReservationError::InconsistentDocument { .. })
+        Err(snipe_acadrust::HandleReservationError::InconsistentDocument { .. })
     ));
     assert_eq!(format!("{d:?}"), before);
     assert!(d.try_reserve_handles(0).unwrap().is_empty());
@@ -264,7 +264,7 @@ fn null_primary_identity_refuses_but_zero_count_does_not_certify_it() {
 
 #[test]
 fn identity_at_exact_old_next_handle_is_not_reissued() {
-    use acadrust::{
+    use snipe_acadrust::{
         objects::{ObjectType, XRecord},
         types::Handle,
     };
@@ -279,7 +279,7 @@ fn identity_at_exact_old_next_handle_is_not_reissued() {
 
 #[test]
 fn signed_attribute_thickness_is_scalar_and_preserved() {
-    use acadrust::entities::{AttributeDefinition, AttributeEntity, EntityType};
+    use snipe_acadrust::entities::{AttributeDefinition, AttributeEntity, EntityType};
     for thickness in [-3.25, 2.5] {
         let mut d = CadDocument::new();
         let mut definition =
@@ -306,11 +306,11 @@ fn signed_attribute_thickness_is_scalar_and_preserved() {
 
 #[test]
 fn new_map_object_data_classes_remain_uninspectable() {
-    use acadrust::objects::{
+    use snipe_acadrust::objects::{
         ClassObject, ClassObjectData, ObjectDataDescriptor, ObjectDataDictionary, ObjectDataRecord,
         ObjectType,
     };
-    use acadrust::types::Handle;
+    use snipe_acadrust::types::Handle;
     let kinds = [
         ClassObjectData::ObjectDataDictionary(ObjectDataDictionary {
             entries: vec![("dangling".into(), Handle::new(9000))],

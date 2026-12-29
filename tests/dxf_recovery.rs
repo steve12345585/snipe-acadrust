@@ -1,6 +1,6 @@
 use std::io::Cursor;
 
-use acadrust::{DxfReader, DxfReaderConfiguration};
+use snipe_acadrust::{DxfReader, DxfReaderConfiguration};
 
 fn malformed_entities_dxf() -> Vec<u8> {
     br#"0

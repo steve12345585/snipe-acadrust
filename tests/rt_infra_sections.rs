@@ -10,15 +10,15 @@
 //! - views of sampled sections are not written; the unsampled view constants are -20..20 in elevation
 //!   with the line's offsets padded by 20 and rounded out to 10 (§3j).
 
-use acadrust::classes::arch::ArchEntityData;
-use acadrust::classes::civil::{
+use snipe_acadrust::classes::arch::ArchEntityData;
+use snipe_acadrust::classes::civil::{
     add_alignment, add_sample_line, add_sample_line_group, add_sections, add_section_view,
     add_section_view_group, add_tin_surface,
 };
-use acadrust::classes::civil::{SectionViewFrame, SectionViewGroupPlot};
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::types::{DxfVersion, Handle, Vector2, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::classes::civil::{SectionViewFrame, SectionViewGroupPlot};
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::types::{DxfVersion, Handle, Vector2, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 fn v(x: f64, y: f64) -> Vector2 {
     Vector2::new(x, y)

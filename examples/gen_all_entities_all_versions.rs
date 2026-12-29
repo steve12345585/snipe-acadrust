@@ -1,12 +1,12 @@
-use acadrust::entities::acis::{SatDocument, SatPointer, SatToken, Sense, Sidedness};
-use acadrust::entities::dimension::DimensionLinear;
-use acadrust::entities::hatch::{
+use snipe_acadrust::entities::acis::{SatDocument, SatPointer, SatToken, Sense, Sidedness};
+use snipe_acadrust::entities::dimension::DimensionLinear;
+use snipe_acadrust::entities::hatch::{
     BoundaryEdge, BoundaryPath, BoundaryPathFlags, LineEdge, PolylineEdge,
 };
-use acadrust::entities::mesh::Mesh;
-use acadrust::entities::mline::MLine;
-use acadrust::entities::multileader::MultiLeader;
-use acadrust::entities::polyface_mesh::PolyfaceMesh;
+use snipe_acadrust::entities::mesh::Mesh;
+use snipe_acadrust::entities::mline::MLine;
+use snipe_acadrust::entities::multileader::MultiLeader;
+use snipe_acadrust::entities::polyface_mesh::PolyfaceMesh;
 /// Generate DWG files for every supported entity type × every DWG version.
 ///
 /// Output structure:  target/entities_dwg/<VERSION>/entity_<VERSION>_<TYPE>.dwg
@@ -16,9 +16,9 @@ use acadrust::entities::polyface_mesh::PolyfaceMesh;
 ///
 /// Some entity types are only available from certain versions onwards.
 /// MESH and MULTILEADER require class-based type codes (R2000+).
-use acadrust::entities::*;
-use acadrust::types::{DxfVersion, Vector2, Vector3};
-use acadrust::{BlockRecord, CadDocument, DwgWriter, TableEntry};
+use snipe_acadrust::entities::*;
+use snipe_acadrust::types::{DxfVersion, Vector2, Vector3};
+use snipe_acadrust::{BlockRecord, CadDocument, DwgWriter, TableEntry};
 
 /// All DWG versions to test
 const VERSIONS: &[(DxfVersion, &str)] = &[

@@ -8,8 +8,8 @@ use std::sync::{Arc, Mutex};
 #[cfg(not(all(feature = "parallel", not(target_arch = "wasm32"))))]
 use std::thread::ThreadId;
 
-use acadrust::entities::{EntityType, Line};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, Vector3};
+use snipe_acadrust::entities::{EntityType, Line};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, Vector3};
 
 const LINE_COUNT: usize = 2048;
 

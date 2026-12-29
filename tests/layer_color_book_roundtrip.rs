@@ -1,10 +1,10 @@
 use std::io::Cursor;
 
-use acadrust::entities::{EntityType, Line};
-use acadrust::objects::{BookColor, ObjectType};
-use acadrust::tables::Layer;
-use acadrust::types::{Color, DxfVersion, Handle};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::entities::{EntityType, Line};
+use snipe_acadrust::objects::{BookColor, ObjectType};
+use snipe_acadrust::tables::Layer;
+use snipe_acadrust::types::{Color, DxfVersion, Handle};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 
 #[test]
 fn layer_color_book_identity_survives_dwg_roundtrip() {

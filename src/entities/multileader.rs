@@ -896,8 +896,8 @@ impl Default for MultiLeaderAnnotContext {
 /// # Example
 ///
 /// ```ignore
-/// use acadrust::entities::MultiLeader;
-/// use acadrust::types::Vector3;
+/// use snipe_acadrust::entities::MultiLeader;
+/// use snipe_acadrust::types::Vector3;
 ///
 /// // Create a multileader with text content
 /// let mut mleader = MultiLeader::new();

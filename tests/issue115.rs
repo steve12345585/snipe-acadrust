@@ -1,8 +1,8 @@
 use std::io::Cursor;
 
-use acadrust::tables::Layer;
-use acadrust::types::{Color, DxfVersion};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfWriter};
+use snipe_acadrust::tables::Layer;
+use snipe_acadrust::types::{Color, DxfVersion};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfWriter};
 
 const RGB: Color = Color::from_rgb(200, 100, 50);
 

@@ -2,8 +2,8 @@
 //! with every cut capped so each member is closed again.
 #![cfg(feature = "export")]
 
-use acadrust::io::export::gltf::split::{check_mesh, heal_cracks, split_into_members, AxisPlane, MeshPiece};
-use acadrust::types::Vector3;
+use snipe_acadrust::io::export::gltf::split::{check_mesh, heal_cracks, split_into_members, AxisPlane, MeshPiece};
+use snipe_acadrust::types::Vector3;
 use std::collections::HashSet;
 
 /// Closed mesh of unit voxels: one outward quad on every face between a

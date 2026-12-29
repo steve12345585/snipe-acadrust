@@ -8,7 +8,7 @@
 //! name of that other class. ODA refuses such a proxy ("No ClassId") and
 //! recovers the whole file.
 
-use acadrust::{
+use snipe_acadrust::{
     classes::{DxfClass, DxfClassCollection},
     entities::{
         extended_entity::{ExtendedEntity, ExtendedEntityData, ProxyEntityData},

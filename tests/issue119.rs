@@ -1,4 +1,4 @@
-use acadrust::types::Transparency;
+use snipe_acadrust::types::Transparency;
 
 #[test]
 fn dwg_explicit_transparency_uses_the_by_alpha_method() {

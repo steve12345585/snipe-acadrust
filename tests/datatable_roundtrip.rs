@@ -1,18 +1,18 @@
 use std::io::Cursor;
 
-use acadrust::io::dwg::dwg_stream_readers::{
+use snipe_acadrust::io::dwg::dwg_stream_readers::{
     handle_reader::read_handles, merged_reader::DwgMergedReader, object_reader::DwgObjectReader,
 };
-use acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
-use acadrust::io::dwg::dwg_version::DwgVersion;
-use acadrust::objects::{
+use snipe_acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
+use snipe_acadrust::io::dwg::dwg_version::DwgVersion;
+use snipe_acadrust::objects::{
     ClassObject, ClassObjectData, DataTable, DataTableCellType, DataTableColumn, DataTableValue,
     LayerFilter, ObjectType,
 };
-use acadrust::tables::Layer;
-use acadrust::types::DxfVersion;
-use acadrust::types::Vector3;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, Handle};
+use snipe_acadrust::tables::Layer;
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::types::Vector3;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, Handle};
 
 fn table(document: &CadDocument) -> &DataTable {
     document
@@ -142,7 +142,7 @@ fn dwg_writer_uses_native_point_and_soft_pointer_encodings() {
     assert_eq!(record.read_variable_text(), "ObjectId");
     assert_eq!(
         record.read_typed_handle(),
-        (2, acadrust::io::dwg::DwgReferenceType::SoftPointer)
+        (2, snipe_acadrust::io::dwg::DwgReferenceType::SoftPointer)
     );
 }
 

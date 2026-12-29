@@ -13,14 +13,14 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{EntityType, Line};
-use acadrust::io::dwg::dwg_stream_readers::object_reader::DwgObjectReader;
-use acadrust::io::dwg::dwg_stream_writers::object_writer::DwgObjectWriter;
-use acadrust::io::dwg::DwgReferenceType;
-use acadrust::objects::{ObjectType, PlotSettings};
-use acadrust::tables::{Layer, View};
-use acadrust::types::{DxfVersion, Handle};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfWriter};
+use snipe_acadrust::entities::{EntityType, Line};
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::DwgObjectReader;
+use snipe_acadrust::io::dwg::dwg_stream_writers::object_writer::DwgObjectWriter;
+use snipe_acadrust::io::dwg::DwgReferenceType;
+use snipe_acadrust::objects::{ObjectType, PlotSettings};
+use snipe_acadrust::tables::{Layer, View};
+use snipe_acadrust::types::{DxfVersion, Handle};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfWriter};
 
 /// A drawing on disk: one layer besides "0", carrying one entity.
 fn source_document(version: DxfVersion) -> CadDocument {

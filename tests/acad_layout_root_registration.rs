@@ -13,8 +13,8 @@
 //! document with a second layout, exactly the shape of the vertical-slice
 //! drawing that exposed the finding.
 
-use acadrust::objects::ObjectType;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfVersion, DxfWriter};
+use snipe_acadrust::objects::ObjectType;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfVersion, DxfWriter};
 use std::io::Cursor;
 
 /// A fresh document with Model + Layout1 plus a session-created layout
@@ -26,20 +26,20 @@ fn document_with_extra_layout() -> CadDocument {
     doc
 }
 
-fn root_dict<'a>(doc: &'a CadDocument) -> &'a acadrust::objects::Dictionary {
+fn root_dict<'a>(doc: &'a CadDocument) -> &'a snipe_acadrust::objects::Dictionary {
     match doc.objects.get(&doc.header.named_objects_dict_handle) {
         Some(ObjectType::Dictionary(dict)) => dict,
         _ => panic!("root named-objects dictionary missing"),
     }
 }
 
-fn root_acad_layout_entry(doc: &CadDocument) -> Option<acadrust::Handle> {
+fn root_acad_layout_entry(doc: &CadDocument) -> Option<snipe_acadrust::Handle> {
     root_dict(doc).get("ACAD_LAYOUT")
 }
 
-fn layout_dictionary_handle(doc: &CadDocument) -> acadrust::Handle {
+fn layout_dictionary_handle(doc: &CadDocument) -> snipe_acadrust::Handle {
     // The dictionary that owns LAYOUT objects is the ACAD_LAYOUT dictionary.
-    let mut candidates: Vec<acadrust::Handle> = doc
+    let mut candidates: Vec<snipe_acadrust::Handle> = doc
         .objects
         .iter()
         .filter_map(|(_handle, object)| match object {

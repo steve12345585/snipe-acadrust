@@ -1,10 +1,10 @@
-use acadrust::entities::acis::{SatDocument, SatSplineSurface};
+use snipe_acadrust::entities::acis::{SatDocument, SatSplineSurface};
 
 const HEADER: &str = "22300 1 1 0\n\
 33 Open Design Alliance ACIS Builder 14 ACIS 223.00 NT 24 Mon Oct 26 07:34:15 2026\n\
 1 1e-006 1e-010\n";
 
-fn surface(record: &str) -> acadrust::entities::acis::SatBSplineSurface {
+fn surface(record: &str) -> snipe_acadrust::entities::acis::SatBSplineSurface {
     let document = SatDocument::parse(&format!("{HEADER}{record}\nEnd-of-ACIS-data\n")).unwrap();
     let record = document
         .records

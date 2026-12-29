@@ -1,7 +1,7 @@
 //! Serde retains typed references and provenance without exposing raw DWG storage.
 #![cfg(feature = "serde")]
 
-use acadrust::{
+use snipe_acadrust::{
     entities::{EntityCommon, EntityType, Helix, Line, RawRecord, Spline},
     objects::{AssociativeObject, ObjectType},
     types::{DxfVersion, Handle},

@@ -11,12 +11,12 @@
 //! Assembly-2a's "Centerline EG" section, from the kind word after the
 //! 138-bit stamp to the entries' last bit).
 
-use acadrust::classes::arch::ArchEntityData;
-use acadrust::classes::civil::{add_alignment, add_surface_profile, add_surface_profile_with_chain, add_tin_surface, ensure_civil};
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::io::dwg::{DwgReader, DwgWriter};
-use acadrust::types::{DxfVersion, Handle, Vector2};
-use acadrust::CadDocument;
+use snipe_acadrust::classes::arch::ArchEntityData;
+use snipe_acadrust::classes::civil::{add_alignment, add_surface_profile, add_surface_profile_with_chain, add_tin_surface, ensure_civil};
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::io::dwg::{DwgReader, DwgWriter};
+use snipe_acadrust::types::{DxfVersion, Handle, Vector2};
+use snipe_acadrust::CadDocument;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 static SCRATCH: AtomicUsize = AtomicUsize::new(0);
@@ -53,7 +53,7 @@ fn roundtrip(doc: &CadDocument, tag: &str) -> CadDocument {
 fn drawing_with_alignment_and_surface() -> (CadDocument, Handle, Handle) {
     let mut doc = drawing();
     let al = add_alignment(&mut doc, "AL1", &[Vector2::new(0.0, 0.0), Vector2::new(4000.0, 0.0)], None).unwrap();
-    let pts = [(0.0, -10.0), (4000.0, -10.0), (0.0, 10.0), (4000.0, 10.0)].map(|(x, y)| acadrust::types::Vector3::new(x, y, 5.0));
+    let pts = [(0.0, -10.0), (4000.0, -10.0), (0.0, 10.0), (4000.0, 10.0)].map(|(x, y)| snipe_acadrust::types::Vector3::new(x, y, 5.0));
     let s = add_tin_surface(&mut doc, "S1", &pts, None).unwrap();
     (doc, al, s)
 }

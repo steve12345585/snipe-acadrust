@@ -2,10 +2,10 @@
 //! write and read, as a radius dimension does, and a radius dimension's
 //! base keeps its chord point as the DWG reader keeps it (#603).
 
-use acadrust::entities::{Dimension, DimensionDiameter, DimensionRadius, EntityType};
-use acadrust::io::dxf::{DxfReader, DxfWriter};
-use acadrust::types::Vector3;
-use acadrust::CadDocument;
+use snipe_acadrust::entities::{Dimension, DimensionDiameter, DimensionRadius, EntityType};
+use snipe_acadrust::io::dxf::{DxfReader, DxfWriter};
+use snipe_acadrust::types::Vector3;
+use snipe_acadrust::CadDocument;
 use std::io::Cursor;
 
 #[test]

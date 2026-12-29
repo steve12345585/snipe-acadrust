@@ -7,16 +7,16 @@
 //! the stagger line height stay at their fixed values, so only the
 //! written weeding, stagger and label visibility are asserted.
 
-use acadrust::classes::arch::ArchEntityData;
-use acadrust::classes::civil::{
+use snipe_acadrust::classes::arch::ArchEntityData;
+use snipe_acadrust::classes::civil::{
     add_alignment, add_profile, add_profile_view, add_profile_view_style,
     add_profile_view_with_bands, add_profile_view_with_range, ensure_civil, BandKind,
     BandStagger, ProfileViewBand, ProfileViewFrame,
 };
-use acadrust::classes::civil::ProfileViewStyleSettings;
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::types::{DxfVersion, Handle, Vector2};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::classes::civil::ProfileViewStyleSettings;
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::types::{DxfVersion, Handle, Vector2};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 fn v(x: f64, y: f64) -> Vector2 {
     Vector2::new(x, y)
@@ -119,7 +119,7 @@ fn profile_view_style_and_label_groups_survive() {
     let (mut doc, al, pf) = drawing();
     let style = add_profile_view_style(&mut doc, "VS-RT", 5.0).unwrap();
     let view = add_profile_view(&mut doc, al, "PV-STYLE", v(0.0, -100.0), None).unwrap();
-    let styled = acadrust::classes::civil::add_profile_view_with_style(
+    let styled = snipe_acadrust::classes::civil::add_profile_view_with_style(
         &mut doc,
         al,
         "PV-EXAG",
@@ -138,7 +138,7 @@ fn profile_view_style_and_label_groups_survive() {
         .objects
         .get(&style)
         .map(|o| match o {
-            acadrust::objects::ObjectType::Arch(a) => a.clone(),
+            snipe_acadrust::objects::ObjectType::Arch(a) => a.clone(),
             _ => panic!("the style is not an Arch object"),
         })
         .unwrap();
@@ -214,8 +214,8 @@ fn profile_view_style_and_label_groups_survive() {
 #[test]
 fn profile_view_bands_survive() {
     let (mut doc, al, _) = drawing();
-    let group = acadrust::classes::civil::add_sample_line_group(&mut doc, al, "SLG-BAND", None).unwrap();
-    acadrust::classes::civil::add_sample_line(&mut doc, group, "SL-B1", 40.0, 10.0, 10.0, None).unwrap();
+    let group = snipe_acadrust::classes::civil::add_sample_line_group(&mut doc, al, "SLG-BAND", None).unwrap();
+    snipe_acadrust::classes::civil::add_sample_line(&mut doc, group, "SL-B1", 40.0, 10.0, 10.0, None).unwrap();
     let below = [BandKind::ProfileData, BandKind::VerticalGeometry, BandKind::HorizontalGeometry];
     let bands: Vec<ProfileViewBand> = below
         .iter()

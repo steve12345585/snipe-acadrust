@@ -4,16 +4,16 @@
 //! on and a TV after the component type in R2004 and older, where it was read
 //! as the first field.
 
-use acadrust::io::dwg::dwg_reference_type::DwgReferenceType;
-use acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
-use acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
-use acadrust::io::dwg::dwg_stream_readers::object_reader::dgn_linestyle::read_dgn_line_style_data;
-use acadrust::io::dwg::dwg_stream_writers::DwgMergedWriter;
-use acadrust::io::dwg::DwgVersion;
-use acadrust::objects::{
+use snipe_acadrust::io::dwg::dwg_reference_type::DwgReferenceType;
+use snipe_acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::dgn_linestyle::read_dgn_line_style_data;
+use snipe_acadrust::io::dwg::dwg_stream_writers::DwgMergedWriter;
+use snipe_acadrust::io::dwg::DwgVersion;
+use snipe_acadrust::objects::{
     DgnLineStyleData, DgnLsComponentData, DgnLsComponentType, DgnLsSymbolComponent,
 };
-use acadrust::types::{DxfVersion, Handle};
+use snipe_acadrust::types::{DxfVersion, Handle};
 
 const UID: [u8; 16] = [
     0x91, 0x0e, 0x5c, 0x23, 0x6b, 0xd4, 0x41, 0x7a, 0xb2, 0x38, 0xe7, 0x0f, 0x54, 0xc9, 0x1d, 0x86,

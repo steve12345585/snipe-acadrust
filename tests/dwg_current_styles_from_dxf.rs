@@ -4,9 +4,9 @@
 //! Issue #227: DWG write and read lose the current text and dimension styles ($TEXTSTYLE, $DIMSTYLE):
 //! they become Standard.
 
-use acadrust::tables::{DimStyle, TextStyle};
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader};
+use snipe_acadrust::tables::{DimStyle, TextStyle};
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader};
 use std::io::Cursor;
 
 const DXF_CUSTOM_STYLES: &str = r#"  0

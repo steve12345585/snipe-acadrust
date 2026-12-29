@@ -8,7 +8,7 @@
 //! # Example
 //!
 //! ```rust,ignore
-//! use acadrust::io::import::gltf::GltfImporter;
+//! use snipe_acadrust::io::import::gltf::GltfImporter;
 //!
 //! let doc = GltfImporter::from_file("model.glb")?.import()?;
 //! ```

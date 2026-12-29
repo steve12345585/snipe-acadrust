@@ -1,9 +1,9 @@
 use std::io::Cursor;
 
-use acadrust::entities::polygon_mesh::{PolygonMesh, PolygonMeshVertex};
-use acadrust::entities::{EntityType, Polyline3D, Vertex3DPolyline};
-use acadrust::tables::Layer;
-use acadrust::{CadDocument, Color, DwgReader, DwgWriter, DxfVersion, DxfWriter, Vector3};
+use snipe_acadrust::entities::polygon_mesh::{PolygonMesh, PolygonMeshVertex};
+use snipe_acadrust::entities::{EntityType, Polyline3D, Vertex3DPolyline};
+use snipe_acadrust::tables::Layer;
+use snipe_acadrust::{CadDocument, Color, DwgReader, DwgWriter, DxfVersion, DxfWriter, Vector3};
 
 const VERSIONS: [DxfVersion; 4] = [
     DxfVersion::AC1018,

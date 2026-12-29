@@ -1,7 +1,7 @@
 //! Strings in pre-7.0 SAT record data are `<length> <text>`, without the `@`
 //! that ACIS 7.0 puts in front of the length.
 
-use acadrust::entities::acis::{
+use snipe_acadrust::entities::acis::{
     upgrade_records_from_v400, SabReader, SabWriter, SatDocument, SatRecord, SatToken,
 };
 

@@ -11,12 +11,12 @@
 use std::io::Cursor;
 use std::sync::Arc;
 
-use acadrust::entities::{EntityType, Line, RawRecord, Text};
-use acadrust::io::dwg::dwg_reference_type::DwgReferenceType;
-use acadrust::io::dwg::dwg_stream_writers::DwgMergedWriter;
-use acadrust::io::dwg::{DwgReadOptions, DwgVersion};
-use acadrust::types::{Color, DxfVersion, Handle, LineWeight, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::entities::{EntityType, Line, RawRecord, Text};
+use snipe_acadrust::io::dwg::dwg_reference_type::DwgReferenceType;
+use snipe_acadrust::io::dwg::dwg_stream_writers::DwgMergedWriter;
+use snipe_acadrust::io::dwg::{DwgReadOptions, DwgVersion};
+use snipe_acadrust::types::{Color, DxfVersion, Handle, LineWeight, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 /// Complex colour plus AcDbColor reference: a colour-book colour.
 const BOOK_COLOR: u16 = 0x8000 | 0x4000;

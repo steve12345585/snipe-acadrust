@@ -2,12 +2,12 @@
 //! of an erased dimension are left out on write: they point at nothing a
 //! reader can resolve, and older readers crash on them.
 
-use acadrust::entities::{EntityType, Line};
-use acadrust::objects::{
+use snipe_acadrust::entities::{EntityType, Line};
+use snipe_acadrust::objects::{
     AssocDimensionAssociation, AssociativeData, AssociativeObject, ObjectType, SortEntitiesTable,
 };
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, Handle};
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, Handle};
 use std::io::Cursor;
 
 fn dimassoc(doc: &mut CadDocument, dimension: Handle) -> Handle {

@@ -13,8 +13,8 @@
 //!   writer keeps the unrotated outline (§3m), so only the insertion
 //!   point and the rotation itself are asserted for a turned structure.
 
-use acadrust::classes::arch::ArchEntityData;
-use acadrust::classes::civil::{
+use snipe_acadrust::classes::arch::ArchEntityData;
+use snipe_acadrust::classes::civil::{
     add_pipe, add_pipe_network, add_pipe_of_family, add_pressure_appurtenance,
     add_pressure_arc_pipe, add_pressure_cross, add_pressure_fitting, add_pressure_network,
     add_pressure_pipe, add_pressure_pipe_of_size, add_pressure_tee,
@@ -22,10 +22,10 @@ use acadrust::classes::civil::{
     network_part_families, network_structure_size_fields, pressure_part_descriptions, PressurePipe,
     set_network_part_name, StructureSizeChoice,
 };
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::objects::ObjectType;
-use acadrust::types::{DxfVersion, Handle, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::objects::ObjectType;
+use snipe_acadrust::types::{DxfVersion, Handle, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 fn v(x: f64, y: f64, z: f64) -> Vector3 {
     Vector3::new(x, y, z)
@@ -218,8 +218,8 @@ fn renamed_part_keeps_its_name_and_record() {
     assert_eq!(p_conn.len(), 1);
     assert_eq!(connector_part(&back, p_conn[0]), p.value());
     // A native entity is not a network part.
-    let line = acadrust::entities::Line { common: Default::default(), start: v(0.0, 0.0, 0.0), end: v(1.0, 0.0, 0.0), thickness: 0.0, normal: v(0.0, 0.0, 1.0) };
-    let lh = doc.add_entity(acadrust::entities::EntityType::Line(line)).unwrap();
+    let line = snipe_acadrust::entities::Line { common: Default::default(), start: v(0.0, 0.0, 0.0), end: v(1.0, 0.0, 0.0), thickness: 0.0, normal: v(0.0, 0.0, 1.0) };
+    let lh = doc.add_entity(snipe_acadrust::entities::EntityType::Line(line)).unwrap();
     assert!(set_network_part_name(&mut doc, lh, "X").is_err());
 }
 

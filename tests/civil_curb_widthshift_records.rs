@@ -17,9 +17,9 @@
 //! - each quadrant profile ends at its alignment's plan length (the
 //!   harvest's totals).
 
-use acadrust::classes::civil::{AlignmentElementKind, AlignmentType, ProfilePiece};
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::DwgReader;
+use snipe_acadrust::classes::civil::{AlignmentElementKind, AlignmentType, ProfilePiece};
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::DwgReader;
 
 /// What one drawing's quadrant records decoded to.
 struct Quadrants {

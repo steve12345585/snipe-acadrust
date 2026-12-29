@@ -7,17 +7,17 @@
 //! components came back with no strokes, and AutoCAD discarded them as
 //! improperly read once the drawing was saved.
 
-use acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
-use acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
-use acadrust::io::dwg::dwg_stream_readers::object_reader::dgn_linestyle::read_dgn_line_style_data;
-use acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
-use acadrust::io::dwg::DwgVersion;
-use acadrust::objects::{
+use snipe_acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::dgn_linestyle::read_dgn_line_style_data;
+use snipe_acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
+use snipe_acadrust::io::dwg::DwgVersion;
+use snipe_acadrust::objects::{
     DgnLineStyleData, DgnLineStyleObject, DgnLsComponentData, DgnLsComponentType, DgnLsPhaseMode,
     DgnLsStroke, DgnLsStrokePattern, ObjectType,
 };
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 use std::io::Cursor;
 
 const UID: [u8; 16] = [

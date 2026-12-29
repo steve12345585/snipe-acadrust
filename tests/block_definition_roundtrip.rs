@@ -1,9 +1,9 @@
 use std::io::Cursor;
 
-use acadrust::entities::{EntityType, Line};
-use acadrust::tables::BlockRecord;
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::entities::{EntityType, Line};
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 
 fn dxf_roundtrip(doc: &CadDocument) -> CadDocument {
     let bytes = DxfWriter::new(doc)
@@ -108,7 +108,7 @@ fn an_explicit_attribute_flag_survives_without_attribute_definitions() {
 
 #[test]
 fn a_layout_block_record_never_gets_the_attribute_flag() {
-    use acadrust::entities::AttributeDefinition;
+    use snipe_acadrust::entities::AttributeDefinition;
     for version in [DxfVersion::AC1018, DxfVersion::AC1032] {
         let mut doc = CadDocument::with_version(version);
         let attdef = AttributeDefinition::new("TAG".into(), "Prompt".into(), String::new());

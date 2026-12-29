@@ -1,13 +1,13 @@
 use std::collections::{HashMap, HashSet};
 use std::io::Cursor;
 
-use acadrust::entities::{Insert, Line};
-use acadrust::io::dwg::dwg_stream_readers::object_reader::{tables, DwgObjectReader};
-use acadrust::io::dwg::dwg_stream_writers::object_writer::DwgObjectWriter;
-use acadrust::io::dwg::dwg_version::DwgVersion;
-use acadrust::objects::ObjectType;
-use acadrust::tables::BlockRecord;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, EntityType, Handle, Vector3};
+use snipe_acadrust::entities::{Insert, Line};
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::{tables, DwgObjectReader};
+use snipe_acadrust::io::dwg::dwg_stream_writers::object_writer::DwgObjectWriter;
+use snipe_acadrust::io::dwg::dwg_version::DwgVersion;
+use snipe_acadrust::objects::ObjectType;
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, EntityType, Handle, Vector3};
 
 fn drawing(version: DxfVersion) -> (CadDocument, Vec<(Handle, Handle)>) {
     let mut doc = CadDocument::with_version(version);
@@ -211,7 +211,7 @@ fn changing_active_layout_preserves_cached_entity_owners_and_layout_links() {
     let mut reader = DwgReader::from_stream(Cursor::new(bytes));
     let info = reader.read_file_header().unwrap();
     let header_bytes = reader.get_section_buffer("AcDb:Header", &info).unwrap();
-    let header = acadrust::io::dwg::dwg_stream_readers::header_reader::read_header(
+    let header = snipe_acadrust::io::dwg::dwg_stream_readers::header_reader::read_header(
         &header_bytes,
         loaded.version,
         info.acad_maintenance_version,

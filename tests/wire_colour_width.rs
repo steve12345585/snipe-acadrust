@@ -4,14 +4,14 @@
 //! 256, as a full 32-bit long. Both must read; see also `tests/issue129.rs`
 //! for the bit-short forms.
 
-use acadrust::entities::acis::primitives::build_box;
-use acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
-use acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
-use acadrust::io::dwg::dwg_stream_readers::object_reader::entities::read_acis_entity;
-use acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
-use acadrust::io::dwg::DwgVersion;
-use acadrust::types::{Color, DxfVersion, Vector3};
-use acadrust::SabWriter;
+use snipe_acadrust::entities::acis::primitives::build_box;
+use snipe_acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::entities::read_acis_entity;
+use snipe_acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
+use snipe_acadrust::io::dwg::DwgVersion;
+use snipe_acadrust::types::{Color, DxfVersion, Vector3};
+use snipe_acadrust::SabWriter;
 
 const VERSIONS: [DxfVersion; 5] = [
     DxfVersion::AC1018,

@@ -1,4 +1,4 @@
-use acadrust::entities::proxy_graphics::{
+use snipe_acadrust::entities::proxy_graphics::{
     CheckedProxyGraphicRecord, CheckedProxyGraphics, ProxyGraphicRecord, ProxyGraphics,
 };
 
@@ -169,7 +169,7 @@ fn parametric_geometry_and_transform_records_are_typed() {
 
 #[test]
 fn styled_unicode_preserves_non_bmp_text_empty_font_requests_and_source_length() {
-    use acadrust::entities::proxy_graphics::ProxyGraphicCommand;
+    use snipe_acadrust::entities::proxy_graphics::ProxyGraphicCommand;
     let source = include_bytes!("fixtures/proxy_graphics/sample_ac1032_mleader_b1e.bin");
     let graphics = CheckedProxyGraphics::decode_checked(source).unwrap();
     let mut text = graphics
@@ -250,8 +250,8 @@ fn legacy_text_records_preserve_source_codepage_bytes() {
 
 #[test]
 fn reconstructed_snapshot_survives_production_dwg_and_both_dxf_writers() {
-    use acadrust::entities::{EntityType, MultiLeader};
-    use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfVersion, DxfWriter, Vector3};
+    use snipe_acadrust::entities::{EntityType, MultiLeader};
+    use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfVersion, DxfWriter, Vector3};
     use std::io::Cursor;
     let source = include_bytes!("fixtures/proxy_graphics/sample_ac1032_mleader_b1e.bin");
     let expected = CheckedProxyGraphics::decode_checked(source).unwrap();
@@ -297,8 +297,8 @@ fn reconstructed_snapshot_survives_production_dwg_and_both_dxf_writers() {
 /// of how AutoCAD/ARES encode owned tolerance content. No DIMSTYLE is inferred.
 #[test]
 fn experimental_tolerance_h1_preserves_tag_and_text_only() {
-    use acadrust::entities::{multileader::LeaderContentType, EntityType, MultiLeader};
-    use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, Vector3};
+    use snipe_acadrust::entities::{multileader::LeaderContentType, EntityType, MultiLeader};
+    use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, Vector3};
     use std::io::Cursor;
     let mut document = CadDocument::new();
     let mut value = MultiLeader::with_text(

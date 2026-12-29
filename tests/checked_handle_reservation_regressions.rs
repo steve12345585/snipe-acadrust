@@ -1,4 +1,4 @@
-use acadrust::{types::Handle, CadDocument};
+use snipe_acadrust::{types::Handle, CadDocument};
 
 fn reserve_for_reconstruction(document: &mut CadDocument) -> Handle {
     document.try_reserve_handles(1).unwrap().get(0).unwrap()
@@ -6,7 +6,7 @@ fn reserve_for_reconstruction(document: &mut CadDocument) -> Handle {
 
 #[test]
 fn reconstruction_does_not_reissue_a_directly_inserted_identity() {
-    use acadrust::tables::Layer;
+    use snipe_acadrust::tables::Layer;
     let mut d = CadDocument::new();
     let occupied = Handle::new(d.next_handle());
     let mut layer = Layer::new("occupied");
@@ -17,7 +17,7 @@ fn reconstruction_does_not_reissue_a_directly_inserted_identity() {
 
 #[test]
 fn reconstruction_does_not_bind_an_unrelated_dangling_xrecord_target() {
-    use acadrust::objects::{ObjectType, XRecord, XRecordEntry};
+    use snipe_acadrust::objects::{ObjectType, XRecord, XRecordEntry};
     let mut d = CadDocument::new();
     let own = d.allocate_handle();
     let target = Handle::new(d.next_handle());

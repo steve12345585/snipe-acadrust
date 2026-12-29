@@ -8,10 +8,10 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{EntityType, Line, Text};
-use acadrust::tables::{BlockRecord, Layer, TextStyle};
-use acadrust::types::{Color, DxfVersion, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::entities::{EntityType, Line, Text};
+use snipe_acadrust::tables::{BlockRecord, Layer, TextStyle};
+use snipe_acadrust::types::{Color, DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 
 fn dxf_roundtrip(doc: &CadDocument) -> CadDocument {
     let bytes = DxfWriter::new(doc)

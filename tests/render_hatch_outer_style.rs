@@ -4,13 +4,13 @@
 //! and left every other outer loop empty.
 #![cfg(feature = "render")]
 
-use acadrust::entities::{
+use snipe_acadrust::entities::{
     BoundaryEdge, BoundaryPath, EntityType, Hatch, HatchPattern, HatchPatternLine, HatchStyleType,
     PolylineEdge,
 };
-use acadrust::render::{compile, CompileOptions};
-use acadrust::types::Vector2;
-use acadrust::CadDocument;
+use snipe_acadrust::render::{compile, CompileOptions};
+use snipe_acadrust::types::Vector2;
+use snipe_acadrust::CadDocument;
 
 fn square(x: f64, y: f64, size: f64) -> BoundaryPath {
     let mut path = BoundaryPath::new();

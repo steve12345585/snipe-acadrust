@@ -1,13 +1,13 @@
 //! Map 3D Object Data: tables defined and records attached through the API
 //! survive DXF and DWG, as typed values.
 
-use acadrust::entities::{EntityType, Line};
-use acadrust::objects::{
+use snipe_acadrust::entities::{EntityType, Line};
+use snipe_acadrust::objects::{
     ClassObject, ClassObjectData, ObjectDataField, ObjectDataTable, ObjectDataType,
     ObjectDataValue, ObjectType,
 };
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, Handle};
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, Handle};
 use std::io::Cursor;
 
 fn table() -> ObjectDataTable {

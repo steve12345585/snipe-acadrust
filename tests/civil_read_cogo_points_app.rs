@@ -8,11 +8,11 @@
 //! Without both, `cogo_points` decoded no application point database at
 //! all (0 of 538 in Survey-3.dwg, 0 of 2405 in Points-4a.dwg).
 
-use acadrust::classes::civil::{cogo_points, CogoPoint};
-use acadrust::DwgReader;
+use snipe_acadrust::classes::civil::{cogo_points, CogoPoint};
+use snipe_acadrust::DwgReader;
 
 /// The application's tutorial drawing, from `ACADRUST_CIVIL_TUTORIALS_DIR`.
-fn app_drawing(name: &str) -> Option<acadrust::CadDocument> {
+fn app_drawing(name: &str) -> Option<snipe_acadrust::CadDocument> {
     let dir = std::env::var_os("ACADRUST_CIVIL_TUTORIALS_DIR")?;
     let path = std::path::Path::new(&dir).join(name);
     if !path.exists() {

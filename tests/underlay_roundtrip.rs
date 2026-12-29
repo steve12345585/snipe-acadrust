@@ -9,11 +9,11 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::underlay::{Underlay, UnderlayDisplayFlags, UnderlayType};
-use acadrust::entities::EntityType;
-use acadrust::objects::{ObjectType, UnderlayDefinition};
-use acadrust::types::{DxfVersion, Handle, Vector2, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::entities::underlay::{Underlay, UnderlayDisplayFlags, UnderlayType};
+use snipe_acadrust::entities::EntityType;
+use snipe_acadrust::objects::{ObjectType, UnderlayDefinition};
+use snipe_acadrust::types::{DxfVersion, Handle, Vector2, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 
 fn dwg_roundtrip(doc: &CadDocument) -> CadDocument {
     let bytes = DwgWriter::write_to_vec(doc).expect("DWG write failed");

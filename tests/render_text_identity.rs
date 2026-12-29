@@ -5,10 +5,10 @@
 //! box around its insertion point.
 #![cfg(feature = "render")]
 
-use acadrust::entities::{EntityType, MText};
-use acadrust::render::{compile, CompileOptions};
-use acadrust::types::{Handle, Vector3};
-use acadrust::CadDocument;
+use snipe_acadrust::entities::{EntityType, MText};
+use snipe_acadrust::render::{compile, CompileOptions};
+use snipe_acadrust::types::{Handle, Vector3};
+use snipe_acadrust::CadDocument;
 
 fn mtext(doc: &mut CadDocument, value: &str, x: f64) -> Handle {
     let mut text = MText::new();
@@ -18,7 +18,7 @@ fn mtext(doc: &mut CadDocument, value: &str, x: f64) -> Handle {
     doc.add_entity(EntityType::MText(Box::new(text))).unwrap()
 }
 
-fn sources(scene: &acadrust::render::Scene) -> Vec<Handle> {
+fn sources(scene: &snipe_acadrust::render::Scene) -> Vec<Handle> {
     scene
         .strokes
         .iter()

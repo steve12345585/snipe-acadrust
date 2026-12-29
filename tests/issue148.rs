@@ -1,8 +1,8 @@
 //! Fixture-free coverage for the large, mixed-content DWG workload reported in #148.
 use std::io::Cursor;
 
-use acadrust::entities::{Circle, EntityType, Line, MText};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, Vector3};
+use snipe_acadrust::entities::{Circle, EntityType, Line, MText};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, Vector3};
 
 fn benchmark_scene() -> CadDocument {
     let mut document = CadDocument::with_version(DxfVersion::AC1032);

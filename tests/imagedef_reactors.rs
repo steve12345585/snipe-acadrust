@@ -3,9 +3,9 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{EntityType, RasterImage};
-use acadrust::objects::{ImageDefinition, ImageDefinitionReactor, ObjectType};
-use acadrust::{
+use snipe_acadrust::entities::{EntityType, RasterImage};
+use snipe_acadrust::objects::{ImageDefinition, ImageDefinitionReactor, ObjectType};
+use snipe_acadrust::{
     CadDocument, DwgReader, DwgWriter, DxfReader, DxfVersion, DxfWriter, Handle, Vector3,
 };
 

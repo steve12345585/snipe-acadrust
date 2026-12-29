@@ -8,8 +8,8 @@
 //! owner index, whose first match wins. Writing the same drawing twice must
 //! produce the same bytes.
 
-use acadrust::types::DxfVersion;
-use acadrust::{DwgReader, DwgWriter};
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{DwgReader, DwgWriter};
 
 fn write_twice(path: &str, version: DxfVersion) -> (Vec<u8>, Vec<u8>) {
     let mut first = DwgReader::from_file(path).expect("open first read");

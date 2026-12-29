@@ -4,13 +4,13 @@ use std::fs;
 use std::io::Cursor;
 use std::path::{Path, PathBuf};
 
-use acadrust::entities::acis::primitives::build_box;
-use acadrust::entities::solid3d::{Solid3D, Wire};
-use acadrust::entities::{CellRange, EntityType, Line, Table, Text};
-use acadrust::objects::ObjectType;
-use acadrust::tables::{AppId, Layer, LineType};
-use acadrust::xdata::{ExtendedData, ExtendedDataRecord, XDataValue};
-use acadrust::{
+use snipe_acadrust::entities::acis::primitives::build_box;
+use snipe_acadrust::entities::solid3d::{Solid3D, Wire};
+use snipe_acadrust::entities::{CellRange, EntityType, Line, Table, Text};
+use snipe_acadrust::objects::ObjectType;
+use snipe_acadrust::tables::{AppId, Layer, LineType};
+use snipe_acadrust::xdata::{ExtendedData, ExtendedDataRecord, XDataValue};
+use snipe_acadrust::{
     CadDocument, Color, DwgReader, DwgWriter, DxfVersion, DxfWriter, SabWriter, Vector3,
 };
 

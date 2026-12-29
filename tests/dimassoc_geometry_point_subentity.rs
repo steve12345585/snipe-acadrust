@@ -7,11 +7,11 @@
 
 use std::io::Cursor;
 
-use acadrust::objects::{
+use snipe_acadrust::objects::{
     AssocDimensionAssociation, AssocDimensionReference, AssociativeData, ObjectType,
 };
-use acadrust::types::Handle;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::types::Handle;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 
 const DIMASSOC: u64 = 0x401;
 

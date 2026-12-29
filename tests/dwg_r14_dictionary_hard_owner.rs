@@ -2,8 +2,8 @@
 //! (`read_dictionary`, `DxfVersion::AC1014`) must be written back: an R14 DWG
 //! round trip must keep `Dictionary::hard_owner`, as R2000+ round trips do.
 
-use acadrust::objects::ObjectType;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, Handle};
+use snipe_acadrust::objects::ObjectType;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, Handle};
 use std::io::Cursor;
 
 fn dwg_roundtrip(doc: &CadDocument, version: DxfVersion) -> CadDocument {

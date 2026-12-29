@@ -8,10 +8,10 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::table::{BorderPropertyFlags, CellEdgeFlags, CellStyle};
-use acadrust::entities::{EntityType, Table};
-use acadrust::types::{Color, DxfVersion, Handle, LineWeight, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::entities::table::{BorderPropertyFlags, CellEdgeFlags, CellStyle};
+use snipe_acadrust::entities::{EntityType, Table};
+use snipe_acadrust::types::{Color, DxfVersion, Handle, LineWeight, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 
 const TOP_VISIBILITY: i32 = 0x4000;
 const RIGHT_WEIGHT: i32 = 0x800;

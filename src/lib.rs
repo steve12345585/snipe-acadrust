@@ -61,7 +61,7 @@
 //! # fn main() -> Result<(), Box<dyn std::error::Error>> {
 //! # #[cfg(all(feature = "parallel", not(target_arch = "wasm32")))]
 //! # {
-//! use acadrust::DwgReader;
+//! use snipe_acadrust::DwgReader;
 //! use rayon::prelude::*;
 //!
 //! let pool = rayon::ThreadPoolBuilder::new().num_threads(4).build()?;
@@ -71,7 +71,7 @@
 //!         let mut reader = DwgReader::from_file(path)?;
 //!         let doc = reader.read()?;
 //!         Ok(doc.entities().count())
-//!     }).collect::<acadrust::Result<_>>()
+//!     }).collect::<snipe_acadrust::Result<_>>()
 //! })?;
 //! println!("Entity counts: {counts:?}");
 //! # }
@@ -86,10 +86,10 @@
 //! ## Quick Start — DXF
 //!
 //! ```rust,no_run
-//! use acadrust::DxfReader;
-//! use acadrust::DxfWriter;
+//! use snipe_acadrust::DxfReader;
+//! use snipe_acadrust::DxfWriter;
 //!
-//! # fn main() -> acadrust::Result<()> {
+//! # fn main() -> snipe_acadrust::Result<()> {
 //! let doc = DxfReader::from_file("input.dxf")?.read()?;
 //! println!("Entities: {}", doc.entities().count());
 //! DxfWriter::new(&doc).write_to_file("output.dxf")?;
@@ -100,9 +100,9 @@
 //! ## Quick Start — DWG
 //!
 //! ```rust,no_run
-//! use acadrust::{CadDocument, Color, DwgReader, DwgWriter, EntityType, Line};
+//! use snipe_acadrust::{CadDocument, Color, DwgReader, DwgWriter, EntityType, Line};
 //!
-//! # fn main() -> acadrust::Result<()> {
+//! # fn main() -> snipe_acadrust::Result<()> {
 //! let mut reader = DwgReader::from_file("input.dwg")?;
 //! let doc = reader.read()?;
 //! println!("Entities: {}", doc.entities().count());
@@ -124,9 +124,9 @@
 //! default.
 //!
 //! ```rust,no_run
-//! use acadrust::{DxfReader, DxfReaderConfiguration};
+//! use snipe_acadrust::{DxfReader, DxfReaderConfiguration};
 //!
-//! # fn main() -> acadrust::Result<()> {
+//! # fn main() -> snipe_acadrust::Result<()> {
 //! let config = DxfReaderConfiguration { failsafe: true, ..Default::default() };
 //! let outcome = DxfReader::from_file("drawing.dxf")?
 //!     .with_configuration(config)
@@ -143,10 +143,10 @@
 //! OBJ, glTF/GLB, and FBX by extension and converts them to a [`CadDocument`].
 //!
 //! ```rust,no_run
-//! # fn main() -> acadrust::Result<()> {
+//! # fn main() -> snipe_acadrust::Result<()> {
 //! # #[cfg(feature = "import")]
 //! # {
-//! use acadrust::{import_file, ImportConfig};
+//! use snipe_acadrust::{import_file, ImportConfig};
 //!
 //! let doc = import_file("model.glb", &ImportConfig::default())?;
 //! println!("Imported {} entities", doc.entities().count());
@@ -161,10 +161,10 @@
 //! be serialized to JSON using your chosen JSON crate.
 //!
 //! ```rust,no_run
-//! # fn main() -> acadrust::Result<()> {
+//! # fn main() -> snipe_acadrust::Result<()> {
 //! # #[cfg(feature = "serde")]
 //! # {
-//! use acadrust::{CadDocument, DxfReader};
+//! use snipe_acadrust::{CadDocument, DxfReader};
 //!
 //! let doc = DxfReader::from_file("drawing.dxf")?.read()?;
 //! let json = serde_json::to_string(&doc).unwrap();

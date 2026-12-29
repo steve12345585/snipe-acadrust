@@ -7,7 +7,7 @@
 //! # Reading
 //!
 //! ```rust,ignore
-//! use acadrust::DwgReader;
+//! use snipe_acadrust::DwgReader;
 //!
 //! let doc = DwgReader::from_file("drawing.dwg")?.read()?;
 //! ```
@@ -15,7 +15,7 @@
 //! # Writing
 //!
 //! ```rust,ignore
-//! use acadrust::DwgWriter;
+//! use snipe_acadrust::DwgWriter;
 //!
 //! DwgWriter::write_to_file("output.dwg", &doc)?;
 //! ```

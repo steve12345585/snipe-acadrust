@@ -4,9 +4,9 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{EntityType, Line};
-use acadrust::io::dwg::decompressor_ac18::decompress_ac18;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion};
+use snipe_acadrust::entities::{EntityType, Line};
+use snipe_acadrust::io::dwg::decompressor_ac18::decompress_ac18;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion};
 
 /// Section types of the AC18 page map and section map (system pages, headers not masked).
 const PAGE_MAP: u32 = 0x4163_0E3B;

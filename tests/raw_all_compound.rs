@@ -1,8 +1,8 @@
-use acadrust::entities::{AttributeEntity, EntityType, Insert, Polyline2D, Polyline3D, Vertex2D};
-use acadrust::io::dwg::dwg_stream_readers::object_reader::DwgObjectReader;
-use acadrust::io::dwg::dwg_stream_writers::object_writer::DwgObjectWriter;
-use acadrust::tables::BlockRecord;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, Handle, Vector3};
+use snipe_acadrust::entities::{AttributeEntity, EntityType, Insert, Polyline2D, Polyline3D, Vertex2D};
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::DwgObjectReader;
+use snipe_acadrust::io::dwg::dwg_stream_writers::object_writer::DwgObjectWriter;
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, Handle, Vector3};
 use std::collections::{BTreeMap, BTreeSet};
 use std::ffi::OsString;
 use std::io::Cursor;

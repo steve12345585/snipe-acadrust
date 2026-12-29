@@ -4,9 +4,9 @@
 
 use std::io::Cursor;
 
-use acadrust::types::DxfVersion;
-use acadrust::xdata::XDataValue;
-use acadrust::{CadDocument, DwgReadOptions, DwgReader, DwgWriter, DxfReader};
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::xdata::XDataValue;
+use snipe_acadrust::{CadDocument, DwgReadOptions, DwgReader, DwgWriter, DxfReader};
 
 const DXF: &str = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1032\n0\nENDSEC\n0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nAPPID\n70\n1\n0\nAPPID\n2\nACME\n70\n0\n0\nENDTAB\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n10\n0.0\n20\n0.0\n30\n0.0\n11\n1.0\n21\n1.0\n31\n0.0\n1001\nACME\n1000\nkept\n1070\n7\n0\nCIRCLE\n8\n0\n10\n5.0\n20\n5.0\n30\n0.0\n40\n2.0\n0\nENDSEC\n0\nEOF\n";
 

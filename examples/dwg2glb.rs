@@ -37,8 +37,8 @@
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
-use acadrust::io::export::gltf::{export_document, GlbExport, GlbOptions};
-use acadrust::{CadDocument, DwgReader, DxfReader};
+use snipe_acadrust::io::export::gltf::{export_document, GlbExport, GlbOptions};
+use snipe_acadrust::{CadDocument, DwgReader, DxfReader};
 use serde_json::{json, Value};
 
 const DEFAULT_TIMEOUT: Duration = Duration::from_secs(300);

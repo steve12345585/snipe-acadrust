@@ -3,15 +3,15 @@
 
 use std::f64::consts::{PI, TAU};
 
-use acadrust::document::FieldDef;
-use acadrust::entities::hatch::{
+use snipe_acadrust::document::FieldDef;
+use snipe_acadrust::entities::hatch::{
     BoundaryEdge, BoundaryPath, BoundaryPathFlags, CircularArcEdge, EllipticArcEdge, LineEdge,
     PolylineEdge,
 };
-use acadrust::entities::{AttributeEntity, Circle, Hatch, HatchStyleType, Insert, Line};
-use acadrust::fields::{self, FieldContext};
-use acadrust::types::{Handle, Vector2, Vector3};
-use acadrust::{CadDocument, EntityType};
+use snipe_acadrust::entities::{AttributeEntity, Circle, Hatch, HatchStyleType, Insert, Line};
+use snipe_acadrust::fields::{self, FieldContext};
+use snipe_acadrust::types::{Handle, Vector2, Vector3};
+use snipe_acadrust::{CadDocument, EntityType};
 
 struct Context;
 

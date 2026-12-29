@@ -3,13 +3,13 @@
 //! record. A strict read must accept the small record that only carries that
 //! size instead of treating it as an array count that exceeds the record.
 
-use acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
-use acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
-use acadrust::io::dwg::dwg_stream_readers::object_reader::class_object::read_class_object_data;
-use acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
-use acadrust::io::dwg::dwg_version::DwgVersion;
-use acadrust::objects::{ClassObjectData, VbaProject};
-use acadrust::types::DxfVersion;
+use snipe_acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::class_object::read_class_object_data;
+use snipe_acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
+use snipe_acadrust::io::dwg::dwg_version::DwgVersion;
+use snipe_acadrust::objects::{ClassObjectData, VbaProject};
+use snipe_acadrust::types::DxfVersion;
 
 const DXF_VERSION: DxfVersion = DxfVersion::AC1032;
 const DWG_VERSION: DwgVersion = DwgVersion::AC24;

@@ -1,8 +1,8 @@
-use acadrust::classes::arch::*;
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::io::dwg::dwg_stream_readers::object_reader::DwgObjectReader;
-use acadrust::types::{Handle, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::classes::arch::*;
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::DwgObjectReader;
+use snipe_acadrust::types::{Handle, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 fn v(x: f64, y: f64, z: f64) -> Vector3 {
     Vector3::new(x, y, z)
@@ -134,7 +134,7 @@ fn opening_sizes_survive_repeated_edits_and_refresh_all_caches() {
                     &mut Option<Vec<u8>>,
                     f64,
                     f64,
-                ) -> Result<(), acadrust::classes::arch::ArchEditError>,
+                ) -> Result<(), snipe_acadrust::classes::arch::ArchEditError>,
             door_size as fn(&ArchEntityData) -> Option<OpeningSize>,
         ),
         (

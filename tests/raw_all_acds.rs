@@ -1,9 +1,9 @@
-use acadrust::entities::acis::primitives::build_box;
-use acadrust::entities::solid3d::{AcisData, Body, Region, Solid3D};
-use acadrust::entities::surface::{Surface, SurfaceKind};
-use acadrust::entities::EntityType;
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::entities::acis::primitives::build_box;
+use snipe_acadrust::entities::solid3d::{AcisData, Body, Region, Solid3D};
+use snipe_acadrust::entities::surface::{Surface, SurfaceKind};
+use snipe_acadrust::entities::EntityType;
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 use std::ffi::OsString;
 use std::io::Cursor;
 

@@ -20,15 +20,15 @@
 //! Civil Tutorials Drawings folder (D013). No drawing content is
 //! embedded here.
 
-use acadrust::classes::arch::ArchObject;
-use acadrust::entities::acis::{
+use snipe_acadrust::classes::arch::ArchObject;
+use snipe_acadrust::entities::acis::{
     SabReader, SabWriter, SatDocument, SatPointer, SatRecord, SatToken, SatVersion, Sense,
     Sidedness,
 };
-use acadrust::io::dwg::dwg_stream_writers::DwgMergedWriter;
-use acadrust::io::dwg::{DwgReader, DwgReferenceType, DwgVersion};
-use acadrust::objects::ObjectType;
-use acadrust::types::{DxfVersion, Handle};
+use snipe_acadrust::io::dwg::dwg_stream_writers::DwgMergedWriter;
+use snipe_acadrust::io::dwg::{DwgReader, DwgReferenceType, DwgVersion};
+use snipe_acadrust::objects::ObjectType;
+use snipe_acadrust::types::{DxfVersion, Handle};
 use std::collections::VecDeque;
 use std::path::Path;
 

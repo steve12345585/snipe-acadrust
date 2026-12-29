@@ -7,13 +7,13 @@
 //! record keeps its name, then the name template
 //! (`<[167804933(...)]> : <[16809985]>` — style name, number).
 
-use acadrust::classes::civil::parcel_name;
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::types::Handle;
-use acadrust::DwgReader;
+use snipe_acadrust::classes::civil::parcel_name;
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::types::Handle;
+use snipe_acadrust::DwgReader;
 
 /// The application's tutorial drawing, from `ACADRUST_CIVIL_TUTORIALS_DIR`.
-fn app_drawing(name: &str) -> Option<acadrust::CadDocument> {
+fn app_drawing(name: &str) -> Option<snipe_acadrust::CadDocument> {
     let dir = std::env::var_os("ACADRUST_CIVIL_TUTORIALS_DIR")?;
     let path = std::path::Path::new(&dir).join(name);
     if !path.exists() {
@@ -22,7 +22,7 @@ fn app_drawing(name: &str) -> Option<acadrust::CadDocument> {
     Some(DwgReader::from_file(&path).unwrap().read().unwrap())
 }
 
-fn parcel_names(doc: &acadrust::CadDocument) -> Vec<(i32, Option<String>)> {
+fn parcel_names(doc: &snipe_acadrust::CadDocument) -> Vec<(i32, Option<String>)> {
     let mut out = Vec::new();
     for e in doc.entities() {
         if let EntityType::Extended(x) = e {
@@ -76,13 +76,13 @@ fn a_parcels_stored_name_reads_directly() {
 /// record either.
 #[test]
 fn a_styleless_default_parcels_name_reads_none() {
-    let mut doc = acadrust::CadDocument::new();
-    acadrust::classes::civil::ensure_civil(&mut doc).unwrap();
-    let site = acadrust::classes::civil::add_site(&mut doc, "S", "").unwrap();
-    let parcel = acadrust::classes::civil::add_parcel(
+    let mut doc = snipe_acadrust::CadDocument::new();
+    snipe_acadrust::classes::civil::ensure_civil(&mut doc).unwrap();
+    let site = snipe_acadrust::classes::civil::add_site(&mut doc, "S", "").unwrap();
+    let parcel = snipe_acadrust::classes::civil::add_parcel(
         &mut doc,
         site,
-        &[acadrust::types::Vector2::new(0.0, 0.0), acadrust::types::Vector2::new(100.0, 0.0), acadrust::types::Vector2::new(100.0, 100.0)],
+        &[snipe_acadrust::types::Vector2::new(0.0, 0.0), snipe_acadrust::types::Vector2::new(100.0, 0.0), snipe_acadrust::types::Vector2::new(100.0, 100.0)],
         None,
     )
     .unwrap();

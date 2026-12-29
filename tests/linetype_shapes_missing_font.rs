@@ -5,17 +5,17 @@
 //! reported in `Scene::missing_fonts`, not as a skipped entity.
 #![cfg(feature = "render")]
 
-use acadrust::entities::{EntityType, Line, LwPolyline};
-use acadrust::render::{compile, CompileOptions};
-use acadrust::tables::{
+use snipe_acadrust::entities::{EntityType, Line, LwPolyline};
+use snipe_acadrust::render::{compile, CompileOptions};
+use snipe_acadrust::tables::{
     LineType, LineTypeComplexContent, LineTypeComplexData, LineTypeElement, TextStyle,
 };
-use acadrust::types::Vector2;
-use acadrust::CadDocument;
+use snipe_acadrust::types::Vector2;
+use snipe_acadrust::CadDocument;
 
 /// Adds a shape-file text style for `font_file` and returns its handle.
 /// Shape-file styles have no name in real drawings.
-fn shape_style(doc: &mut CadDocument, name: &str, font_file: &str) -> acadrust::types::Handle {
+fn shape_style(doc: &mut CadDocument, name: &str, font_file: &str) -> snipe_acadrust::types::Handle {
     let mut style = TextStyle::new(name);
     style.handle = doc.allocate_handle();
     style.font_file = font_file.to_string();
@@ -25,7 +25,7 @@ fn shape_style(doc: &mut CadDocument, name: &str, font_file: &str) -> acadrust::
     handle
 }
 
-fn shape_mark(length: f64, style: acadrust::types::Handle) -> LineTypeElement {
+fn shape_mark(length: f64, style: snipe_acadrust::types::Handle) -> LineTypeElement {
     let mut element = LineTypeElement {
         length,
         complex: None,
@@ -52,7 +52,7 @@ fn line(doc: &mut CadDocument, linetype: &str, length: f64) {
     doc.add_entity(EntityType::Line(line)).unwrap();
 }
 
-fn font_skips(scene: &acadrust::render::Scene) -> Vec<String> {
+fn font_skips(scene: &snipe_acadrust::render::Scene) -> Vec<String> {
     scene
         .skipped
         .iter()

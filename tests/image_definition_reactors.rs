@@ -6,9 +6,9 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::EntityType;
-use acadrust::objects::ObjectType;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, Handle};
+use snipe_acadrust::entities::EntityType;
+use snipe_acadrust::objects::ObjectType;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, Handle};
 
 /// Two images sharing one definition, written by an application that lists
 /// the reactors, as AutoCAD does.

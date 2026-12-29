@@ -3,13 +3,13 @@
 //! one skipped entry, instead of materializing everything first.
 #![cfg(feature = "render")]
 
-use acadrust::entities::{EntityType, Insert, Line};
-use acadrust::render::{compile, CompileOptions, VERTEX_BUDGET_EXCEEDED};
-use acadrust::tables::{BlockRecord, TableEntry};
-use acadrust::types::Vector3;
-use acadrust::CadDocument;
+use snipe_acadrust::entities::{EntityType, Insert, Line};
+use snipe_acadrust::render::{compile, CompileOptions, VERTEX_BUDGET_EXCEEDED};
+use snipe_acadrust::tables::{BlockRecord, TableEntry};
+use snipe_acadrust::types::Vector3;
+use snipe_acadrust::CadDocument;
 
-fn vertices(scene: &acadrust::render::Scene) -> usize {
+fn vertices(scene: &snipe_acadrust::render::Scene) -> usize {
     scene.strokes.iter().map(|s| s.points.len()).sum::<usize>()
         + scene.fills.iter().map(|f| f.triangles.len()).sum::<usize>()
 }

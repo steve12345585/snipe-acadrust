@@ -1,6 +1,6 @@
 //! USERI1-5 / USERR1-5 header variables: the DXF reader reads them, so a DXF save must
 //! write them, or a DXF round trip resets them to 0.
-use acadrust::{CadDocument, DxfReader, DxfVersion, DxfWriter};
+use snipe_acadrust::{CadDocument, DxfReader, DxfVersion, DxfWriter};
 use std::io::Cursor;
 
 fn with_user_vars(version: DxfVersion) -> CadDocument {

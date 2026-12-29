@@ -4,7 +4,7 @@
 
 use std::io::Cursor;
 
-use acadrust::DxfReader;
+use snipe_acadrust::DxfReader;
 
 fn dxf(pairs: &[(&str, &str)]) -> Vec<u8> {
     let mut text = String::new();

@@ -7,9 +7,9 @@
 
 use std::io::Cursor;
 
-use acadrust::objects::ObjectType;
-use acadrust::types::{DxfVersion, Handle};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::objects::ObjectType;
+use snipe_acadrust::types::{DxfVersion, Handle};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 
 fn from_dxf(document: &CadDocument) -> CadDocument {
     let bytes = DxfWriter::new(document).write_to_vec().expect("write DXF");

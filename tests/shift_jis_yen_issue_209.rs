@@ -6,7 +6,7 @@
 //!
 //! Public API only.
 
-use acadrust::io::dxf::code_page::{decode_cif_escapes_in, encode_legacy_string};
+use snipe_acadrust::io::dxf::code_page::{decode_cif_escapes_in, encode_legacy_string};
 
 fn round_trip(text: &str) -> String {
     let enc = encoding_rs::SHIFT_JIS;

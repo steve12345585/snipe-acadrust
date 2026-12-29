@@ -1,5 +1,5 @@
 [package]
-name = "acadrust"
+name = "snipe-acadrust"
 version = "0.6.9"
 edition = "2021"
 authors = ["Hakan AK"]

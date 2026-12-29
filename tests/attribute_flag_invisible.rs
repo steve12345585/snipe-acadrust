@@ -4,8 +4,8 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{AttributeDefinition, AttributeEntity, Insert};
-use acadrust::{
+use snipe_acadrust::entities::{AttributeDefinition, AttributeEntity, Insert};
+use snipe_acadrust::{
     CadDocument, DwgReader, DwgWriter, DxfReader, DxfVersion, DxfWriter, Entity, EntityType,
     Handle, Vector3,
 };

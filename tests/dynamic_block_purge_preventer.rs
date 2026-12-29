@@ -7,10 +7,10 @@
 //! and nothing else. In DWG it also has a hard pointer to the BLOCK_RECORD
 //! that owns the dictionary.
 
-use acadrust::objects::{DynamicBlockData, DynamicBlockObject, ObjectType};
-use acadrust::tables::BlockRecord;
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, Handle};
+use snipe_acadrust::objects::{DynamicBlockData, DynamicBlockObject, ObjectType};
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, Handle};
 use std::io::Cursor;
 
 const ENTRY: &str = "AcDbDynamicBlockRoundTripPurgePreventer";

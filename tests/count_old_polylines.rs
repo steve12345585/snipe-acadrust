@@ -1,6 +1,6 @@
-use acadrust::entities::{LwPolyline, LwVertex, Polyline2D, Vertex2D};
-use acadrust::types::{Handle, Vector2, Vector3};
-use acadrust::{count, CadDocument, EntityType};
+use snipe_acadrust::entities::{LwPolyline, LwVertex, Polyline2D, Vertex2D};
+use snipe_acadrust::types::{Handle, Vector2, Vector3};
+use snipe_acadrust::{count, CadDocument, EntityType};
 
 fn old(pts: &[(f64, f64)], closed: bool) -> EntityType {
     let mut pl = Polyline2D::new();

@@ -4,10 +4,10 @@
 //! continuous. `Scene::dash_vertices` counts the vertices the dashes cost.
 #![cfg(feature = "render")]
 
-use acadrust::entities::{EntityType, Line};
-use acadrust::render::{compile, CompileOptions, StandardVisualStyle, VisualStyleRequest};
-use acadrust::tables::LineType;
-use acadrust::CadDocument;
+use snipe_acadrust::entities::{EntityType, Line};
+use snipe_acadrust::render::{compile, CompileOptions, StandardVisualStyle, VisualStyleRequest};
+use snipe_acadrust::tables::LineType;
+use snipe_acadrust::CadDocument;
 
 fn dashed_line() -> CadDocument {
     let mut doc = CadDocument::new();

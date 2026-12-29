@@ -1,13 +1,13 @@
 //! Pre-7.0 SAT written as SAB is upgraded to the ACIS 7.0 record layout
 //! (issue #348).
 
-use acadrust::entities::acis::primitives::{build_box, build_cylinder, build_torus};
-use acadrust::entities::acis::{
+use snipe_acadrust::entities::acis::primitives::{build_box, build_cylinder, build_torus};
+use snipe_acadrust::entities::acis::{
     upgrade_records_from_v400, SabReader, SabWriter, SatDocument, SatEdge, SatLump, SatShell,
     SatVersion,
 };
-use acadrust::entities::Solid3D;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, EntityType};
+use snipe_acadrust::entities::Solid3D;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, EntityType};
 use std::io::Cursor;
 
 /// A 10 x 10 square region in SAT 4.0: no `@` string lengths, no entity ids,

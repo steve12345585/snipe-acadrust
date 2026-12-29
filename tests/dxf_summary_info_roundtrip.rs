@@ -5,8 +5,8 @@
 
 use std::io::Cursor;
 
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 
 const PROPERTY_VARIABLES: [&str; 10] = [
     "$TITLE",

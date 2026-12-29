@@ -5,10 +5,10 @@
 
 use std::time::{Duration, Instant};
 
-use acadrust::entities::{
+use snipe_acadrust::entities::{
     BoundaryEdge, BoundaryPath, EntityType, Hatch, HatchPattern, HatchPatternLine, LineEdge,
 };
-use acadrust::types::Vector2;
+use snipe_acadrust::types::Vector2;
 
 fn square_hatch(side: f64, spacing: f64, dashes: Vec<f64>) -> EntityType {
     let mut path = BoundaryPath::new();

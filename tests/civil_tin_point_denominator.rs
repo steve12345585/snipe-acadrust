@@ -14,12 +14,12 @@
 //! bounds the list; every stored vertex has an incident triangle), the
 //! record is faithful — a denominator difference, like the F3 rule.
 
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::DwgReader;
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::DwgReader;
 use std::collections::HashSet;
 
 /// The application's tutorial drawing, from `ACADRUST_CIVIL_TUTORIALS_DIR`.
-fn app_drawing(name: &str) -> Option<acadrust::CadDocument> {
+fn app_drawing(name: &str) -> Option<snipe_acadrust::CadDocument> {
     let dir = std::env::var_os("ACADRUST_CIVIL_TUTORIALS_DIR")?;
     let path = std::path::Path::new(&dir).join(name);
     if !path.exists() {
@@ -28,7 +28,7 @@ fn app_drawing(name: &str) -> Option<acadrust::CadDocument> {
     Some(DwgReader::from_file(&path).unwrap().read().unwrap())
 }
 
-fn surface(name: &str) -> Option<acadrust::classes::civil::TinSurface> {
+fn surface(name: &str) -> Option<snipe_acadrust::classes::civil::TinSurface> {
     let doc = app_drawing(name)?;
     for e in doc.entities() {
         let EntityType::Extended(x) = e else { continue };
@@ -43,7 +43,7 @@ fn surface(name: &str) -> Option<acadrust::classes::civil::TinSurface> {
 /// The live vertex count: vertices referenced by at least one drawn
 /// triangle (the application's `TinSurface.Vertices` denominator).
 fn drawn_vertices(
-    tin: &acadrust::classes::civil::TinSurface,
+    tin: &snipe_acadrust::classes::civil::TinSurface,
 ) -> HashSet<u32> {
     tin.triangles
         .iter()

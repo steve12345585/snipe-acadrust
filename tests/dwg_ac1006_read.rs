@@ -3,9 +3,9 @@
 //! The fixtures and the expected values come from CAD-Format-DWG-AC1006
 //! (BSD-2-Clause), see `tests/fixtures/ac1006/README.md`.
 
-use acadrust::entities::Dimension;
-use acadrust::io::dwg::DwgReadOptions;
-use acadrust::{CadDocument, DwgReader, DxfVersion, EntityType, Vector3};
+use snipe_acadrust::entities::Dimension;
+use snipe_acadrust::io::dwg::DwgReadOptions;
+use snipe_acadrust::{CadDocument, DwgReader, DxfVersion, EntityType, Vector3};
 use std::path::PathBuf;
 
 fn path(name: &str) -> PathBuf {

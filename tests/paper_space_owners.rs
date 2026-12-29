@@ -1,8 +1,8 @@
 //! Entities of a layout other than the active one keep their owner through
 //! DWG: only the active layout's *Paper_Space is implied by paper-space mode.
-use acadrust::entities::Line;
-use acadrust::types::Vector3;
-use acadrust::{CadDocument, DwgReader, DwgWriter, EntityType};
+use snipe_acadrust::entities::Line;
+use snipe_acadrust::types::Vector3;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, EntityType};
 use std::io::Cursor;
 
 #[test]
@@ -35,8 +35,8 @@ fn a_second_layouts_block_marker_and_entities_keep_their_record() {
 }
 
 fn via_dxf(document: &CadDocument) -> CadDocument {
-    let bytes = acadrust::DxfWriter::new(document).write_to_vec().unwrap();
-    acadrust::DxfReader::from_reader(Cursor::new(bytes))
+    let bytes = snipe_acadrust::DxfWriter::new(document).write_to_vec().unwrap();
+    snipe_acadrust::DxfReader::from_reader(Cursor::new(bytes))
         .unwrap()
         .read()
         .unwrap()
@@ -58,8 +58,8 @@ fn line(x: f64) -> EntityType {
 /// DWG must still write them as owned by their INSERT.
 #[test]
 fn paper_space_insert_attributes_survive_dxf_to_dwg() {
-    use acadrust::entities::{AttributeEntity, Insert};
-    use acadrust::tables::BlockRecord;
+    use snipe_acadrust::entities::{AttributeEntity, Insert};
+    use snipe_acadrust::tables::BlockRecord;
 
     let mut source = CadDocument::new();
     let mut record = BlockRecord::new("K");

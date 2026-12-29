@@ -4,8 +4,8 @@
 
 use std::io::Cursor;
 
-use acadrust::types::{Vector2, Vector3};
-use acadrust::{CadDocument, DxfReader, DxfVersion, DxfWriter};
+use snipe_acadrust::types::{Vector2, Vector3};
+use snipe_acadrust::{CadDocument, DxfReader, DxfVersion, DxfWriter};
 
 fn round_trip(doc: &CadDocument) -> CadDocument {
     let bytes = DxfWriter::new(doc).write_to_vec().expect("write DXF");

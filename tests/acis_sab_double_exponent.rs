@@ -2,9 +2,9 @@
 //! numbers of `SatToken::Float` and `SatToken::Position`: no long runs of
 //! zeros, a three-digit exponent (`6.123233995737218e-017`, `2.5e+015`).
 
-use acadrust::entities::acis::{SabReader, SabWriter, SatDocument, SatToken};
-use acadrust::entities::{AcisData, EntityType, Region};
-use acadrust::{CadDocument, DxfVersion, DxfWriter};
+use snipe_acadrust::entities::acis::{SabReader, SabWriter, SatDocument, SatToken};
+use snipe_acadrust::entities::{AcisData, EntityType, Region};
+use snipe_acadrust::{CadDocument, DxfVersion, DxfWriter};
 
 const BODY: &str = "700 0 1 0
 @8 acadrust @8 ACIS 7.0 @24 Thu Jan 01 00:00:00 2026

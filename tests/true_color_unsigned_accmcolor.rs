@@ -12,10 +12,10 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{EntityType, Line};
-use acadrust::tables::Layer;
-use acadrust::types::{Color, DxfVersion};
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::entities::{EntityType, Line};
+use snipe_acadrust::tables::Layer;
+use snipe_acadrust::types::{Color, DxfVersion};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 
 const ORANGE: Color = Color::Rgb {
     r: 255,

@@ -1,11 +1,11 @@
 //! Typed graph values transcribed from the AutoCAD 2027 issue-135 oracle.
 //! R2010, R2013, and R2018 share these 13 graphs; only the action version differs.
 
-use acadrust::objects::{
+use snipe_acadrust::objects::{
     Assoc2dConstraintGroup, AssocAction, AssocConstraintNode, AssocConstraintNodeData as Data,
     AssociativeData, AssociativeObject, ObjectType,
 };
-use acadrust::{CadDocument, DxfVersion, Handle, Vector3};
+use snipe_acadrust::{CadDocument, DxfVersion, Handle, Vector3};
 
 fn xy(x: f64, y: f64) -> Vector3 {
     Vector3::new(x, y, 0.0)

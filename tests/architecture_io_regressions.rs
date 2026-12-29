@@ -1,13 +1,13 @@
-use acadrust::classes::arch::{ArchEntityData, ArchObject};
-use acadrust::classes::DxfClass;
-use acadrust::entities::{EntityCommon, EntityType, ExtendedEntity, ExtendedEntityData};
-use acadrust::io::dwg::dwg_stream_readers::object_reader::DwgObjectReader;
-use acadrust::io::dwg::dwg_stream_writers::DwgMergedWriter;
-use acadrust::io::dwg::{DwgReferenceType, DwgVersion};
-use acadrust::objects::{Dictionary, ObjectType};
-use acadrust::tables::Layer;
-use acadrust::types::{Color, DxfVersion, Handle, Transparency};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::classes::arch::{ArchEntityData, ArchObject};
+use snipe_acadrust::classes::DxfClass;
+use snipe_acadrust::entities::{EntityCommon, EntityType, ExtendedEntity, ExtendedEntityData};
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::DwgObjectReader;
+use snipe_acadrust::io::dwg::dwg_stream_writers::DwgMergedWriter;
+use snipe_acadrust::io::dwg::{DwgReferenceType, DwgVersion};
+use snipe_acadrust::objects::{Dictionary, ObjectType};
+use snipe_acadrust::tables::Layer;
+use snipe_acadrust::types::{Color, DxfVersion, Handle, Transparency};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 use std::io::Cursor;
 
 // A small opaque class body exercises the actual DWG streams without a local
@@ -276,10 +276,10 @@ fn cloned_aec_object_rewrites_its_handle_and_relative_class_references() {
 fn dxf_export_omits_an_arch_entity_without_graphics_and_keeps_the_rest() {
     let (mut doc, wall) = drawing();
     let line = doc
-        .add_entity(acadrust::entities::EntityType::Line(
-            acadrust::entities::Line::from_points(
-                acadrust::types::Vector3::ZERO,
-                acadrust::types::Vector3::new(10.0, 0.0, 0.0),
+        .add_entity(snipe_acadrust::entities::EntityType::Line(
+            snipe_acadrust::entities::Line::from_points(
+                snipe_acadrust::types::Vector3::ZERO,
+                snipe_acadrust::types::Vector3::new(10.0, 0.0, 0.0),
             ),
         ))
         .unwrap();
@@ -372,20 +372,20 @@ fn dxf_export_drops_xdata_handles_that_point_at_omitted_arch_objects() {
         ObjectType::Arch(ArchObject::new("AEC_WALL_STYLE", handle, Handle::NULL)),
     );
     let layer = doc.layers.get("0").unwrap().handle;
-    let mut line = acadrust::entities::Line::from_points(
-        acadrust::types::Vector3::ZERO,
-        acadrust::types::Vector3::new(1.0, 0.0, 0.0),
+    let mut line = snipe_acadrust::entities::Line::from_points(
+        snipe_acadrust::types::Vector3::ZERO,
+        snipe_acadrust::types::Vector3::new(1.0, 0.0, 0.0),
     );
-    let mut record = acadrust::xdata::ExtendedDataRecord::new("AECBASE");
+    let mut record = snipe_acadrust::xdata::ExtendedDataRecord::new("AECBASE");
     record
         .values
-        .push(acadrust::xdata::XDataValue::Integer16(10000));
+        .push(snipe_acadrust::xdata::XDataValue::Integer16(10000));
     record
         .values
-        .push(acadrust::xdata::XDataValue::Handle(handle));
+        .push(snipe_acadrust::xdata::XDataValue::Handle(handle));
     record
         .values
-        .push(acadrust::xdata::XDataValue::Handle(layer));
+        .push(snipe_acadrust::xdata::XDataValue::Handle(layer));
     line.common.extended_data.add_record(record);
     doc.add_entity(EntityType::Line(line)).unwrap();
     let text = String::from_utf8(DxfWriter::new(&doc).write_to_vec().unwrap()).unwrap();

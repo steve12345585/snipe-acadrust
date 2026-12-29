@@ -5,9 +5,9 @@
 //! writer validates `header.current_layer_handle` and falls back to layer "0"
 //! when it is null, so every DXF-to-DWG conversion opens with layer 0 current.
 
-use acadrust::tables::Layer;
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader};
+use snipe_acadrust::tables::Layer;
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader};
 use std::io::Cursor;
 
 const DXF_CURRENT_LAYER: &str = r#"  0

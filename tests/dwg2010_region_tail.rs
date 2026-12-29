@@ -1,12 +1,12 @@
-use acadrust::entities::acis::primitives::build_box;
-use acadrust::entities::solid3d::AcisMaterial;
-use acadrust::io::dwg::dwg_reference_type::DwgReferenceType;
-use acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
-use acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
-use acadrust::io::dwg::dwg_stream_readers::object_reader::entities::read_acis_entity;
-use acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
-use acadrust::io::dwg::DwgVersion;
-use acadrust::{DxfVersion, Handle, SabWriter};
+use snipe_acadrust::entities::acis::primitives::build_box;
+use snipe_acadrust::entities::solid3d::AcisMaterial;
+use snipe_acadrust::io::dwg::dwg_reference_type::DwgReferenceType;
+use snipe_acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::entities::read_acis_entity;
+use snipe_acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
+use snipe_acadrust::io::dwg::DwgVersion;
+use snipe_acadrust::{DxfVersion, Handle, SabWriter};
 
 // ODA DWG section 20.4.41 keeps the silhouette count when the isoline cache
 // is absent, including BL(0). A stream that skips the count is incomplete.

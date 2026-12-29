@@ -34,8 +34,8 @@ use crate::types::{BoundingBox3D, Handle, Vector3};
 /// # Example
 ///
 /// ```ignore
-/// use acadrust::entities::Tolerance;
-/// use acadrust::types::Vector3;
+/// use snipe_acadrust::entities::Tolerance;
+/// use snipe_acadrust::types::Vector3;
 ///
 /// let mut tol = Tolerance::new();
 /// tol.insertion_point = Vector3::new(10.0, 10.0, 0.0);

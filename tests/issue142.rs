@@ -2,16 +2,16 @@
 
 use std::collections::HashMap;
 
-use acadrust::entities::MTextColumnData;
-use acadrust::io::dwg::dwg_reference_type::DwgReferenceType;
-use acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
-use acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
-use acadrust::io::dwg::dwg_stream_readers::object_reader::{entities::read_mtext, DwgObjectReader};
-use acadrust::io::dwg::dwg_stream_writers::object_writer::DwgObjectWriter;
-use acadrust::io::dwg::dwg_stream_writers::{DwgBitWriter, DwgMergedWriter};
-use acadrust::io::dwg::dwg_version::DwgVersion;
-use acadrust::tables::BlockRecord;
-use acadrust::{CadDocument, Color, DxfVersion, EntityType, MText, Vector3};
+use snipe_acadrust::entities::MTextColumnData;
+use snipe_acadrust::io::dwg::dwg_reference_type::DwgReferenceType;
+use snipe_acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::{entities::read_mtext, DwgObjectReader};
+use snipe_acadrust::io::dwg::dwg_stream_writers::object_writer::DwgObjectWriter;
+use snipe_acadrust::io::dwg::dwg_stream_writers::{DwgBitWriter, DwgMergedWriter};
+use snipe_acadrust::io::dwg::dwg_version::DwgVersion;
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::{CadDocument, Color, DxfVersion, EntityType, MText, Vector3};
 
 const VERSION: DxfVersion = DxfVersion::AC1032;
 const INSERTION: Vector3 = Vector3::new(12.0, 23.0, 4.0);
@@ -350,7 +350,7 @@ fn r2018_native_frame_raw_record_is_normalized_on_rewrite() {
     };
     text.background_fill_flags = 16;
     text.common.raw_record = Some(
-        acadrust::entities::RawRecord {
+        snipe_acadrust::entities::RawRecord {
             data: raw.to_bytes_snapshot(),
             handle_bits: reader.get_handle_bits(),
             version: VERSION,

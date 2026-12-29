@@ -5,11 +5,11 @@
 //! line spacing factor of these two dimension entities from 44 instead of
 //! the AcDbDimension 41.
 
-use acadrust::entities::{
+use snipe_acadrust::entities::{
     AttributeEntity, Dimension, DimensionArc, DimensionLargeRadial, EntityType, Insert,
 };
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 use std::io::Cursor;
 
 fn round_trip(doc: &CadDocument) -> CadDocument {
@@ -23,7 +23,7 @@ fn round_trip(doc: &CadDocument) -> CadDocument {
 #[test]
 fn attrib_field_length_survives_dxf() {
     let mut doc = CadDocument::with_version(DxfVersion::AC1032);
-    let mut record = acadrust::tables::BlockRecord::new("ATTBLK");
+    let mut record = snipe_acadrust::tables::BlockRecord::new("ATTBLK");
     record.handle = doc.allocate_handle();
     record.block_entity_handle = doc.allocate_handle();
     record.block_end_handle = doc.allocate_handle();

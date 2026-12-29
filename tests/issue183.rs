@@ -7,7 +7,7 @@
 //! DWG read when 93 exceeds the remaining bits in the record, drops flags when
 //! 93 < 3, and fabricates extra flags from byte padding when 3 < 93 <= 8.
 
-use acadrust::{
+use snipe_acadrust::{
     objects::{
         BlockPropertiesTable, BlockPropertiesTableField, BlockPropertiesTableValue,
         DynamicBlockData, ObjectType,

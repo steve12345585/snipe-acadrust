@@ -8,7 +8,7 @@
 //! data are refused with a clear error instead; a format entity follows the
 //! same contract.
 
-use acadrust::{
+use snipe_acadrust::{
     classes::DxfClass,
     entities::{EntityType, ExtendedEntity, ExtendedEntityData, FormatData},
     types::DxfVersion,

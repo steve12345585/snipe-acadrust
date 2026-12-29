@@ -4,7 +4,7 @@
 use std::collections::HashMap;
 use std::io::Cursor;
 
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 
 /// R2000 DXF as a third-party teaching program writes it: the APPID `ACAD` and
 /// the DIMSTYLE `ISO-25` both carry handle 10C, and no record has a group 330.

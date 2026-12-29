@@ -5,7 +5,7 @@
 //! drawings with clean-room RC4/MD5 decryption.
 
 use std::path::Path;
-use acadrust::io::dwg::{DwgReader, DwgWriter};
+use snipe_acadrust::io::dwg::{DwgReader, DwgWriter};
 
 #[test]
 fn test_budweiser_unencrypted() {

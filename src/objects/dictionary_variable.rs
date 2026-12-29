@@ -23,7 +23,7 @@ use crate::types::Handle;
 /// # Example
 ///
 /// ```ignore
-/// use acadrust::objects::DictionaryVariable;
+/// use snipe_acadrust::objects::DictionaryVariable;
 ///
 /// let var = DictionaryVariable::new("CTAB", "Model");
 /// assert_eq!(var.value, "Model");

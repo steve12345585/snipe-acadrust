@@ -8,9 +8,9 @@ use std::fs;
 use std::io::Cursor;
 use std::path::PathBuf;
 
-use acadrust::entities::Shape;
-use acadrust::tables::TextStyle;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, EntityType, Vector3};
+use snipe_acadrust::entities::Shape;
+use snipe_acadrust::tables::TextStyle;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, EntityType, Vector3};
 
 fn main() -> anyhow::Result<()> {
     let output = std::env::args_os()

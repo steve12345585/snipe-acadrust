@@ -2,8 +2,8 @@
 //! definitions are not part of the model-space drawable set, the way CAD
 //! applications do not render unreferenced block geometry.
 
-use acadrust::entities::{EntityType, Line};
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::entities::{EntityType, Line};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 
 fn build_doc() -> CadDocument {
     let mut doc = CadDocument::new();

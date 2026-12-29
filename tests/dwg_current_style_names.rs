@@ -5,9 +5,9 @@
 //! current layer and left the other three at their defaults ("Standard" and
 //! "ByLayer"), so a drawing whose current dimension style is not Standard read as Standard.
 
-use acadrust::tables::{DimStyle, LineType, TextStyle};
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DwgReader, DwgWriter, TableEntry};
+use snipe_acadrust::tables::{DimStyle, LineType, TextStyle};
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, TableEntry};
 
 fn document(version: DxfVersion) -> CadDocument {
     let mut doc = CadDocument::with_version(version);

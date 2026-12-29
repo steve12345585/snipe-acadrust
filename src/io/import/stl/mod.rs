@@ -5,8 +5,8 @@
 //! # Example
 //!
 //! ```rust,ignore
-//! use acadrust::io::import::stl::StlImporter;
-//! use acadrust::io::import::ImportConfig;
+//! use snipe_acadrust::io::import::stl::StlImporter;
+//! use snipe_acadrust::io::import::ImportConfig;
 //!
 //! let doc = StlImporter::from_file("model.stl")?
 //!     .with_config(ImportConfig::default())

@@ -1,13 +1,13 @@
 use std::io::Cursor;
 
-use acadrust::entities::leader::LeaderPathType;
-use acadrust::entities::{EntityType, Leader, MultiLeader, RawRecord, TextAttachmentPointType};
-use acadrust::io::dwg::dwg_stream_readers::object_reader::DwgObjectReader;
-use acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
-use acadrust::io::dwg::dwg_stream_writers::object_writer::DwgObjectWriter;
-use acadrust::io::dwg::{DwgReadOptions, DwgVersion};
-use acadrust::objects::{MultiLeaderStyle, ObjectType};
-use acadrust::{
+use snipe_acadrust::entities::leader::LeaderPathType;
+use snipe_acadrust::entities::{EntityType, Leader, MultiLeader, RawRecord, TextAttachmentPointType};
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::DwgObjectReader;
+use snipe_acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
+use snipe_acadrust::io::dwg::dwg_stream_writers::object_writer::DwgObjectWriter;
+use snipe_acadrust::io::dwg::{DwgReadOptions, DwgVersion};
+use snipe_acadrust::objects::{MultiLeaderStyle, ObjectType};
+use snipe_acadrust::{
     CadDocument, DwgReader, DwgWriter, DxfReader, DxfReaderConfiguration, DxfVersion, DxfWriter,
     ReadStats, Vector3,
 };
@@ -229,7 +229,7 @@ fn text_multileader() -> MultiLeader {
     )
 }
 
-fn multileader_at(document: &CadDocument, handle: acadrust::Handle) -> &MultiLeader {
+fn multileader_at(document: &CadDocument, handle: snipe_acadrust::Handle) -> &MultiLeader {
     match document.get_entity(handle) {
         Some(EntityType::MultiLeader(leader)) => leader,
         _ => panic!("MULTILEADER {handle:X?} was not read back"),

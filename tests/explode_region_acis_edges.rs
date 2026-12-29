@@ -6,9 +6,9 @@
 // - an `intcurve` saved `reversed` runs against its B-spline, so a curve
 //   parameter t is the spline parameter −t.
 
-use acadrust::entities::acis::{SabWriter, SatDocument};
-use acadrust::entities::{AcisData, EntityType, Region};
-use acadrust::types::Vector3;
+use snipe_acadrust::entities::acis::{SabWriter, SatDocument};
+use snipe_acadrust::entities::{AcisData, EntityType, Region};
+use snipe_acadrust::types::Vector3;
 
 /// One edge of the loop: its start point (the end is the next edge's start),
 /// its parameter range on the curve and the curve record without its index.

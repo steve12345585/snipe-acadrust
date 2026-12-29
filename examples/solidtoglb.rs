@@ -39,10 +39,10 @@
 //!         <part>#<handle>          one node per solid
 //!     drawer | door                parts that move (isFixed false / followDoor)
 //!       ...
-use acadrust::io::export::gltf::{
+use snipe_acadrust::io::export::gltf::{
     assemble_glb, export_document_by_entity, gltf_translation, AssemblyNode, GlbOptions,
 };
-use acadrust::types::Vector3;
+use snipe_acadrust::types::Vector3;
 use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
 
@@ -154,20 +154,20 @@ fn number(value: &Value, vars: &Value) -> f64 {
     }
 }
 
-type Named = (String, acadrust::io::export::gltf::GlbExport);
+type Named = (String, snipe_acadrust::io::export::gltf::GlbExport);
 
 /// The part's largest solid split into members (`<member>`), its other
 /// solids whole (`<others>`, numbered from the second on). `None` when the
 /// product has no rule or the rule does not list this part.
-fn split_part(ctx: &mut Ctx, doc: &acadrust::CadDocument, label: &str) -> Option<Vec<Named>> {
-    use acadrust::io::export::gltf::split::{check_mesh, heal_cracks, open_edges, split_into_members, AxisPlane, MeshPiece};
-    use acadrust::io::export::gltf::{export_compile_options, insunits_metres, scene_to_glb, SceneGlbOptions};
+fn split_part(ctx: &mut Ctx, doc: &snipe_acadrust::CadDocument, label: &str) -> Option<Vec<Named>> {
+    use snipe_acadrust::io::export::gltf::split::{check_mesh, heal_cracks, open_edges, split_into_members, AxisPlane, MeshPiece};
+    use snipe_acadrust::io::export::gltf::{export_compile_options, insunits_metres, scene_to_glb, SceneGlbOptions};
     let rule = ctx.split.as_ref()?;
     let vars = rule.parts.get(label)?.get("vars").cloned().unwrap_or(json!({}));
-    let scene = acadrust::render::compile(doc, &export_compile_options(&ctx.options));
+    let scene = snipe_acadrust::render::compile(doc, &export_compile_options(&ctx.options));
     let solids = export_document_by_entity(doc, &ctx.options);
     let fused = solids.iter().max_by_key(|(_, e)| e.report.triangle_count).map(|(h, _)| *h)?;
-    let fills: Vec<&acadrust::render::Fill> = scene
+    let fills: Vec<&snipe_acadrust::render::Fill> = scene
         .fills
         .iter()
         .filter(|f| f.source.selection_handle() == fused && !f.normals.is_empty())
@@ -203,7 +203,7 @@ fn split_part(ctx: &mut Ctx, doc: &acadrust::CadDocument, label: &str) -> Option
     let (healed, healed_normals, inserted) = heal_cracks(&fill.triangles, &fill.normals, rule.heal);
     let fused_check = check_mesh(&healed);
     if let Ok(dir) = std::env::var("SOLIDTOGLB_DUMP") {
-        let dump = |name: &str, tris: &[acadrust::types::Vector3]| {
+        let dump = |name: &str, tris: &[snipe_acadrust::types::Vector3]| {
             let text: String = open_edges(tris)
                 .iter()
                 .map(|(a, b)| format!("{} {} {} {} {} {}\n", a.x, a.y, a.z, b.x, b.y, b.z))
@@ -283,13 +283,13 @@ fn split_part(ctx: &mut Ctx, doc: &acadrust::CadDocument, label: &str) -> Option
     // Every written solid is healed once more: needle triangles from the cut
     // fans (and the drawing's own) go, their T-junctions close. The GLB
     // writer would drop the needles and leave the crack.
-    let finish = |triangles: &[acadrust::types::Vector3], normals: &[acadrust::types::Vector3]| {
+    let finish = |triangles: &[snipe_acadrust::types::Vector3], normals: &[snipe_acadrust::types::Vector3]| {
         let (t, n, _) = heal_cracks(triangles, normals, 1e-4);
         (t, n)
     };
     let mut sum = 0.0;
     let mut out = Vec::new();
-    let mut solids_out: Vec<(String, Vec<acadrust::types::Vector3>, Vec<acadrust::types::Vector3>, &acadrust::render::Fill)> = rule
+    let mut solids_out: Vec<(String, Vec<snipe_acadrust::types::Vector3>, Vec<snipe_acadrust::types::Vector3>, &snipe_acadrust::render::Fill)> = rule
         .members
         .iter()
         .zip(split.members)
@@ -358,7 +358,7 @@ type Box3 = ([f64; 3], [f64; 3]);
 fn part_split(ctx: &mut Ctx, name: &str, at: Vector3, extras: Value) -> Option<(AssemblyNode, Vec<Box3>)> {
     let label = name.trim_end_matches(".dwg");
     let dwg = ctx.subs.join(label).join(".dwg");
-    let doc = match acadrust::DwgReader::from_file(&dwg).and_then(|mut r| r.read()) {
+    let doc = match snipe_acadrust::DwgReader::from_file(&dwg).and_then(|mut r| r.read()) {
         Ok(doc) => doc,
         Err(e) => {
             ctx.log.push(format!("  {name}: cannot read {}: {e}", dwg.display()));
@@ -366,7 +366,7 @@ fn part_split(ctx: &mut Ctx, name: &str, at: Vector3, extras: Value) -> Option<(
         }
     };
     // Named solids: split members, or one per entity (`#<handle>`) as before.
-    let solids: Vec<(String, acadrust::io::export::gltf::GlbExport)> = match split_part(ctx, &doc, label) {
+    let solids: Vec<(String, snipe_acadrust::io::export::gltf::GlbExport)> = match split_part(ctx, &doc, label) {
         Some(parts) => parts,
         None => export_document_by_entity(&doc, &ctx.options)
             .into_iter()

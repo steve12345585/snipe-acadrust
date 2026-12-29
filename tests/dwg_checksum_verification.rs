@@ -1,4 +1,4 @@
-use acadrust::{types::DxfVersion, CadDocument, DwgReadOptions, DwgReader, DwgWriter};
+use snipe_acadrust::{types::DxfVersion, CadDocument, DwgReadOptions, DwgReader, DwgWriter};
 use std::io::Cursor;
 
 fn checksum_mismatches(bytes: &[u8]) -> usize {

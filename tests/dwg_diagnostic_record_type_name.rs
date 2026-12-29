@@ -3,14 +3,14 @@
 
 use std::io::Cursor;
 
-use acadrust::classes::DxfClass;
-use acadrust::io::dwg::dwg_reference_type::DwgReferenceType;
-use acadrust::io::dwg::dwg_stream_writers::DwgMergedWriter;
-use acadrust::io::dwg::{DwgReadOptions, DwgVersion};
-use acadrust::io::read::ReadDiagnostic;
-use acadrust::objects::ObjectType;
-use acadrust::types::{DxfVersion, Handle};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::classes::DxfClass;
+use snipe_acadrust::io::dwg::dwg_reference_type::DwgReferenceType;
+use snipe_acadrust::io::dwg::dwg_stream_writers::DwgMergedWriter;
+use snipe_acadrust::io::dwg::{DwgReadOptions, DwgVersion};
+use snipe_acadrust::io::read::ReadDiagnostic;
+use snipe_acadrust::objects::ObjectType;
+use snipe_acadrust::types::{DxfVersion, Handle};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 const VERSION: DxfVersion = DxfVersion::AC1032;
 

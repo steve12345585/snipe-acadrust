@@ -1,7 +1,7 @@
 //! Entity plot styles must survive DXF and DWG round trips in named mode.
 
-use acadrust::entities::EntityType;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::entities::EntityType;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 use std::io::Cursor;
 
 /// Named plot styles on (`$PSTYLEMODE 0`); the LINE plots ByBlock (380 = 1).

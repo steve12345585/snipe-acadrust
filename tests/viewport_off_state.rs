@@ -1,5 +1,5 @@
-use acadrust::entities::{Viewport, ViewportStatusFlags};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, EntityType};
+use snipe_acadrust::entities::{Viewport, ViewportStatusFlags};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, EntityType};
 use std::io::Cursor;
 
 const ON: i32 = 0x8000;

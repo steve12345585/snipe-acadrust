@@ -3,10 +3,10 @@
 //! `include_hidden_layers` keeps it and leaves the layer name on the style.
 #![cfg(feature = "render")]
 
-use acadrust::entities::{EntityType, Line};
-use acadrust::render::{compile, CompileOptions};
-use acadrust::tables::Layer;
-use acadrust::CadDocument;
+use snipe_acadrust::entities::{EntityType, Line};
+use snipe_acadrust::render::{compile, CompileOptions};
+use snipe_acadrust::tables::Layer;
+use snipe_acadrust::CadDocument;
 
 fn doc_with_hidden_layers() -> CadDocument {
     let mut doc = CadDocument::new();

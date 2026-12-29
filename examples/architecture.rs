@@ -10,13 +10,13 @@ use std::error::Error;
 use std::io;
 use std::path::{Path, PathBuf};
 
-use acadrust::classes::arch::{
+use snipe_acadrust::classes::arch::{
     continuous_wall_outline, continuous_walls, door_size, opening_size, set_door, set_opening,
     set_wall, set_window, window_size, ArchKind, NumberRole,
 };
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::types::Vector3;
-use acadrust::{DwgReader, DwgWriter};
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::types::Vector3;
+use snipe_acadrust::{DwgReader, DwgWriter};
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
@@ -61,22 +61,22 @@ fn main() -> Result<()> {
 }
 
 fn write_without_inputs(out_dir: &Path) -> Result<()> {
-    let vertical = acadrust::classes::arch::wall(
+    let vertical = snipe_acadrust::classes::arch::wall(
         Vector3::new(25000.0, 15000.0, 0.0),
         Vector3::new(25000.0, 21000.0, 0.0),
         300.0,
         3200.0,
         None,
     );
-    let horizontal = acadrust::classes::arch::wall(
+    let horizontal = snipe_acadrust::classes::arch::wall(
         Vector3::new(0.0, 0.0, 0.0),
         Vector3::new(8000.0, 0.0, 0.0),
         240.0,
         3000.0,
         None,
     );
-    let door = acadrust::classes::arch::door(900.0, 2100.0, None);
-    let window = acadrust::classes::arch::window(1200.0, 1500.0, None);
+    let door = snipe_acadrust::classes::arch::door(900.0, 2100.0, None);
+    let window = snipe_acadrust::classes::arch::window(1200.0, 1500.0, None);
     for (name, document) in [
         ("created-vertical-wall.dwg", vertical),
         ("created-horizontal-wall.dwg", horizontal),
@@ -237,7 +237,7 @@ fn rewrite_continuous(samples: &Path, out_dir: &Path) -> Result<()> {
     let chain = chains.first().ok_or("no supported continuous wall chain")?;
     let delta = Vector3::new(1000.0, -500.0, 0.0);
     let moved: Vec<_> = chain.points.iter().map(|point| *point + delta).collect();
-    let wrote = acadrust::classes::arch::set_continuous_wall(
+    let wrote = snipe_acadrust::classes::arch::set_continuous_wall(
         &mut doc,
         chain,
         &moved,
@@ -264,12 +264,12 @@ fn remove_wall_and_door(samples: &Path, out_dir: &Path) -> Result<()> {
     save(&doc, out_dir, "wall-removed.dwg", true)
 }
 
-fn open(samples: &Path, name: &str) -> Result<acadrust::CadDocument> {
+fn open(samples: &Path, name: &str) -> Result<snipe_acadrust::CadDocument> {
     let path = samples.join(name);
     Ok(DwgReader::from_file(&path)?.read()?)
 }
 
-fn save(doc: &acadrust::CadDocument, out_dir: &Path, name: &str, wrote: bool) -> Result<()> {
+fn save(doc: &snipe_acadrust::CadDocument, out_dir: &Path, name: &str, wrote: bool) -> Result<()> {
     if !wrote {
         return Err(
             format!("{name}: expected class was absent or the edit was unsupported").into(),

@@ -1,11 +1,11 @@
 use std::io::Cursor;
 
-use acadrust::entities::{Face3D, Solid};
-use acadrust::io::dwg::DwgVersion;
-use acadrust::tables::BlockRecord;
-use acadrust::tables::Layer;
-use acadrust::xdata::{ExtendedDataRecord, XDataValue};
-use acadrust::{
+use snipe_acadrust::entities::{Face3D, Solid};
+use snipe_acadrust::io::dwg::DwgVersion;
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::tables::Layer;
+use snipe_acadrust::xdata::{ExtendedDataRecord, XDataValue};
+use snipe_acadrust::{
     Arc, CadDocument, Circle, DwgReader, DwgWriter, DxfVersion, Ellipse, EntityType, Line, MText,
     Point, Text, Vector3,
 };
@@ -57,7 +57,7 @@ fn ac1009_write_omits_unreferenced_annotative_application() {
 
 #[test]
 fn ac1009_keeps_imported_layout_references_when_applying_legacy_header() {
-    use acadrust::objects::ObjectType;
+    use snipe_acadrust::objects::ObjectType;
 
     let mut document = CadDocument::with_version(DxfVersion::AC1009);
     document.header.model_space_insertion_base = Vector3::new(3.0, 7.0, 0.0);

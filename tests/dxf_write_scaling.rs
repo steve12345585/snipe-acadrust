@@ -5,11 +5,11 @@
 
 use std::time::{Duration, Instant};
 
-use acadrust::entities::{EntityType, Line};
-use acadrust::objects::{Dictionary, ObjectType};
-use acadrust::tables::BlockRecord;
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DxfWriter};
+use snipe_acadrust::entities::{EntityType, Line};
+use snipe_acadrust::objects::{Dictionary, ObjectType};
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DxfWriter};
 
 /// A drawing of `n` blocks of one line each, and `n` lines in model space, each with an extension dictionary.
 fn drawing(n: usize) -> CadDocument {

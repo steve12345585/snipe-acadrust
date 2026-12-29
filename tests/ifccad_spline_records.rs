@@ -1,8 +1,8 @@
 use std::io::Cursor;
 
-use acadrust::entities::{BoundaryEdge, BoundaryPath, EntityType, Hatch, Spline, SplineEdge};
-use acadrust::types::{DxfVersion, Vector2, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::entities::{BoundaryEdge, BoundaryPath, EntityType, Hatch, Spline, SplineEdge};
+use snipe_acadrust::types::{DxfVersion, Vector2, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 
 fn roundtrip_dwg(document: &CadDocument) -> CadDocument {
     let bytes = DwgWriter::write_to_vec(document).unwrap();

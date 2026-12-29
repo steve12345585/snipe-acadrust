@@ -14,10 +14,10 @@
 //!   only, never in model space nor through another viewport.
 #![cfg(feature = "render")]
 
-use acadrust::entities::{EntityType, Insert, Line, ViewBorder, Viewport};
-use acadrust::render::{compile, CompileOptions, DisplaySpace, Scene};
-use acadrust::types::{Handle, Vector3};
-use acadrust::{BlockRecord, CadDocument};
+use snipe_acadrust::entities::{EntityType, Insert, Line, ViewBorder, Viewport};
+use snipe_acadrust::render::{compile, CompileOptions, DisplaySpace, Scene};
+use snipe_acadrust::types::{Handle, Vector3};
+use snipe_acadrust::{BlockRecord, CadDocument};
 
 fn viewport(center: (f64, f64), size: f64, target: (f64, f64)) -> Viewport {
     let mut v = Viewport::new();
@@ -41,7 +41,7 @@ fn sheet(doc: &CadDocument) -> Scene {
     compile(doc, &CompileOptions { space: DisplaySpace::Layout("Layout1".into()), ..Default::default() })
 }
 
-fn strokes_of(scene: &Scene, handle: Handle) -> Vec<&acadrust::render::Stroke> {
+fn strokes_of(scene: &Scene, handle: Handle) -> Vec<&snipe_acadrust::render::Stroke> {
     scene.strokes.iter().filter(|s| s.source.selection_handle() == handle).collect()
 }
 

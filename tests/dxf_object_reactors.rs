@@ -6,7 +6,7 @@
 //! reactors on these objects and on DIMSTYLE (and other table entries) were
 //! lost.
 
-use acadrust::{DxfReader, DxfWriter};
+use snipe_acadrust::{DxfReader, DxfWriter};
 use std::io::Cursor;
 
 /// The fixture written by AutoCAD (see `tests/datatable/README.md`).

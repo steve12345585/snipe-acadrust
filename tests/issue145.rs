@@ -1,15 +1,15 @@
 use std::io::Cursor;
 
-use acadrust::classes::DxfClass;
-use acadrust::entities::{ExtendedEntityData, Line, ProxyEntityData, UnknownEntity};
-use acadrust::io::dwg::dwg_reference_type::DwgReferenceType;
-use acadrust::io::dwg::dwg_stream_writers::DwgMergedWriter;
-use acadrust::io::dwg::DwgVersion;
-use acadrust::objects::{ProxyPayload, ProxyReferenceKind};
-use acadrust::tables::AppId;
-use acadrust::types::Transparency;
-use acadrust::xdata::{ExtendedDataRecord, XDataValue};
-use acadrust::{
+use snipe_acadrust::classes::DxfClass;
+use snipe_acadrust::entities::{ExtendedEntityData, Line, ProxyEntityData, UnknownEntity};
+use snipe_acadrust::io::dwg::dwg_reference_type::DwgReferenceType;
+use snipe_acadrust::io::dwg::dwg_stream_writers::DwgMergedWriter;
+use snipe_acadrust::io::dwg::DwgVersion;
+use snipe_acadrust::objects::{ProxyPayload, ProxyReferenceKind};
+use snipe_acadrust::tables::AppId;
+use snipe_acadrust::types::Transparency;
+use snipe_acadrust::xdata::{ExtendedDataRecord, XDataValue};
+use snipe_acadrust::{
     CadDocument, Color, DwgReader, DwgWriter, DxfReader, DxfVersion, DxfWriter, EntityType, Handle,
     Vector3,
 };

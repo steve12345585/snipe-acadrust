@@ -5,9 +5,9 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{EntityType, Spline};
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::entities::{EntityType, Spline};
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 fn fit_points() -> Vec<Vector3> {
     vec![

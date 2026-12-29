@@ -11,9 +11,9 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::EntityType;
-use acadrust::types::Handle;
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::entities::EntityType;
+use snipe_acadrust::types::Handle;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 fn load_doc() -> CadDocument {
     let path = concat!(
@@ -24,7 +24,7 @@ fn load_doc() -> CadDocument {
     reader.read().expect("read fixture")
 }
 
-fn tables_of(doc: &CadDocument) -> Vec<acadrust::entities::Table> {
+fn tables_of(doc: &CadDocument) -> Vec<snipe_acadrust::entities::Table> {
     doc.entities()
         .filter_map(|e| match e {
             EntityType::Table(t) => Some((**t).clone()),
@@ -33,7 +33,7 @@ fn tables_of(doc: &CadDocument) -> Vec<acadrust::entities::Table> {
         .collect()
 }
 
-fn load_tables() -> Vec<acadrust::entities::Table> {
+fn load_tables() -> Vec<snipe_acadrust::entities::Table> {
     tables_of(&load_doc())
 }
 
@@ -55,7 +55,7 @@ fn table_cell_content_is_parsed() {
     let tables = load_tables();
 
     // Collect each table's first-row title so order doesn't matter.
-    let title = |t: &acadrust::entities::Table| -> String {
+    let title = |t: &snipe_acadrust::entities::Table| -> String {
         t.rows
             .first()
             .and_then(|r| r.cells.first())

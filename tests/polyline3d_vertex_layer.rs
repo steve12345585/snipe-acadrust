@@ -4,10 +4,10 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{EntityType, Polyline3D};
-use acadrust::tables::Layer;
-use acadrust::types::Vector3;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfWriter};
+use snipe_acadrust::entities::{EntityType, Polyline3D};
+use snipe_acadrust::tables::Layer;
+use snipe_acadrust::types::Vector3;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfWriter};
 
 #[test]
 fn dwg_polyline3d_vertices_keep_their_layer_in_dxf() {

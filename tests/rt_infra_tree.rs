@@ -12,11 +12,11 @@
 //! point, and the point style collection listing the unnamed default
 //! style (id 30, §2a).
 
-use acadrust::classes::arch::ArchObject;
-use acadrust::classes::civil::{add_cogo_point, cogo_points, ensure_civil};
-use acadrust::objects::ObjectType;
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::classes::arch::ArchObject;
+use snipe_acadrust::classes::civil::{add_cogo_point, cogo_points, ensure_civil};
+use snipe_acadrust::objects::ObjectType;
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 fn roundtrip(doc: &CadDocument, tag: &str) -> CadDocument {
     let path = std::env::temp_dir().join(format!("rt_infra_{tag}_{}.dwg", std::process::id()));
@@ -29,7 +29,7 @@ fn roundtrip(doc: &CadDocument, tag: &str) -> CadDocument {
     back
 }
 
-fn object<'a>(doc: &'a CadDocument, handle: acadrust::types::Handle) -> &'a ArchObject {
+fn object<'a>(doc: &'a CadDocument, handle: snipe_acadrust::types::Handle) -> &'a ArchObject {
     match doc.objects.get(&handle) {
         Some(ObjectType::Arch(a)) => a,
         _ => panic!("no Arch object at {:#x}", handle.value()),
@@ -68,7 +68,7 @@ fn tree_bootstrap_and_point_style_defaults_survive() {
     assert!(children.len() >= 3, "the bootstrapped root has children");
     let kinds: Vec<&str> = children
         .iter()
-        .map(|h| object(&back, acadrust::types::Handle::new(*h)).dxf_name.as_str())
+        .map(|h| object(&back, snipe_acadrust::types::Handle::new(*h)).dxf_name.as_str())
         .collect();
     assert_eq!(&kinds[..3], &["AECC_POINT_GROUP_NODE", "AECC_POINT_NODE", "AECC_QUERY_STATEMENT"]);
     assert!(kinds.contains(&"AECC_TREE_NODE"), "the style tree");
@@ -76,19 +76,19 @@ fn tree_bootstrap_and_point_style_defaults_survive() {
     assert!(kinds.contains(&"AECC_ROOT_SETTINGS_NODE"), "the root settings node");
     // Every child is owned by the root (soft owner, the first reference).
     for h in &children {
-        let child = object(&back, acadrust::types::Handle::new(*h));
+        let child = object(&back, snipe_acadrust::types::Handle::new(*h));
         assert_eq!(child.owner, root_handle, "{:#x} owned by the root", h);
     }
 
     // `_All Points`: the point group node owns the groups, `_All Points`
     // first in stored order with no stored name (§3), and it lists the
     // written point.
-    let group_node = object(&back, acadrust::types::Handle::new(children[0]));
+    let group_node = object(&back, snipe_acadrust::types::Handle::new(children[0]));
     let groups: Vec<&ArchObject> = group_node
         .decode()
         .handles
         .iter()
-        .map(|h| object(&back, acadrust::types::Handle::new(*h)))
+        .map(|h| object(&back, snipe_acadrust::types::Handle::new(*h)))
         .collect();
     let all = groups
         .iter()
@@ -98,7 +98,7 @@ fn tree_bootstrap_and_point_style_defaults_survive() {
     // The point database (key 34) holds the written point's record: its
     // own `cogo_points()` lists number, position (bit-exact) and
     // description.
-    let db = object(&back, acadrust::types::Handle::new(children[1]));
+    let db = object(&back, snipe_acadrust::types::Handle::new(children[1]));
     assert_eq!(db.dxf_name, "AECC_POINT_NODE");
     let listed = db.cogo_points();
     assert_eq!(listed.len(), 1, "the database lists the point");

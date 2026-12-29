@@ -11,15 +11,15 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::table::{
+use snipe_acadrust::entities::table::{
     BorderPropertyFlags, CellContent, CellEdgeFlags, CellStyle, CellStylePropertyFlags as P,
     CellType, TableCell,
 };
-use acadrust::entities::{EntityType, Table};
-use acadrust::fields::NewField;
-use acadrust::tables::BlockRecord;
-use acadrust::types::{Color, DxfVersion, Handle, LineWeight, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfWriter};
+use snipe_acadrust::entities::{EntityType, Table};
+use snipe_acadrust::fields::NewField;
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::types::{Color, DxfVersion, Handle, LineWeight, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfWriter};
 
 const VERSIONS: [DxfVersion; 2] = [DxfVersion::AC1018, DxfVersion::AC1021];
 
@@ -65,7 +65,7 @@ fn border_override(edge: CellEdgeFlags, property: BorderPropertyFlags) -> CellSt
         CellEdgeFlags::BOTTOM => &mut style.bottom_border,
         CellEdgeFlags::LEFT => &mut style.left_border,
         _ => {
-            let mut border = acadrust::entities::table::CellBorder::new();
+            let mut border = snipe_acadrust::entities::table::CellBorder::new();
             border.override_flags = property;
             style.additional_borders.push((edge.grid_line_type(), border));
             return style;

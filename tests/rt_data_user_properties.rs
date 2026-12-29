@@ -10,10 +10,10 @@
 #[path = "rt_data/mod.rs"]
 mod rt_data;
 
-use acadrust::classes::civil::{
+use snipe_acadrust::classes::civil::{
     add_cogo_point, add_point_choice_property, add_point_property, add_point_property_classification, point_properties, set_cogo_point_property, PropertyValue,
 };
-use acadrust::types::Vector3;
+use snipe_acadrust::types::Vector3;
 
 #[test]
 fn user_property_definitions_and_values_survive_a_roundtrip() {
@@ -95,7 +95,7 @@ fn user_property_definitions_and_values_survive_a_roundtrip() {
     keys.dedup();
     assert_eq!(keys.len(), 5, "five distinct key texts");
 
-    let points = acadrust::classes::civil::cogo_points(&back);
+    let points = snipe_acadrust::classes::civil::cogo_points(&back);
     let one = points.iter().find(|p| p.number == 1).unwrap();
     let want1 = vec![
         (double_key.as_str(), PropertyValue::Double(2.25)),
@@ -118,7 +118,7 @@ fn user_property_definitions_and_values_survive_a_roundtrip() {
     assert!(two.properties.iter().any(|(k, v)| k == &choice_key && v == &PropertyValue::Choice(0)));
 }
 
-fn point_handle(doc: &acadrust::CadDocument, number: u32) -> acadrust::types::Handle {
+fn point_handle(doc: &snipe_acadrust::CadDocument, number: u32) -> snipe_acadrust::types::Handle {
     rt_data::rt_data_entities(doc, "AECC_COGO_POINT")
         .into_iter()
         .find(|(_, d)| d.cogo_point_number() == Some(number))

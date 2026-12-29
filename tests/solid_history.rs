@@ -1,10 +1,10 @@
-use acadrust::entities::{solid3d::Solid3D, EntityType};
-use acadrust::objects::{
+use snipe_acadrust::entities::{solid3d::Solid3D, EntityType};
+use snipe_acadrust::objects::{
     SolidHistoryBoolean, SolidHistoryBox, SolidHistoryBrep, SolidHistoryFillet,
     SolidHistoryNodeBase, SolidHistoryOperation,
 };
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 use std::io::Cursor;
 
 fn box_step(step_id: i32) -> SolidHistoryOperation {
@@ -95,7 +95,7 @@ fn updating_a_step_preserves_its_graph_identity() {
 
 #[test]
 fn binary_brep_history_survives_r2018_dwg_roundtrip() {
-    let sat = acadrust::entities::acis::primitives::build_planar_body(
+    let sat = snipe_acadrust::entities::acis::primitives::build_planar_body(
         &[
             [0.0, 0.0, 0.0],
             [1.0, 0.0, 0.0],
@@ -116,10 +116,10 @@ fn binary_brep_history_survives_r2018_dwg_roundtrip() {
         ],
     )
     .unwrap();
-    let sab = acadrust::SabWriter::write(&sat);
+    let sab = snipe_acadrust::SabWriter::write(&sat);
     let operation = SolidHistoryOperation::Brep(SolidHistoryBrep {
         base: SolidHistoryNodeBase::new(1),
-        acis_data: acadrust::entities::AcisData::from_sab(sab.clone()),
+        acis_data: snipe_acadrust::entities::AcisData::from_sab(sab.clone()),
         ..SolidHistoryBrep::default()
     });
     let mut document = CadDocument::with_version(DxfVersion::AC1032);

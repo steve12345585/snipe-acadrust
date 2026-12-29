@@ -7,13 +7,13 @@
 
 use std::io::Cursor;
 
-use acadrust::tables::linetype::LineTypeComplexContent;
-use acadrust::tables::{
+use snipe_acadrust::tables::linetype::LineTypeComplexContent;
+use snipe_acadrust::tables::{
     AppId, BlockRecord, DimStyle, Layer, LineType, LineTypeComplexData, LineTypeElement,
     TableEntry, TextStyle,
 };
-use acadrust::types::{DxfVersion, Handle};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::types::{DxfVersion, Handle};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 const VERSIONS: [DxfVersion; 6] = [
     DxfVersion::AC1015,

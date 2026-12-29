@@ -1,4 +1,4 @@
-use acadrust::{document::FileDependency, types::DxfVersion, CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::{document::FileDependency, types::DxfVersion, CadDocument, DwgReader, DwgWriter};
 use std::io::Cursor;
 
 fn dependency() -> FileDependency {

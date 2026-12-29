@@ -6,13 +6,13 @@
 //! Oracle: Sections-Project-Objects.dwg — one `AEC_MVBLOCK_DEF` ("Eastern
 //! White Pine", two views) and 21 `AEC_MVBLOCK_REF` placements.
 
-use acadrust::classes::arch::{
+use snipe_acadrust::classes::arch::{
     add_mv_block_def, add_mv_block_ref, MvBlockDef, MvBlockRef,
 };
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::objects::ObjectType;
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::objects::ObjectType;
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 fn oracle() -> Option<CadDocument> {
     let dir = std::env::var_os("ACADRUST_CIVIL_TUTORIALS_DIR")?;
@@ -104,7 +104,7 @@ fn the_oracle_mv_block_records_decode() {
     // The placements sit in the corridor's planting band, world-aligned.
     for r in &refs {
         assert!(r.placement.origin.x > 4000.0 && r.placement.origin.y > 3900.0);
-        assert_eq!(r.placement.z_axis, acadrust::types::Vector3::new(0.0, 0.0, 1.0));
+        assert_eq!(r.placement.z_axis, snipe_acadrust::types::Vector3::new(0.0, 0.0, 1.0));
     }
 }
 
@@ -163,11 +163,11 @@ fn a_reference_outside_the_recorded_grammar_is_refused() {
     let real = &refs[0];
 
     let mut unknown_definition = real.clone();
-    unknown_definition.definition = acadrust::types::Handle::new(0xDEAD);
+    unknown_definition.definition = snipe_acadrust::types::Handle::new(0xDEAD);
     assert!(add_mv_block_ref(&mut doc, &unknown_definition, None).is_err());
 
     let mut unknown_block = real.clone();
-    unknown_block.view_blocks[0] = acadrust::types::Handle::new(0xDEAD);
+    unknown_block.view_blocks[0] = snipe_acadrust::types::Handle::new(0xDEAD);
     assert!(add_mv_block_ref(&mut doc, &unknown_block, None).is_err());
 
     let mut wrong_texts = real.clone();
@@ -175,11 +175,11 @@ fn a_reference_outside_the_recorded_grammar_is_refused() {
     assert!(add_mv_block_ref(&mut doc, &wrong_texts, None).is_err());
 
     let mut short_body = real.clone();
-    short_body.body = acadrust::classes::arch::ClassBody { bytes: vec![0; 4], bits: 32 };
+    short_body.body = snipe_acadrust::classes::arch::ClassBody { bytes: vec![0; 4], bits: 32 };
     assert!(add_mv_block_ref(&mut doc, &short_body, None).is_err());
 
     let mut unknown_block_def = defs[0].clone();
-    unknown_block_def.views[0].block = acadrust::types::Handle::new(0xDEAD);
+    unknown_block_def.views[0].block = snipe_acadrust::types::Handle::new(0xDEAD);
     assert!(add_mv_block_def(&mut doc, &unknown_block_def).is_err());
 
     let mut no_views = defs[0].clone();

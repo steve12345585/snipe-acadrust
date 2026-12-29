@@ -7,9 +7,9 @@
 //! `get_entity_mut`, `entities_mut`, `replace_entity_arc` or
 //! `restore_entity_arc`. The record of the entity as it was read must not
 //! come back with the copy: the saved drawing holds the edit.
-use acadrust::entities::Line;
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, EntityType, Handle};
+use snipe_acadrust::entities::Line;
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, EntityType, Handle};
 use std::io::Cursor;
 use std::sync::Arc;
 

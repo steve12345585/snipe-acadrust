@@ -1,14 +1,14 @@
 use std::f64::consts::FRAC_PI_2;
 
-use acadrust::entities::acis::primitives::build_box;
-use acadrust::entities::acis::{SabWriter, SatDocument};
-use acadrust::entities::{
+use snipe_acadrust::entities::acis::primitives::build_box;
+use snipe_acadrust::entities::acis::{SabWriter, SatDocument};
+use snipe_acadrust::entities::{
     Block, Body, EntityType, Insert, Line, Point, Solid3D, Surface, SurfaceKind,
 };
-use acadrust::objects::{SolidHistoryBox, SolidHistoryNodeBase, SolidHistoryOperation};
-use acadrust::tables::BlockRecord;
-use acadrust::types::{Handle, Vector3};
-use acadrust::CadDocument;
+use snipe_acadrust::objects::{SolidHistoryBox, SolidHistoryNodeBase, SolidHistoryOperation};
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::types::{Handle, Vector3};
+use snipe_acadrust::CadDocument;
 
 // EXPLODE takes a block reference apart one level: "Exploding a block
 // reference ... replaces it with copies of the objects that compose the

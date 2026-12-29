@@ -1,8 +1,8 @@
 use std::collections::HashSet;
 use std::io::Cursor;
 
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 /// A drawing whose ACAD application id owns the handle that a fresh document
 /// gives to its default `AcadAnnotative` entry (older DWGs carry no such entry).

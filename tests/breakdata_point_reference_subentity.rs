@@ -7,10 +7,10 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{EntityType, Line};
-use acadrust::objects::{BreakData, BreakPointReference, DataObject, DataObjectData, ObjectType};
-use acadrust::types::{Handle, Vector3};
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::entities::{EntityType, Line};
+use snipe_acadrust::objects::{BreakData, BreakPointReference, DataObject, DataObjectData, ObjectType};
+use snipe_acadrust::types::{Handle, Vector3};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 
 /// Each reference's sub-entity path as written into the DXF: the object's
 /// index in `Fixture::objects`, then the `73` and `92` values.
@@ -309,7 +309,7 @@ fn serde_input_without_subentity_path_reads_empty_path() {
 /// the handle stream each path's object after the dimension (#373).
 #[test]
 fn subentity_paths_round_trip_through_dwg() {
-    use acadrust::{DwgReader, DwgWriter};
+    use snipe_acadrust::{DwgReader, DwgWriter};
 
     let mut fixture = fixture();
     let objects = fixture.objects;
@@ -356,7 +356,7 @@ fn subentity_paths_round_trip_through_dwg() {
 /// after it stays in step.
 #[test]
 fn static_point_reference_round_trips_through_dwg() {
-    use acadrust::{DwgReader, DwgWriter};
+    use snipe_acadrust::{DwgReader, DwgWriter};
 
     let mut fixture = fixture();
     let objects = fixture.objects;

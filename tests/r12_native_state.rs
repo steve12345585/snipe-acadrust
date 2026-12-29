@@ -1,5 +1,5 @@
-use acadrust::io::dwg::r12::header::read_header;
-use acadrust::{
+use snipe_acadrust::io::dwg::r12::header::read_header;
+use snipe_acadrust::{
     CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, EntityType, Vector2, Vector3,
 };
 use std::{fs, io::Cursor, path::PathBuf};

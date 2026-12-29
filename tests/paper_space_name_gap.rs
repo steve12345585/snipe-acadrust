@@ -1,5 +1,5 @@
-use acadrust::tables::BlockRecord;
-use acadrust::CadDocument;
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::CadDocument;
 
 #[test]
 fn add_layout_skips_taken_paper_space_name() {
@@ -18,7 +18,7 @@ fn add_layout_skips_taken_paper_space_name() {
 
 #[test]
 fn add_layout_after_delete_goes_after_last_tab() {
-    use acadrust::objects::ObjectType;
+    use snipe_acadrust::objects::ObjectType;
     let mut doc = CadDocument::new();
     for name in ["Layout2", "Layout3"] {
         doc.add_layout(name).unwrap();

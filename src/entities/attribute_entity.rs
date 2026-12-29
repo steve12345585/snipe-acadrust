@@ -18,8 +18,8 @@ use std::f64::consts::PI;
 ///
 /// # Example
 /// ```ignore
-/// use acadrust::entities::AttributeEntity;
-/// use acadrust::types::Vector3;
+/// use snipe_acadrust::entities::AttributeEntity;
+/// use snipe_acadrust::types::Vector3;
 ///
 /// let mut attrib = AttributeEntity::new(
 ///     "PART_NUMBER".to_string(),

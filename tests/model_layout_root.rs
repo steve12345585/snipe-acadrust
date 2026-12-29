@@ -1,6 +1,6 @@
 use std::io::Cursor;
 
-use acadrust::{
+use snipe_acadrust::{
     objects::{Dictionary, ObjectType},
     CadDocument, DxfReader, DxfWriter, Handle, Vector3,
 };
@@ -84,7 +84,7 @@ fn missing_or_handleless_empty_root_gets_a_consistent_model_scaffold() {
         assert_model_chain(&reopened, false);
         let entities = reopened.model_space_entities().collect::<Vec<_>>();
         assert_eq!(entities.len(), 1);
-        let acadrust::EntityType::Line(line) = entities[0] else {
+        let snipe_acadrust::EntityType::Line(line) = entities[0] else {
             panic!()
         };
         assert_eq!(line.start, Vector3::ZERO);

@@ -7,15 +7,15 @@
 #[path = "rt_data/mod.rs"]
 mod rt_data;
 
-use acadrust::classes::civil::{add_cogo_point, add_point_group, cogo_points, remove_cogo_point, set_cogo_point, set_cogo_point_name};
-use acadrust::types::Vector3;
+use snipe_acadrust::classes::civil::{add_cogo_point, add_point_group, cogo_points, remove_cogo_point, set_cogo_point, set_cogo_point_name};
+use snipe_acadrust::types::Vector3;
 
-fn point_by_number<'a>(points: &'a [acadrust::classes::civil::CogoPoint], number: u32) -> &'a acadrust::classes::civil::CogoPoint {
+fn point_by_number<'a>(points: &'a [snipe_acadrust::classes::civil::CogoPoint], number: u32) -> &'a snipe_acadrust::classes::civil::CogoPoint {
     points.iter().find(|p| p.number == number).unwrap_or_else(|| panic!("point {number} missing"))
 }
 
 /// A point group's numbers by name (its record's first text).
-fn group_numbers(back: &acadrust::CadDocument, name: &str) -> Vec<u32> {
+fn group_numbers(back: &snipe_acadrust::CadDocument, name: &str) -> Vec<u32> {
     rt_data::rt_data_objects(back, "AECC_POINT_PG")
         .into_iter()
         .find(|g| {
@@ -41,8 +41,8 @@ fn cogo_points_survive_a_roundtrip_bit_exact() {
     let h2 = doc
         .entities()
         .find_map(|e| match e {
-            acadrust::entities::EntityType::Extended(x) => match &x.data {
-                acadrust::entities::ExtendedEntityData::Arch(d) if d.cogo_point_number() == Some(2) => Some(x.common.handle),
+            snipe_acadrust::entities::EntityType::Extended(x) => match &x.data {
+                snipe_acadrust::entities::ExtendedEntityData::Arch(d) if d.cogo_point_number() == Some(2) => Some(x.common.handle),
                 _ => None,
             },
             _ => None,

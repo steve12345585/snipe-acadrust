@@ -11,19 +11,19 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::dimension::DimensionLinear;
-use acadrust::entities::hatch::{
+use snipe_acadrust::entities::dimension::DimensionLinear;
+use snipe_acadrust::entities::hatch::{
     BoundaryEdge, BoundaryPath, BoundaryPathFlags, CircularArcEdge, EllipticArcEdge, LineEdge,
     PolylineEdge, SplineEdge,
 };
-use acadrust::entities::mesh::Mesh;
-use acadrust::entities::mline::{MLine, MLineFlags};
-use acadrust::entities::multileader::MultiLeader;
-use acadrust::entities::polyface_mesh::PolyfaceMesh;
-use acadrust::entities::*;
-use acadrust::tables::{LineType, LineTypeComplexContent, LineTypeElement};
-use acadrust::types::{Color, DxfVersion, Handle, Vector2, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::entities::mesh::Mesh;
+use snipe_acadrust::entities::mline::{MLine, MLineFlags};
+use snipe_acadrust::entities::multileader::MultiLeader;
+use snipe_acadrust::entities::polyface_mesh::PolyfaceMesh;
+use snipe_acadrust::entities::*;
+use snipe_acadrust::tables::{LineType, LineTypeComplexContent, LineTypeElement};
+use snipe_acadrust::types::{Color, DxfVersion, Handle, Vector2, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 
 // ═══════════════════════════════════════════════════════════════════════════
 //  HELPER: build a document with a rich set of entities for testing
@@ -614,7 +614,7 @@ fn compare_single_entity(
 }
 
 /// Normalize an EntityCommon struct by zeroing out handle-related fields.
-fn normalize_entity_common(common: &mut acadrust::entities::EntityCommon) {
+fn normalize_entity_common(common: &mut snipe_acadrust::entities::EntityCommon) {
     common.handle = Handle::NULL;
     common.owner_handle = Handle::NULL;
     common.reactors.clear();
@@ -794,8 +794,8 @@ fn round_vector3(v: Vector3, decimals: u32) -> Vector3 {
 
 fn compare_header_variables(
     report: &mut DiffReport,
-    orig: &acadrust::document::HeaderVariables,
-    rt: &acadrust::document::HeaderVariables,
+    orig: &snipe_acadrust::document::HeaderVariables,
+    rt: &snipe_acadrust::document::HeaderVariables,
 ) {
     // Compare critical header fields that should survive roundtrip
     macro_rules! cmp_header {
@@ -910,7 +910,7 @@ fn dxf_roundtrip_preserves_spline_extension_and_construction_flags() {
 
 #[test]
 fn dxf_acis_preserves_tokens_and_splits_at_utf8_boundaries() {
-    use acadrust::entities::solid3d::{AcisVersion, Solid3D};
+    use snipe_acadrust::entities::solid3d::{AcisVersion, Solid3D};
 
     let first_chunk = "x".repeat(2048);
     let remainder = "é compact_bool F";
@@ -955,10 +955,10 @@ fn fake_sab_blob(tag: u8, body_len: usize) -> Vec<u8> {
 }
 
 fn solid_with_sab(sab: Vec<u8>) -> EntityType {
-    let mut s = acadrust::entities::solid3d::Solid3D::new();
+    let mut s = snipe_acadrust::entities::solid3d::Solid3D::new();
     s.acis_data.sab_data = sab;
     s.acis_data.is_binary = true;
-    s.acis_data.version = acadrust::entities::solid3d::AcisVersion::Version2;
+    s.acis_data.version = snipe_acadrust::entities::solid3d::AcisVersion::Version2;
     EntityType::Solid3D(s)
 }
 
@@ -967,8 +967,8 @@ fn dwg_r2018_planar_body_solid_survives_roundtrip() {
     // A 3DSOLID built from an exact planar B-rep (build_planar_body) must save
     // to R2018 DWG and reload with its ACIS geometry intact and linked via the
     // has_ds_data flag — the full exact-export path (issue 225 + Problem 1).
-    use acadrust::entities::acis::primitives::build_planar_body;
-    use acadrust::entities::solid3d::Solid3D;
+    use snipe_acadrust::entities::acis::primitives::build_planar_body;
+    use snipe_acadrust::entities::solid3d::Solid3D;
 
     let vertices = [
         [0.0, 0.0, 0.0],
@@ -1373,7 +1373,7 @@ fn dwg_overall_viewport_is_not_the_last_active_one() {
         .add_entity_to_layout(EntityType::Viewport(Box::new(Viewport::new())), "Layout1")
         .unwrap();
     for object in doc.objects.values_mut() {
-        if let acadrust::objects::ObjectType::Layout(layout) = object {
+        if let snipe_acadrust::objects::ObjectType::Layout(layout) = object {
             if layout.name == "Layout1" {
                 layout.viewports = vec![sheet, model];
                 layout.viewport = model;
@@ -1869,7 +1869,7 @@ fn dwg_roundtrip_entity_properties() {
     let mut doc = CadDocument::with_version(DxfVersion::AC1032);
 
     // DWG requires the layer to exist in the layer table WITH a valid handle
-    let mut test_layer = acadrust::Layer::new("TestLayer");
+    let mut test_layer = snipe_acadrust::Layer::new("TestLayer");
     test_layer.handle = doc.allocate_handle();
     doc.layers.add(test_layer).unwrap();
 
@@ -2748,8 +2748,8 @@ fn hatch_polyline_edge_roundtrip() {
 /// survive both DXF and DWG roundtrips.
 #[test]
 fn roundtrip_vport_render_mode() {
-    use acadrust::entities::ViewportRenderMode as M;
-    use acadrust::tables::VPort;
+    use snipe_acadrust::entities::ViewportRenderMode as M;
+    use snipe_acadrust::tables::VPort;
 
     let (mut doc, _) = build_rich_document(DxfVersion::AC1032);
     // Replace the vport table with two tiled *Active entries carrying
@@ -2799,7 +2799,7 @@ fn roundtrip_vport_render_mode() {
 // ═══════════════════════════════════════════════════════════════════════════
 
 fn build_annotative_document() -> CadDocument {
-    use acadrust::objects::{MultiLeaderStyle, ObjectType, TableStyle};
+    use snipe_acadrust::objects::{MultiLeaderStyle, ObjectType, TableStyle};
     let mut doc = CadDocument::with_version(DxfVersion::AC1032);
 
     if let Some(s) = doc.text_styles.get_mut("Standard") {
@@ -2824,7 +2824,7 @@ fn build_annotative_document() -> CadDocument {
 }
 
 fn mleader_is_annotative(doc: &CadDocument) -> bool {
-    use acadrust::objects::ObjectType;
+    use snipe_acadrust::objects::ObjectType;
     // Order-independent: the objects map is a HashMap, so a find_map here
     // raced between the default "Standard" style (not annotative) and the
     // test's annotative one (issue #51 class of bugs).
@@ -2834,7 +2834,7 @@ fn mleader_is_annotative(doc: &CadDocument) -> bool {
 }
 
 fn table_is_annotative(doc: &CadDocument) -> bool {
-    use acadrust::objects::ObjectType;
+    use snipe_acadrust::objects::ObjectType;
     doc.objects
         .values()
         .any(|o| matches!(o, ObjectType::TableStyle(s) if s.annotative))
@@ -2891,7 +2891,7 @@ fn dwg_roundtrip_annotative_styles() {
 
 #[test]
 fn dxf_roundtrip_complex_linetype_shape() {
-    use acadrust::tables::LineTypeComplexData;
+    use snipe_acadrust::tables::LineTypeComplexData;
     let mut doc = build_minimal_document(DxfVersion::AC1032, EntityType::Point(Point::new()));
 
     let mut lt = LineType::new("SHAPELT");
@@ -2932,7 +2932,7 @@ fn dxf_roundtrip_complex_linetype_shape() {
 /// DWG on every version, and older DXF falls back to relative rotation.
 #[test]
 fn complex_linetype_upright_rotation_roundtrip() {
-    use acadrust::tables::LineTypeComplexData;
+    use snipe_acadrust::tables::LineTypeComplexData;
     let gas = |version| {
         let mut doc = build_minimal_document(version, EntityType::Point(Point::new()));
         let mut lt = LineType::new("GAS_LINE");
@@ -2974,7 +2974,7 @@ fn complex_linetype_upright_rotation_roundtrip() {
 
 #[test]
 fn dxf_roundtrip_complex_linetype_text() {
-    use acadrust::tables::LineTypeComplexData;
+    use snipe_acadrust::tables::LineTypeComplexData;
     let mut doc = build_minimal_document(DxfVersion::AC1032, EntityType::Point(Point::new()));
 
     let mut lt = LineType::new("TEXTLT");
@@ -3007,7 +3007,7 @@ fn dxf_roundtrip_complex_linetype_text() {
 
 #[test]
 fn dwg_roundtrip_complex_linetype_shape() {
-    use acadrust::tables::LineTypeComplexData;
+    use snipe_acadrust::tables::LineTypeComplexData;
     let mut doc = build_minimal_document(DxfVersion::AC1032, EntityType::Point(Point::new()));
 
     let mut lt = LineType::new("SHAPELT");
@@ -3046,8 +3046,8 @@ fn dwg_roundtrip_complex_linetype_shape() {
 // These assert the values survive a full write → read cycle in both the
 // R2007+ UTF-16 string branch and the pre-R2007 codepage branch.
 fn xdata_record_survives_dwg_roundtrip(version: DxfVersion) {
-    use acadrust::tables::AppId;
-    use acadrust::xdata::{ExtendedDataRecord, XDataValue};
+    use snipe_acadrust::tables::AppId;
+    use snipe_acadrust::xdata::{ExtendedDataRecord, XDataValue};
 
     let mut doc = CadDocument::with_version(version);
     let mut app = AppId::new("DEMO_SURVEY");
@@ -3199,7 +3199,7 @@ fn dwg_mline_cap_suppression_bits_roundtrip() {
 /// way, and dropping it loses the array's orientation on save.
 #[test]
 fn dwg_roundtrip_edge_action_param_line() {
-    use acadrust::objects::{
+    use snipe_acadrust::objects::{
         AssocCurveValue, AssocEdgeActionParam, AssocSubcurveKind, AssociativeData,
         AssociativeObject, ObjectType,
     };
@@ -3249,7 +3249,7 @@ fn dwg_roundtrip_edge_action_param_line() {
 /// writer emits the vectors as-is with no count prefix.
 #[test]
 fn scale_action_survives_dwg_and_dxf_roundtrips() {
-    use acadrust::objects::{
+    use snipe_acadrust::objects::{
         BlockActionWithBasePoint, BlockBasePointAction, BlockConnection, DynamicBlockData,
         DynamicBlockObject, ObjectType,
     };
@@ -3322,7 +3322,7 @@ fn scale_action_survives_dwg_and_dxf_roundtrips() {
 /// A user parameter keeps its expression, value and associated variable.
 #[test]
 fn user_parameter_survives_dwg_and_dxf_roundtrips() {
-    use acadrust::objects::{
+    use snipe_acadrust::objects::{
         BlockEvalValue, BlockOnePointParameter, BlockUserParameter, DynamicBlockData,
         DynamicBlockObject, ObjectType,
     };
@@ -3374,7 +3374,7 @@ fn user_parameter_survives_dwg_and_dxf_roundtrips() {
 /// Every other field must survive both formats.
 #[test]
 fn horizontal_constraint_parameter_survives_dwg_and_dxf_roundtrips() {
-    use acadrust::objects::{
+    use snipe_acadrust::objects::{
         BlockConstraintParameter, BlockLinearConstraintParameter, BlockParameterValueSet,
         DynamicBlockData, DynamicBlockObject, ObjectType,
     };
@@ -3441,7 +3441,7 @@ fn horizontal_constraint_parameter_survives_dwg_and_dxf_roundtrips() {
 /// A vertex action parameter keeps its point and dependency handles.
 #[test]
 fn vertex_action_param_survives_dwg_and_dxf_roundtrips() {
-    use acadrust::objects::{
+    use snipe_acadrust::objects::{
         AssocSingleDependencyActionParam, AssocVertexActionParam, AssociativeData,
         AssociativeObject, ObjectType,
     };

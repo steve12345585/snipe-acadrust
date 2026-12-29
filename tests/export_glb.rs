@@ -6,21 +6,21 @@
 
 use std::collections::HashMap;
 
-use acadrust::entities::acis::primitives;
-use acadrust::entities::{
+use snipe_acadrust::entities::acis::primitives;
+use snipe_acadrust::entities::{
     AcisData, BoundaryEdge, BoundaryPath, EntityType, Face3D, Hatch, Insert, Line, PolyfaceMesh,
     PolylineEdge, Solid3D, Text,
 };
-use acadrust::io::export::gltf::{
+use snipe_acadrust::io::export::gltf::{
     assemble_glb, export_document, export_document_by_entity, gltf_translation, scene_to_glb,
     AssemblyNode, GlbExport, GlbOptions, SceneGlbOptions,
 };
-use acadrust::io::import::gltf::GltfImporter;
-use acadrust::render::{compile, CompileOptions, StandardVisualStyle, VisualStyleRequest};
-use acadrust::tables::{BlockRecord, Layer, TableEntry};
-use acadrust::types::{Color, Transparency, Vector2, Vector3};
-use acadrust::xdata::{ExtendedDataRecord, XDataValue};
-use acadrust::CadDocument;
+use snipe_acadrust::io::import::gltf::GltfImporter;
+use snipe_acadrust::render::{compile, CompileOptions, StandardVisualStyle, VisualStyleRequest};
+use snipe_acadrust::tables::{BlockRecord, Layer, TableEntry};
+use snipe_acadrust::types::{Color, Transparency, Vector2, Vector3};
+use snipe_acadrust::xdata::{ExtendedDataRecord, XDataValue};
+use snipe_acadrust::CadDocument;
 use serde_json::Value;
 
 const MAGIC_GLTF: u32 = 0x4654_6C67;
@@ -35,7 +35,7 @@ fn add_layer(doc: &mut CadDocument, name: &str, color: Color) {
     doc.layers.add(layer).unwrap();
 }
 
-fn solid(sat: acadrust::entities::acis::SatDocument, layer: &str) -> Solid3D {
+fn solid(sat: snipe_acadrust::entities::acis::SatDocument, layer: &str) -> Solid3D {
     let mut solid = Solid3D::new();
     solid.acis_data = AcisData::from_sat_document(&sat);
     solid.common.layer = layer.to_string();
@@ -871,17 +871,17 @@ fn fixture_survives_dwg_and_dxf_round_trips() {
     std::fs::create_dir_all(&dir).unwrap();
 
     let dwg_path = dir.join("cabinet.dwg");
-    acadrust::DwgWriter::write_to_file(&dwg_path, &doc).unwrap();
-    let dwg = acadrust::DwgReader::from_file(&dwg_path)
+    snipe_acadrust::DwgWriter::write_to_file(&dwg_path, &doc).unwrap();
+    let dwg = snipe_acadrust::DwgReader::from_file(&dwg_path)
         .unwrap()
         .read()
         .unwrap();
 
     let dxf_path = dir.join("cabinet.dxf");
-    acadrust::DxfWriter::new(&doc)
+    snipe_acadrust::DxfWriter::new(&doc)
         .write_to_file(&dxf_path)
         .unwrap();
-    let dxf = acadrust::DxfReader::from_file(&dxf_path)
+    let dxf = snipe_acadrust::DxfReader::from_file(&dxf_path)
         .unwrap()
         .read()
         .unwrap();
@@ -890,7 +890,7 @@ fn fixture_survives_dwg_and_dxf_round_trips() {
         let report = export_document(&reread, &GlbOptions::default()).report;
         assert_eq!(report.triangle_count, expected.triangle_count, "{label}");
         assert_eq!(report.source_unit, "millimeters", "{label}");
-        let names = |report: &acadrust::io::export::gltf::ExportReport| {
+        let names = |report: &snipe_acadrust::io::export::gltf::ExportReport| {
             let mut names: Vec<String> = report
                 .materials
                 .iter()
@@ -917,8 +917,8 @@ fn fixture_survives_dwg_and_dxf_round_trips() {
 
 #[test]
 fn report_json_lists_skipped_and_fallback_entities() {
-    use acadrust::render::{EntityRef, FallbackEntry, ResolvedVisualStyle, Scene, SkippedEntity};
-    use acadrust::types::Handle;
+    use snipe_acadrust::render::{EntityRef, FallbackEntry, ResolvedVisualStyle, Scene, SkippedEntity};
+    use snipe_acadrust::types::Handle;
 
     let source = |value: u64| EntityRef {
         handle: Handle::new(value),
@@ -966,10 +966,10 @@ fn report_json_lists_skipped_and_fallback_entities() {
 /// Real connector drawings contain such facets; they must not panic.
 #[test]
 fn tiny_triangles_are_written_without_panicking() {
-    use acadrust::render::{
+    use snipe_acadrust::render::{
         DrawPath, EntityRef, Fill, LightingModel, ResolvedVisualStyle, Scene, Style,
     };
-    use acadrust::types::Handle;
+    use snipe_acadrust::types::Handle;
 
     // 0.0005 mm legs: in metres the doubled area is 2.5e-13.
     let leg = 0.0005;
@@ -1028,8 +1028,8 @@ fn tiny_triangles_are_written_without_panicking() {
 // ---------------------------------------------------------------- gap repair
 
 /// One solid's fill, as the scene compiler would emit it.
-fn solid_fill(triangles: Vec<Vector3>) -> acadrust::render::Fill {
-    use acadrust::render::{DrawPath, EntityRef, Fill, LightingModel, Style};
+fn solid_fill(triangles: Vec<Vector3>) -> snipe_acadrust::render::Fill {
+    use snipe_acadrust::render::{DrawPath, EntityRef, Fill, LightingModel, Style};
     let normals = triangles
         .chunks_exact(3)
         .flat_map(|t| {
@@ -1049,7 +1049,7 @@ fn solid_fill(triangles: Vec<Vector3>) -> acadrust::render::Fill {
             sheet: false,
         }.into(),
         source: EntityRef {
-            handle: acadrust::types::Handle::new(0x50),
+            handle: snipe_acadrust::types::Handle::new(0x50),
             insert_path: Vec::new().into(),
         },
         path: DrawPath::Dedicated,
@@ -1062,8 +1062,8 @@ fn solid_fill(triangles: Vec<Vector3>) -> acadrust::render::Fill {
     }
 }
 
-fn scene_of(fills: Vec<acadrust::render::Fill>) -> acadrust::render::Scene {
-    use acadrust::render::{ResolvedVisualStyle, Scene};
+fn scene_of(fills: Vec<snipe_acadrust::render::Fill>) -> snipe_acadrust::render::Scene {
+    use snipe_acadrust::render::{ResolvedVisualStyle, Scene};
     Scene {
         strokes: Vec::new(),
         fills,
@@ -1559,7 +1559,7 @@ fn assembly_rejects_a_part_that_is_not_a_glb() {
 // ------------------------------------------------- material names from XDATA
 
 /// An XDATA record for `app`, the way a CAD application tags a material.
-fn tag(common: &mut acadrust::entities::EntityCommon, app: &str, values: Vec<XDataValue>) {
+fn tag(common: &mut snipe_acadrust::entities::EntityCommon, app: &str, values: Vec<XDataValue>) {
     let mut record = ExtendedDataRecord::new(app);
     for value in values {
         record.add_value(value);
@@ -1567,11 +1567,11 @@ fn tag(common: &mut acadrust::entities::EntityCommon, app: &str, values: Vec<XDa
     common.extended_data.add_record(record);
 }
 
-fn named(common: &mut acadrust::entities::EntityCommon, app: &str, name: &str) {
+fn named(common: &mut snipe_acadrust::entities::EntityCommon, app: &str, name: &str) {
     tag(common, app, vec![XDataValue::String(name.to_string())]);
 }
 
-fn add_block(doc: &mut CadDocument, name: &str) -> acadrust::types::Handle {
+fn add_block(doc: &mut CadDocument, name: &str) -> snipe_acadrust::types::Handle {
     let mut record = BlockRecord::new(name);
     let block = doc.allocate_handle();
     record.set_handle(block);

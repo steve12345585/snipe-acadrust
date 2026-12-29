@@ -2,10 +2,10 @@
 //! `1000 AcDbSavedByObjectVersion`, `1070 0`. The pair is written as one unit
 //! next to the style's existing ACAD XDATA, which is kept as it is.
 
-use acadrust::objects::{ObjectType, VisualStyle};
-use acadrust::types::DxfVersion;
-use acadrust::xdata::{ExtendedDataRecord, XDataValue};
-use acadrust::{CadDocument, DwgReader, DwgWriter, Handle};
+use snipe_acadrust::objects::{ObjectType, VisualStyle};
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::xdata::{ExtendedDataRecord, XDataValue};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, Handle};
 use std::io::Cursor;
 
 const MARKER: &str = "AcDbSavedByObjectVersion";

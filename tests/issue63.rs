@@ -15,10 +15,10 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{EntityType, Polyline2D, PolylineFlags, Vertex2D};
-use acadrust::objects::{FieldList, ObjectType};
-use acadrust::types::{DxfVersion, Handle, Vector3};
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::entities::{EntityType, Polyline2D, PolylineFlags, Vertex2D};
+use snipe_acadrust::objects::{FieldList, ObjectType};
+use snipe_acadrust::types::{DxfVersion, Handle, Vector3};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 
 fn write_text(doc: &CadDocument) -> String {
     String::from_utf8(

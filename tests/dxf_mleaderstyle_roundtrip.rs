@@ -5,7 +5,7 @@
 //! 293-295, 297 and 298 (they came back as defaults) and the writer left out
 //! 179, 271, 272, 273 and 298, which AutoCAD writes from R2010 / R2013.
 
-use acadrust::{DxfReader, DxfWriter};
+use snipe_acadrust::{DxfReader, DxfWriter};
 use std::io::Cursor;
 
 /// The fixture written by AutoCAD (see `tests/datatable/README.md`).
@@ -65,9 +65,9 @@ fn autocad_mleaderstyle_round_trips_through_dxf() {
 
 #[test]
 fn mleaderstyle_colours_round_trip_through_dxf() {
-    use acadrust::objects::{MultiLeaderStyle, ObjectType};
-    use acadrust::types::{Color, DxfVersion};
-    use acadrust::CadDocument;
+    use snipe_acadrust::objects::{MultiLeaderStyle, ObjectType};
+    use snipe_acadrust::types::{Color, DxfVersion};
+    use snipe_acadrust::CadDocument;
 
     let mut doc = CadDocument::with_version(DxfVersion::AC1032);
     let mut style = MultiLeaderStyle::new("Colours");
@@ -107,11 +107,11 @@ fn mleaderstyle_colours_round_trip_through_dxf() {
 }
 
 fn style_round_trip(
-    style: acadrust::objects::MultiLeaderStyle,
-) -> (String, acadrust::objects::MultiLeaderStyle) {
-    use acadrust::objects::ObjectType;
-    use acadrust::types::DxfVersion;
-    use acadrust::CadDocument;
+    style: snipe_acadrust::objects::MultiLeaderStyle,
+) -> (String, snipe_acadrust::objects::MultiLeaderStyle) {
+    use snipe_acadrust::objects::ObjectType;
+    use snipe_acadrust::types::DxfVersion;
+    use snipe_acadrust::CadDocument;
 
     let mut doc = CadDocument::with_version(DxfVersion::AC1032);
     let mut style = style;
@@ -134,7 +134,7 @@ fn style_round_trip(
 
 #[test]
 fn mleaderstyle_default_text_round_trips_in_group_300() {
-    let mut style = acadrust::objects::MultiLeaderStyle::new("Notes");
+    let mut style = snipe_acadrust::objects::MultiLeaderStyle::new("Notes");
     style.default_text = "TYP.".into();
     let (_, back) = style_round_trip(style);
     assert_eq!(back.default_text, "TYP.");
@@ -144,7 +144,7 @@ fn mleaderstyle_default_text_round_trips_in_group_300() {
 #[test]
 fn mleaderstyle_description_is_written_in_group_3() {
     // A style read from DWG has a description and no name of its own.
-    let mut style = acadrust::objects::MultiLeaderStyle::new("");
+    let mut style = snipe_acadrust::objects::MultiLeaderStyle::new("");
     style.description = "Standard".into();
     let (text, back) = style_round_trip(style);
     let lines: Vec<&str> = text.lines().map(str::trim).collect();
@@ -167,9 +167,9 @@ fn mleaderstyle_description_is_written_in_group_3() {
 
 #[test]
 fn mleaderstyles_are_named_from_their_dictionary_keys() {
-    use acadrust::objects::{MultiLeaderStyle, ObjectType};
-    use acadrust::types::DxfVersion;
-    use acadrust::CadDocument;
+    use snipe_acadrust::objects::{MultiLeaderStyle, ObjectType};
+    use snipe_acadrust::types::DxfVersion;
+    use snipe_acadrust::CadDocument;
 
     // AutoCAD's two default styles: keys "Standard" and "Annotative", both
     // with the description (group 3) "Standard".

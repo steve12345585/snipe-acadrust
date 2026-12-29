@@ -1,4 +1,4 @@
-use acadrust::io::dwg::{
+use snipe_acadrust::io::dwg::{
     dwg_stream_readers::{
         bit_reader::DwgBitReader, merged_reader::DwgMergedReader,
         object_reader::associative::read_associative_data,
@@ -6,10 +6,10 @@ use acadrust::io::dwg::{
     dwg_stream_writers::bit_writer::DwgBitWriter,
     DwgVersion,
 };
-use acadrust::objects::{
+use snipe_acadrust::objects::{
     Assoc2dConstraintGroup, AssocConstraintNode, AssocConstraintNodeData, AssociativeData,
 };
-use acadrust::DxfVersion;
+use snipe_acadrust::DxfVersion;
 
 fn node_payload(
     main: &mut DwgBitWriter,

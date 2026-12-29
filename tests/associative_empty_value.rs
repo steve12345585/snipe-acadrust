@@ -1,12 +1,12 @@
 use std::io::Cursor;
 
-use acadrust::objects::{
+use snipe_acadrust::objects::{
     AssocAction, AssocEvalValue, AssocEvalVariant, AssocValueParam, AssocValueParamVariable,
     AssocVariable, AssociativeData, AssociativeObject, ObjectType,
 };
-use acadrust::notification::NotificationType;
-use acadrust::types::Handle;
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::notification::NotificationType;
+use snipe_acadrust::types::Handle;
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 
 fn handle_value(handle: u64) -> AssocEvalVariant {
     AssocEvalVariant {

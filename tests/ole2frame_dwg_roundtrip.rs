@@ -5,18 +5,18 @@
 
 use std::io::Cursor;
 
-use acadrust::compound_file::{
+use snipe_acadrust::compound_file::{
     BinaryRecord, CompoundEntry, CompoundFile, CompoundStorage, CompoundStream,
     CompoundStreamContent,
 };
-use acadrust::entities::{EntityType, Ole2Frame, OleFrameEnvelope, OleObjectType};
-use acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
-use acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
-use acadrust::io::dwg::dwg_stream_readers::object_reader::entities::read_ole2frame;
-use acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
-use acadrust::io::dwg::DwgVersion;
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::entities::{EntityType, Ole2Frame, OleFrameEnvelope, OleObjectType};
+use snipe_acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::entities::read_ole2frame;
+use snipe_acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
+use snipe_acadrust::io::dwg::DwgVersion;
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 
 const VERSIONS: [DxfVersion; 6] = [
     DxfVersion::AC1015,
@@ -188,7 +188,7 @@ fn record(dxf_version: DxfVersion, declared: i32, actual: usize) -> (Vec<u8>, i6
 
 /// The data bytes a read record holds (wrapper and storage).
 fn payload(
-    data: &acadrust::io::dwg::dwg_stream_readers::object_reader::entities::Ole2FrameData,
+    data: &snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::entities::Ole2FrameData,
 ) -> Vec<u8> {
     let mut ole = Ole2Frame::new();
     ole.storage = data.storage.clone();

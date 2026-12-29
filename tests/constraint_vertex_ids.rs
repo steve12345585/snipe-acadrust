@@ -1,10 +1,10 @@
-use acadrust::entities::{EntityType, LwPolyline, LwVertex};
-use acadrust::objects::{
+use snipe_acadrust::entities::{EntityType, LwPolyline, LwVertex};
+use snipe_acadrust::objects::{
     AssocDependency, AssocGeomDependency, AssocPersistentSubentId, AssociativeData,
     AssociativeObject, ObjectType,
 };
-use acadrust::types::{DxfVersion, Handle};
-use acadrust::{CadDocument, DxfWriter};
+use snipe_acadrust::types::{DxfVersion, Handle};
+use snipe_acadrust::{CadDocument, DxfWriter};
 
 fn constrained_polyline(document: &mut CadDocument, vertices: usize, closed: bool) -> Handle {
     let mut polyline = LwPolyline::new();

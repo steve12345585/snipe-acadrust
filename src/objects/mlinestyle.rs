@@ -163,8 +163,8 @@ impl Default for MLineStyleElement {
 ///
 /// # Example
 /// ```ignore
-/// use acadrust::objects::{MLineStyle, MLineStyleElement};
-/// use acadrust::types::Color;
+/// use snipe_acadrust::objects::{MLineStyle, MLineStyleElement};
+/// use snipe_acadrust::types::Color;
 ///
 /// let mut style = MLineStyle::new("Custom");
 /// style.description = "Custom multiline style".to_string();

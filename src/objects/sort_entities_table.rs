@@ -57,8 +57,8 @@ impl SortEntsEntry {
 /// # Example
 ///
 /// ```ignore
-/// use acadrust::objects::SortEntitiesTable;
-/// use acadrust::types::Handle;
+/// use snipe_acadrust::objects::SortEntitiesTable;
+/// use snipe_acadrust::types::Handle;
 ///
 /// let mut table = SortEntitiesTable::new();
 /// table.block_owner_handle = Handle::new(0x1F); // Model space block

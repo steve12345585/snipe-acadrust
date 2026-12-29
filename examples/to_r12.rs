@@ -1,8 +1,8 @@
 //! Converts a DXF/DWG file to genuine DXF R12 (AC1009).
 //!
 //!   cargo run --example to_r12 -- input.dwg output.dxf
-use acadrust::types::DxfVersion;
-use acadrust::{DwgReader, DxfReader, DxfWriter};
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{DwgReader, DxfReader, DxfWriter};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().collect();

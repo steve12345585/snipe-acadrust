@@ -5,11 +5,11 @@
 use std::f64::consts::PI;
 use std::io::Cursor;
 
-use acadrust::document::FieldDef;
-use acadrust::entities::{Circle, MText};
-use acadrust::fields::{self, FieldContext, NewField};
-use acadrust::types::{Handle, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, EntityType};
+use snipe_acadrust::document::FieldDef;
+use snipe_acadrust::entities::{Circle, MText};
+use snipe_acadrust::fields::{self, FieldContext, NewField};
+use snipe_acadrust::types::{Handle, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, EntityType};
 
 struct Context;
 
@@ -132,8 +132,8 @@ fn a_stored_formula_reads_back_with_its_operands_inline() {
 
 #[test]
 fn a_block_attribute_formula_is_copied_with_its_operands() {
-    use acadrust::entities::{AttributeDefinition, AttributeEntity, Insert};
-    use acadrust::tables::BlockRecord;
+    use snipe_acadrust::entities::{AttributeDefinition, AttributeEntity, Insert};
+    use snipe_acadrust::tables::BlockRecord;
     let mut doc = CadDocument::new();
     let circle = |r: f64| EntityType::Circle(Circle::from_center_radius(Vector3::ZERO, r));
     let small = doc.add_entity(circle(1.0)).unwrap();

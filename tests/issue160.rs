@@ -6,8 +6,8 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{EntityType, Polyline3D, Vertex3DPolyline};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, Handle};
+use snipe_acadrust::entities::{EntityType, Polyline3D, Vertex3DPolyline};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, Handle};
 
 const POINTS: [(f64, f64, f64); 6] = [
     (0.0, 0.0, 0.0),

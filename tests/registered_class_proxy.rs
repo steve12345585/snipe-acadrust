@@ -6,7 +6,7 @@
 //! table: kept through the pre-R2013 rebuild of the table, and declared when
 //! the document has no entry for it.
 
-use acadrust::{
+use snipe_acadrust::{
     classes::DxfClass,
     entities::{EntityType, ExtendedEntity, ExtendedEntityData, RegisteredClassEntityData},
     objects::{ObjectType, RegisteredClassObject, SemanticProperty, SemanticPropertyValue},

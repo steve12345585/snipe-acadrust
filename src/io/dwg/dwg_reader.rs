@@ -15,7 +15,7 @@
 //! ## Usage
 //!
 //! ```rust,ignore
-//! use acadrust::io::dwg::dwg_reader::DwgReader;
+//! use snipe_acadrust::io::dwg::dwg_reader::DwgReader;
 //!
 //! let reader = DwgReader::from_file("drawing.dwg")?;
 //! let info = reader.read_file_header()?;
@@ -1202,9 +1202,9 @@ impl<R: Read + Seek> DwgReader<R> {
     /// and is returned.
     ///
     /// ```rust,no_run
-    /// use acadrust::DwgReader;
+    /// use snipe_acadrust::DwgReader;
     ///
-    /// # fn main() -> acadrust::Result<()> {
+    /// # fn main() -> snipe_acadrust::Result<()> {
     /// let mut reader = DwgReader::from_file("large.dwg")?;
     /// let mut entities = 0;
     /// let shards = reader.read_sharded(10_000, |shard| {

@@ -1,6 +1,6 @@
-use acadrust::tables::Layer;
-use acadrust::types::{Color, DxfVersion};
-use acadrust::{CadDocument, DxfWriter};
+use snipe_acadrust::tables::Layer;
+use snipe_acadrust::types::{Color, DxfVersion};
+use snipe_acadrust::{CadDocument, DxfWriter};
 
 fn layer_table(text: &str) -> &str {
     let start = text.find("TABLE\r\n  2\r\nLAYER\r\n").expect("LAYER table");

@@ -8,9 +8,9 @@
 //! `AECC_VALIGNMENT_*_LABEL_GROUP` record across its drawings. Runs when
 //! `ACADRUST_CIVIL_TUTORIALS_DIR` is set.
 
-use acadrust::classes::civil::CivilKind;
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::DwgReader;
+use snipe_acadrust::classes::civil::CivilKind;
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::DwgReader;
 
 #[test]
 fn corpus_valignment_station_types_decode() {

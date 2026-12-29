@@ -1,11 +1,11 @@
 use std::io::Cursor;
 
-use acadrust::objects::{
+use snipe_acadrust::objects::{
     AssocCurveValue, AssocEdgeActionParam, AssocSubcurveKind, AssociativeData, AssociativeObject,
     ObjectType,
 };
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 fn arc() -> AssocEdgeActionParam {
     AssocEdgeActionParam {

@@ -3,10 +3,10 @@
 //! keeps. Reserving room first with `CadDocument::reserve_entities` must not
 //! change any of it.
 
-use acadrust::entities::{AttributeEntity, EntityType, Line};
-use acadrust::tables::BlockRecord;
-use acadrust::types::{DxfVersion, Handle, Vector3};
-use acadrust::CadDocument;
+use snipe_acadrust::entities::{AttributeEntity, EntityType, Line};
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::types::{DxfVersion, Handle, Vector3};
+use snipe_acadrust::CadDocument;
 use std::ops::Range;
 
 fn line(i: usize) -> Line {

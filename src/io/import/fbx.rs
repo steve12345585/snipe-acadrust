@@ -9,7 +9,7 @@
 //! # Example
 //!
 //! ```rust,ignore
-//! use acadrust::io::import::fbx::FbxImporter;
+//! use snipe_acadrust::io::import::fbx::FbxImporter;
 //!
 //! let doc = FbxImporter::from_file("model.fbx")?.import()?;
 //! ```

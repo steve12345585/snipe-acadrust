@@ -9,7 +9,7 @@
 //! or 499, and ODA read the data format of a written proxy as its class
 //! ("No ClassId") and recovered the whole file.
 
-use acadrust::{
+use snipe_acadrust::{
     classes::DxfClassCollection,
     entities::{
         extended_entity::{ExtendedEntityData, ProxyEntityData},

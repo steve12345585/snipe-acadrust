@@ -4,11 +4,11 @@
 //! instead gives the length of another piece of the same ellipse.
 #![cfg(feature = "render")]
 
-use acadrust::entities::{Ellipse, EntityType};
-use acadrust::render::{compile, CompileOptions, Curve};
-use acadrust::tables::{LineType, LineTypeElement};
-use acadrust::types::Vector3;
-use acadrust::CadDocument;
+use snipe_acadrust::entities::{Ellipse, EntityType};
+use snipe_acadrust::render::{compile, CompileOptions, Curve};
+use snipe_acadrust::tables::{LineType, LineTypeElement};
+use snipe_acadrust::types::Vector3;
+use snipe_acadrust::CadDocument;
 
 /// Dash 1, gap 1.
 fn dashed_ellipse(start: f64, end: f64) -> CadDocument {

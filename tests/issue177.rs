@@ -4,9 +4,9 @@
 //! contains an aligned dimension, text, MTEXT, leader, multileader, hatch, and
 //! an MTEXT attribute, each annotative at 1:1 and 1:2.
 
-use acadrust::entities::{BoundaryEdge, EntityType};
-use acadrust::objects::{ObjectContextKind, ObjectType};
-use acadrust::{DwgReadOptions, DwgReader};
+use snipe_acadrust::entities::{BoundaryEdge, EntityType};
+use snipe_acadrust::objects::{ObjectContextKind, ObjectType};
+use snipe_acadrust::{DwgReadOptions, DwgReader};
 
 const FIXTURE: &str = "tests/fixtures/issue177/annotative_2018.dwg";
 

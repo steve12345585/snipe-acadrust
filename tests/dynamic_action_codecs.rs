@@ -1,4 +1,4 @@
-use acadrust::{
+use snipe_acadrust::{
     objects::{
         BlockPropertiesTable, BlockPropertiesTableField, BlockPropertiesTableValue,
         DynamicBlockData, ObjectType,

@@ -1,9 +1,9 @@
 use std::io::Cursor;
 
-use acadrust::entities::Line;
-use acadrust::objects::{Dictionary, DictionaryWithDefault, ObjectType};
-use acadrust::types::{Handle, Vector3};
-use acadrust::{CadDocument, DxfReader, DxfWriter, EntityType};
+use snipe_acadrust::entities::Line;
+use snipe_acadrust::objects::{Dictionary, DictionaryWithDefault, ObjectType};
+use snipe_acadrust::types::{Handle, Vector3};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter, EntityType};
 
 #[test]
 fn test_dictionary_collection_manipulation() {

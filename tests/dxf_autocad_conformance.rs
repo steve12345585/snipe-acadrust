@@ -2,14 +2,14 @@
 //! the layout AutoCAD itself writes. Expected layouts were taken from
 //! AutoCAD 2027 DXFOUT of the same drawings at each version.
 
-use acadrust::entities::*;
-use acadrust::objects::{
+use snipe_acadrust::entities::*;
+use snipe_acadrust::objects::{
     BlockEvalValue, BlockGrip, BlockOrientedGrip, BlockVisibilityParameter, DynamicBlockData,
     DynamicBlockObject, ObjectType, ProxyObject, ProxyObjectReference, ProxyPayload,
     ProxyReferenceKind, Scale,
 };
-use acadrust::types::{DxfVersion, Handle, Vector2, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::types::{DxfVersion, Handle, Vector2, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 
 type Pairs = Vec<(i32, String)>;
 
@@ -284,7 +284,7 @@ fn active_layout_viewports_get_ids_starting_at_one() {
 
 #[test]
 fn mtext_context_data_has_no_subclass_marker_and_autocad_point_codes() {
-    use acadrust::objects::{MTextContext, ObjectContextData, ObjectContextKind};
+    use snipe_acadrust::objects::{MTextContext, ObjectContextData, ObjectContextKind};
     let mut doc = CadDocument::new();
     let handle = doc.allocate_handle();
     let context = ObjectContextData {
@@ -349,7 +349,7 @@ fn mtext_context_data_has_no_subclass_marker_and_autocad_point_codes() {
 
 #[test]
 fn text_context_data_has_no_subclass_marker() {
-    use acadrust::objects::{ObjectContextData, ObjectContextKind};
+    use snipe_acadrust::objects::{ObjectContextData, ObjectContextKind};
     let mut doc = CadDocument::new();
     let handle = doc.allocate_handle();
     let context = ObjectContextData {
@@ -408,11 +408,11 @@ fn text_context_data_has_no_subclass_marker() {
 /// marker, `codes` straight after the annotation scale groups) and returns
 /// the leaf read back.
 fn context_leaf_roundtrip(
-    kind: acadrust::objects::ObjectContextKind,
+    kind: snipe_acadrust::objects::ObjectContextKind,
     marker: &str,
     codes: &[i32],
-) -> acadrust::objects::ObjectContextKind {
-    use acadrust::objects::ObjectContextData;
+) -> snipe_acadrust::objects::ObjectContextKind {
+    use snipe_acadrust::objects::ObjectContextData;
     let mut doc = CadDocument::new();
     let handle = doc.allocate_handle();
     let context = ObjectContextData {
@@ -453,7 +453,7 @@ fn context_leaf_roundtrip(
 
 #[test]
 fn blkref_context_data_has_no_subclass_marker() {
-    use acadrust::objects::ObjectContextKind;
+    use snipe_acadrust::objects::ObjectContextKind;
     let read = context_leaf_roundtrip(
         ObjectContextKind::BlkRef {
             rotation: 0.5,
@@ -478,7 +478,7 @@ fn blkref_context_data_has_no_subclass_marker() {
 
 #[test]
 fn leader_context_data_has_no_subclass_marker() {
-    use acadrust::objects::{LeaderContext, ObjectContextKind};
+    use snipe_acadrust::objects::{LeaderContext, ObjectContextKind};
     let leader = LeaderContext {
         points: vec![
             Vector3::new(0.0, 0.0, 0.0),

@@ -4,10 +4,10 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{EntityType, Line};
-use acadrust::notification::NotificationType;
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::entities::{EntityType, Line};
+use snipe_acadrust::notification::NotificationType;
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 fn dwg_with_code_page(index: u16) -> Vec<u8> {
     let mut doc = CadDocument::with_version(DxfVersion::AC1015);

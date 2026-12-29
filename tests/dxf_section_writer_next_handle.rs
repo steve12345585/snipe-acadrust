@@ -1,9 +1,9 @@
 //! `SectionWriter::next_handle` and `set_next_handle` let several writers
 //! number the records they create without reusing a handle.
-use acadrust::entities::{EntityType, Polyline3D};
-use acadrust::io::dxf::{DxfTextWriter, SectionWriter};
-use acadrust::types::Vector3;
-use acadrust::CadDocument;
+use snipe_acadrust::entities::{EntityType, Polyline3D};
+use snipe_acadrust::io::dxf::{DxfTextWriter, SectionWriter};
+use snipe_acadrust::types::Vector3;
+use snipe_acadrust::CadDocument;
 
 fn polyline_drawing() -> CadDocument {
     let mut polyline = Polyline3D::new();

@@ -7,18 +7,18 @@
 //! the tree, the with-members named group, the gradings and the graded
 //! container's walk.
 
-use acadrust::classes::civil::GradingGroupRecord;
-use acadrust::classes::arch::ArchObject;
-use acadrust::io::dwg::DwgReader;
-use acadrust::objects::ObjectType;
-use acadrust::types::Handle;
+use snipe_acadrust::classes::civil::GradingGroupRecord;
+use snipe_acadrust::classes::arch::ArchObject;
+use snipe_acadrust::io::dwg::DwgReader;
+use snipe_acadrust::objects::ObjectType;
+use snipe_acadrust::types::Handle;
 
-fn capture() -> Option<acadrust::CadDocument> {
+fn capture() -> Option<snipe_acadrust::CadDocument> {
     let path = std::env::var_os("ACADRUST_FLSITE_CAPTURE")?;
     Some(DwgReader::from_file(std::path::Path::new(&path)).ok()?.read().ok()?)
 }
 
-fn arch(doc: &acadrust::CadDocument, handle: Handle) -> Option<ArchObject> {
+fn arch(doc: &snipe_acadrust::CadDocument, handle: Handle) -> Option<ArchObject> {
     match doc.objects.get(&handle) {
         Some(ObjectType::Arch(a)) => Some(a.clone()),
         _ => None,
@@ -56,8 +56,8 @@ fn the_captured_group_and_tree_decode_by_the_with_members_form() {
     assert_eq!(group.references.len(), 2, "the two member gradings");
     // The parcel slot names the site entity (an `AECC_PARCEL` entity).
     let site_record = match doc.get_entity(Handle::new(site)) {
-        Some(acadrust::entities::EntityType::Extended(x)) => match &x.data {
-            acadrust::entities::ExtendedEntityData::Arch(a) => a,
+        Some(snipe_acadrust::entities::EntityType::Extended(x)) => match &x.data {
+            snipe_acadrust::entities::ExtendedEntityData::Arch(a) => a,
             _ => panic!("the group's parcel is not an arch entity"),
         },
         _ => panic!("the group's parcel is in the drawing"),
@@ -75,8 +75,8 @@ fn the_captured_group_and_tree_decode_by_the_with_members_form() {
     // Each member grading decodes with the same parcel — the group's slot.
     for r in &group.references {
         let found = doc.entities().find_map(|e| match e {
-            acadrust::entities::EntityType::Extended(x) if x.common.handle.value() == *r => match &x.data {
-                acadrust::entities::ExtendedEntityData::Arch(a) => Some((a.cpp_class_name.clone(), a.grading())),
+            snipe_acadrust::entities::EntityType::Extended(x) if x.common.handle.value() == *r => match &x.data {
+                snipe_acadrust::entities::ExtendedEntityData::Arch(a) => Some((a.cpp_class_name.clone(), a.grading())),
                 _ => None,
             },
             _ => None,
@@ -115,13 +115,13 @@ fn the_captured_graded_container_reads_through_the_elements() {
     // Every feature line of the site reads: name, container, edge.
     let mut lines = 0;
     for e in doc.entities() {
-        if let acadrust::entities::EntityType::Extended(x) = e {
-            if let acadrust::entities::ExtendedEntityData::Arch(a) = &x.data {
+        if let snipe_acadrust::entities::EntityType::Extended(x) = e {
+            if let snipe_acadrust::entities::ExtendedEntityData::Arch(a) = &x.data {
                 if a.dxf_name == "AECC_FEATURE_LINE" {
                     lines += 1;
                     assert_eq!(a.feature_line_container(), Some(c.handle.value()), "the line's container");
                     assert!(a.feature_line_edge().is_some(), "the line's edge word");
-                    assert!(acadrust::classes::civil::feature_line_vertices(&doc, x.common.handle).is_some(), "the line's vertices read through the topology");
+                    assert!(snipe_acadrust::classes::civil::feature_line_vertices(&doc, x.common.handle).is_some(), "the line's vertices read through the topology");
                 }
             }
         }
@@ -129,7 +129,7 @@ fn the_captured_graded_container_reads_through_the_elements() {
     assert_eq!(lines, 8);
 }
 
-fn group_of(doc: &acadrust::CadDocument) -> Option<acadrust::classes::civil::GradingGroup> {
+fn group_of(doc: &snipe_acadrust::CadDocument) -> Option<snipe_acadrust::classes::civil::GradingGroup> {
     doc.objects.values().find_map(|o| match o {
         ObjectType::Arch(a) => match a.grading_group() {
             Some(GradingGroupRecord::Group(g)) => Some(g),

@@ -2,7 +2,7 @@
 
 use std::io::Cursor;
 
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfVersion, DxfWriter};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfVersion, DxfWriter};
 
 fn assert_settings(document: &CadDocument) {
     let header = &document.header;

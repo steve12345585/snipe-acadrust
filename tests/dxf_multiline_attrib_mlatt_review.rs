@@ -3,13 +3,13 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{
+use snipe_acadrust::entities::{
     AttributeDefinition, AttributeEntity, EntityType, Insert, Line, MText, MTextFlag,
 };
-use acadrust::objects::ObjectType;
-use acadrust::tables::BlockRecord;
-use acadrust::types::{DxfVersion, Handle, Vector3};
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::objects::ObjectType;
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::types::{DxfVersion, Handle, Vector3};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 
 /// Block LABML with a 2-line ATTDEF, an INSERT with a 2-line ATTRIB, a LINE.
 fn drawing() -> (CadDocument, Handle, Handle, Handle) {

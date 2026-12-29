@@ -7,10 +7,10 @@
 use std::collections::HashSet;
 use std::io::Cursor;
 
-use acadrust::entities::{AttributeDefinition, AttributeEntity, EntityType, Insert, Line};
-use acadrust::tables::BlockRecord;
-use acadrust::types::{DxfVersion, Handle, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::entities::{AttributeDefinition, AttributeEntity, EntityType, Insert, Line};
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::types::{DxfVersion, Handle, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 type Res = Result<(), Box<dyn std::error::Error>>;
 

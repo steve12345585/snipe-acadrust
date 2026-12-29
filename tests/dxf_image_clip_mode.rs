@@ -5,8 +5,8 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{ClipMode, ClipType, EntityType, RasterImage};
-use acadrust::{CadDocument, DxfReader, DxfVersion, DxfWriter, Handle, Vector2, Vector3};
+use snipe_acadrust::entities::{ClipMode, ClipType, EntityType, RasterImage};
+use snipe_acadrust::{CadDocument, DxfReader, DxfVersion, DxfWriter, Handle, Vector2, Vector3};
 
 /// One image with a closed polygonal clip boundary and the given mode.
 fn image_document(version: DxfVersion, clip_mode: ClipMode) -> (CadDocument, Handle) {

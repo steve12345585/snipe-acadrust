@@ -1,6 +1,6 @@
-use acadrust::entities::{EntityType, Helix, Line};
-use acadrust::objects::{DictionaryCloningFlags, ObjectType, XRecord};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, Handle};
+use snipe_acadrust::entities::{EntityType, Helix, Line};
+use snipe_acadrust::objects::{DictionaryCloningFlags, ObjectType, XRecord};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, Handle};
 use std::ffi::OsString;
 use std::io::Cursor;
 

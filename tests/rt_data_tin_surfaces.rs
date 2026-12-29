@@ -11,8 +11,8 @@
 #[path = "rt_data/mod.rs"]
 mod rt_data;
 
-use acadrust::classes::civil::{add_tin_surface, add_tin_surface_with, TinBoundaryType, TinBreaklineType, TinDefinition, TinLines, TinOperation};
-use acadrust::types::Vector3;
+use snipe_acadrust::classes::civil::{add_tin_surface, add_tin_surface_with, TinBoundaryType, TinBreaklineType, TinDefinition, TinLines, TinOperation};
+use snipe_acadrust::types::Vector3;
 
 fn pts3() -> Vec<Vector3> {
     vec![Vector3::new(0.0, 0.0, 0.0), Vector3::new(10.0, 0.0, 1.0), Vector3::new(0.0, 10.0, 2.0)]
@@ -227,7 +227,7 @@ fn the_snapshot_keeps_the_triangulation_before_it() {
         assert!(snapshot.vertices.iter().any(|v| v.position == *p), "snapshot point {p:?} bit-exact, unraised");
     }
     // Same triangles in both.
-    let tri = |t: &acadrust::classes::civil::TinSurface| t.triangles.iter().map(|t| t.vertices).collect::<Vec<_>>();
+    let tri = |t: &snipe_acadrust::classes::civil::TinSurface| t.triangles.iter().map(|t| t.vertices).collect::<Vec<_>>();
     assert_eq!(tri(&tin), tri(&snapshot));
 }
 

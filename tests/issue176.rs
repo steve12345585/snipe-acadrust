@@ -6,9 +6,9 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{EntityType, HooklineDirection, Leader, LeaderCreationType};
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::entities::{EntityType, HooklineDirection, Leader, LeaderCreationType};
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 
 fn read_dxf(text: &str) -> CadDocument {
     DxfReader::from_reader(Cursor::new(text.as_bytes().to_vec()))
@@ -65,7 +65,7 @@ fn r2000_dwg_derives_the_text_leader_hook() {
     assert!(!flat.hookline_enabled);
 
     let mut spline = leader_ending_at(45.0);
-    spline.path_type = acadrust::entities::LeaderPathType::Spline;
+    spline.path_type = snipe_acadrust::entities::LeaderPathType::Spline;
     assert!(!round_trip(DxfVersion::AC1032, spline).hookline_enabled);
 }
 

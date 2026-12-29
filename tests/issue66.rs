@@ -4,11 +4,11 @@
 use std::collections::HashSet;
 use std::io::Cursor;
 
-use acadrust::entities::{Circle, EntityType};
-use acadrust::objects::{Dictionary, DictionaryVariable, ObjectType, XRecord};
-use acadrust::tables::AppId;
-use acadrust::types::Handle;
-use acadrust::{CadDocument, DxfReader, DxfWriter, TableEntry};
+use snipe_acadrust::entities::{Circle, EntityType};
+use snipe_acadrust::objects::{Dictionary, DictionaryVariable, ObjectType, XRecord};
+use snipe_acadrust::tables::AppId;
+use snipe_acadrust::types::Handle;
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter, TableEntry};
 
 fn read_dxf(bytes: Vec<u8>) -> CadDocument {
     DxfReader::from_reader(Cursor::new(bytes))

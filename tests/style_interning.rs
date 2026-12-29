@@ -7,10 +7,10 @@
 use std::collections::HashSet;
 use std::sync::Arc;
 
-use acadrust::entities::{EntityType, Line};
-use acadrust::render::{compile, CompileOptions, Style};
-use acadrust::tables::{Layer, LineType, LineTypeElement};
-use acadrust::CadDocument;
+use snipe_acadrust::entities::{EntityType, Line};
+use snipe_acadrust::render::{compile, CompileOptions, Style};
+use snipe_acadrust::tables::{Layer, LineType, LineTypeElement};
+use snipe_acadrust::CadDocument;
 
 const LAYERS: [&str; 3] = ["Walls", "Doors", "Pipes"];
 const LINES: usize = 100_000;

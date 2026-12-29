@@ -2,7 +2,7 @@
 //! `MTextParagraph`: input written before the field must still read.
 #![cfg(feature = "serde")]
 
-use acadrust::entities::mtext_format::{parse_mtext, MTextParagraph, SpanProperties};
+use snipe_acadrust::entities::mtext_format::{parse_mtext, MTextParagraph, SpanProperties};
 
 #[test]
 fn a_paragraph_serialized_without_end_properties_reads_with_the_default() {

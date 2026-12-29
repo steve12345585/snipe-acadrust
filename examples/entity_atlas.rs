@@ -6,14 +6,14 @@ use std::f64::consts::{FRAC_PI_2, PI, TAU};
 use std::io::Cursor;
 use std::path::{Path, PathBuf};
 
-use acadrust::entities::acis::primitives;
-use acadrust::entities::*;
-use acadrust::objects::{
+use snipe_acadrust::entities::acis::primitives;
+use snipe_acadrust::entities::*;
+use snipe_acadrust::objects::{
     Dictionary, ImageDefinition as ImageDef, ImageDefinitionReactor, ObjectType,
 };
-use acadrust::tables::{Layer, TextStyle, View};
-use acadrust::types::{Color, DxfVersion, Handle, Vector2, Vector3};
-use acadrust::{BlockRecord, CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::tables::{Layer, TextStyle, View};
+use snipe_acadrust::types::{Color, DxfVersion, Handle, Vector2, Vector3};
+use snipe_acadrust::{BlockRecord, CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 use serde_json::{json, Value};
 
 const VERSIONS: [DxfVersion; 8] = [

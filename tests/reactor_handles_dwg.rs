@@ -4,10 +4,10 @@
 //! it as a reactor (a DIMSTYLE, a LAYOUT, an associative dictionary) is kept;
 //! readers then report "Object handle not found" / "Object was erased".
 
-use acadrust::entities::{Circle, EntityType, Line};
-use acadrust::io::dwg::{DwgReader, DwgWriter};
-use acadrust::types::{Handle, Vector3};
-use acadrust::CadDocument;
+use snipe_acadrust::entities::{Circle, EntityType, Line};
+use snipe_acadrust::io::dwg::{DwgReader, DwgWriter};
+use snipe_acadrust::types::{Handle, Vector3};
+use snipe_acadrust::CadDocument;
 
 #[test]
 fn dwg_entity_reactors_to_missing_handles_are_dropped() {

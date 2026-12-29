@@ -9,7 +9,7 @@
 //! the visibility state, or the dictionary that owns it) is no longer told of
 //! its changes after the drawing goes through a DXF.
 
-use acadrust::{
+use snipe_acadrust::{
     objects::{BlockVisibilityParameter, Dictionary, ObjectType},
     types::DxfVersion,
     CadDocument, DxfReader, DxfWriter, Handle,

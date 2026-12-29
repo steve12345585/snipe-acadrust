@@ -11,7 +11,7 @@
 //!   to `#` × text height below the top of the line's slot (1 × text height
 //!   otherwise).
 
-use acadrust::entities::mtext_format::{parse_mtext, MTextLineSpacing};
+use snipe_acadrust::entities::mtext_format::{parse_mtext, MTextLineSpacing};
 
 const HEIGHTS: [f64; 2] = [2.0, 10.0];
 

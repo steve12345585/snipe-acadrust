@@ -2,7 +2,7 @@
 //! was read: the same bytes when nothing was edited, and the stored text with
 //! only the edited values changed when something was (#635).
 
-use acadrust::plot_style::PlotStyleTable;
+use snipe_acadrust::plot_style::PlotStyleTable;
 use std::io::{Read, Write};
 
 const CTB_NAME: &str = "sample-LW0.ctb";

@@ -2,9 +2,9 @@
 //! (hakanaktt/acadrust#217), from a DWG (where the header holds handles) and
 //! from a DXF (where it holds names).
 
-use acadrust::tables::{LineType, TextStyle};
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, TableEntry};
+use snipe_acadrust::tables::{LineType, TextStyle};
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, TableEntry};
 use std::io::Cursor;
 
 fn document(version: DxfVersion) -> CadDocument {

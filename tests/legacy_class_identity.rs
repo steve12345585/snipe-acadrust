@@ -1,4 +1,4 @@
-use acadrust::{
+use snipe_acadrust::{
     entities::{EntityType, Line, MultiLeader},
     types::{DxfVersion, Vector3},
     CadDocument, DwgReader, DwgWriter,

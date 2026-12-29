@@ -1,6 +1,6 @@
 use std::io::Cursor;
 
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion};
 
 #[test]
 fn measurement_roundtrips_independently_of_insertion_units() {

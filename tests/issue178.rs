@@ -9,9 +9,9 @@
 use std::f64::consts::TAU;
 use std::io::Cursor;
 
-use acadrust::entities::{BoundaryEdge, EllipticArcEdge, EntityType};
-use acadrust::types::Vector2;
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::entities::{BoundaryEdge, EllipticArcEdge, EntityType};
+use snipe_acadrust::types::Vector2;
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 
 fn read_dxf(text: &str) -> CadDocument {
     DxfReader::from_reader(Cursor::new(text.as_bytes().to_vec()))

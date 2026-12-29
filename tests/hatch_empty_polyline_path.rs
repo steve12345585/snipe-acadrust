@@ -1,10 +1,10 @@
 //! A polyline-flagged hatch path that holds no vertices (a DWG can store one)
 //! must still write its 72 / 73 / 93 header in DXF. Without it the next code
 //! after 92 is 97, which a strict DXF reader refuses.
-use acadrust::entities::hatch::{BoundaryPath, BoundaryPathFlags};
-use acadrust::entities::{EntityType, Hatch};
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DxfWriter};
+use snipe_acadrust::entities::hatch::{BoundaryPath, BoundaryPathFlags};
+use snipe_acadrust::entities::{EntityType, Hatch};
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DxfWriter};
 
 /// Group code / value pairs of the first HATCH entity.
 fn hatch_pairs(dxf: &str) -> Vec<(String, String)> {

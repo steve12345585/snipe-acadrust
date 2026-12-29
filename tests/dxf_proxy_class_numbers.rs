@@ -6,7 +6,7 @@
 //! file class sits at another place in the document than in the file. The
 //! proxy's number has to follow its class.
 
-use acadrust::{
+use snipe_acadrust::{
     entities::{EntityType, ExtendedEntityData},
     objects::ObjectType,
     CadDocument, DxfReader, DxfWriter,

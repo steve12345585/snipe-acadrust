@@ -4,7 +4,7 @@
 //! between one element and the next. Read with padding, the second element starts inside the
 //! first ("heet2..."), and what is written back makes Excel refuse the embedded object.
 
-use acadrust::compound_file::{CompoundPropertyValue, CompoundStreamContent};
+use snipe_acadrust::compound_file::{CompoundPropertyValue, CompoundStreamContent};
 
 const DOC_SUMMARY: &str = "\u{5}DocumentSummaryInformation";
 /// PIDDSI_DOCPARTS: the titles of the document's parts (for a workbook, its sheets).

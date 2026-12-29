@@ -1,10 +1,10 @@
 use std::io::Cursor;
 
-use acadrust::entities::{EntityType, Line};
-use acadrust::nested_copy::NestedCopyMode;
-use acadrust::tables::{BlockRecord, Layer, LineType};
-use acadrust::types::{DxfVersion, Handle};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::entities::{EntityType, Line};
+use snipe_acadrust::nested_copy::NestedCopyMode;
+use snipe_acadrust::tables::{BlockRecord, Layer, LineType};
+use snipe_acadrust::types::{DxfVersion, Handle};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 fn assert_localized_linetype_survives_detach(
     mode: NestedCopyMode,

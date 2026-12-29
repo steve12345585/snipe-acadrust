@@ -14,8 +14,8 @@ use crate::types::{BoundingBox3D, Color, Vector3};
 ///
 /// # Example
 /// ```ignore
-/// use acadrust::entities::Ray;
-/// use acadrust::types::Vector3;
+/// use snipe_acadrust::entities::Ray;
+/// use snipe_acadrust::types::Vector3;
 ///
 /// let ray = Ray::new(
 ///     Vector3::new(0.0, 0.0, 0.0),

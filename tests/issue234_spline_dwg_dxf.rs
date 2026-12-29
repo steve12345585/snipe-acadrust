@@ -6,12 +6,12 @@
 //!    `knots.len() == control_points.len() + degree + 1` (AutoCAD writes 7 control points and 11 knots
 //!    for a 4-point cubic periodic spline).
 
-use acadrust::types::Handle;
-use acadrust::{DwgReader, DxfReader, DxfWriter, EntityType};
+use snipe_acadrust::types::Handle;
+use snipe_acadrust::{DwgReader, DxfReader, DxfWriter, EntityType};
 use std::io::Cursor;
 use std::path::Path;
 
-fn load_fixture() -> acadrust::CadDocument {
+fn load_fixture() -> snipe_acadrust::CadDocument {
     let path = Path::new("tests/fixtures/issue234/poly_self_intersection.dwg");
     DwgReader::from_file(path)
         .expect("open fixture dwg")

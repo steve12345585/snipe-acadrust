@@ -2,8 +2,8 @@
 //! both `header.unit_mode` and `header.legacy.unit_mode`, and the readers and
 //! writers each picked a different one.
 
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 use std::io::Cursor;
 
 fn dwg(doc: &CadDocument) -> CadDocument {

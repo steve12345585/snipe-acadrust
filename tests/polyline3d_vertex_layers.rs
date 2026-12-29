@@ -1,6 +1,6 @@
-use acadrust::entities::{EntityType, Polyline3D, Vertex3DPolyline};
-use acadrust::tables::Layer;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion};
+use snipe_acadrust::entities::{EntityType, Polyline3D, Vertex3DPolyline};
+use snipe_acadrust::tables::Layer;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion};
 use std::io::Cursor;
 
 fn assert_vertex_layer(source_layer: &str, expected_layer: &str) {

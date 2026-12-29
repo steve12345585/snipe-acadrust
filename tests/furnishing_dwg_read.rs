@@ -1,4 +1,4 @@
-use acadrust::{DwgReader, EntityType, Handle};
+use snipe_acadrust::{DwgReader, EntityType, Handle};
 use std::path::PathBuf;
 
 #[test]

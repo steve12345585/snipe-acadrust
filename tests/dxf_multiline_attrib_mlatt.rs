@@ -4,13 +4,13 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::multileader::LineSpacingStyle;
-use acadrust::entities::{
+use snipe_acadrust::entities::multileader::LineSpacingStyle;
+use snipe_acadrust::entities::{
     AttachmentPoint, AttributeDefinition, AttributeEntity, EntityType, Insert, MText, MTextFlag,
 };
-use acadrust::tables::BlockRecord;
-use acadrust::types::{DxfVersion, Handle, Vector3};
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::types::{DxfVersion, Handle, Vector3};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 
 fn mtext(value: &str, at: Vector3) -> MText {
     let mut m = MText::with_value(value, at);

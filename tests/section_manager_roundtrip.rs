@@ -1,9 +1,9 @@
-use acadrust::entities::{
+use snipe_acadrust::entities::{
     EntityCommon, EntityType, ExtendedEntity, ExtendedEntityData, SectionObjectData,
 };
-use acadrust::objects::{ClassObject, ClassObjectData, ObjectType, SectionManager};
-use acadrust::types::{Color, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, Handle};
+use snipe_acadrust::objects::{ClassObject, ClassObjectData, ObjectType, SectionManager};
+use snipe_acadrust::types::{Color, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, Handle};
 use std::io::Cursor;
 
 #[test]

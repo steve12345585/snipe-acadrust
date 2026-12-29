@@ -1,18 +1,18 @@
 use std::io::Cursor;
 
-use acadrust::entities::{EntityType, Text};
-use acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
-use acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
-use acadrust::io::dwg::DwgVersion;
-use acadrust::io::dxf::code_page::{
+use snipe_acadrust::entities::{EntityType, Text};
+use snipe_acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
+use snipe_acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
+use snipe_acadrust::io::dwg::DwgVersion;
+use snipe_acadrust::io::dxf::code_page::{
     decode_legacy_escapes, dwg_code_page_index, encode_legacy_string, encoding_from_code_page,
     encoding_from_dwg_code_page,
 };
-use acadrust::objects::{ObjectType, XRecord};
-use acadrust::tables::{AppId, Layer};
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::xdata::{ExtendedDataRecord, XDataValue};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::objects::{ObjectType, XRecord};
+use snipe_acadrust::tables::{AppId, Layer};
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::xdata::{ExtendedDataRecord, XDataValue};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 
 const SAMPLES: &[(&str, &[u8], &str)] = &[
     ("DOS437", &[0x82], "\u{E9}"),

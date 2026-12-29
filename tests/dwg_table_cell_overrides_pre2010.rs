@@ -4,9 +4,9 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{CellStyle, CellStylePropertyFlags as P, EntityType, Table, TableCell};
-use acadrust::types::{Color, DxfVersion, Handle, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfWriter};
+use snipe_acadrust::entities::{CellStyle, CellStylePropertyFlags as P, EntityType, Table, TableCell};
+use snipe_acadrust::types::{Color, DxfVersion, Handle, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfWriter};
 
 fn overridden_cell_doc(version: DxfVersion) -> (CadDocument, Handle) {
     let mut doc = CadDocument::with_version(version);

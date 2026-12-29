@@ -1,7 +1,7 @@
-use acadrust::entities::Line;
-use acadrust::tables::Layer;
-use acadrust::xdata::{ExtendedDataRecord, XDataValue};
-use acadrust::{CadDocument, EntityType, Handle};
+use snipe_acadrust::entities::Line;
+use snipe_acadrust::tables::Layer;
+use snipe_acadrust::xdata::{ExtendedDataRecord, XDataValue};
+use snipe_acadrust::{CadDocument, EntityType, Handle};
 
 #[test]
 fn rename_layer_updates_references_and_current_handle() {

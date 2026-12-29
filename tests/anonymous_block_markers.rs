@@ -11,14 +11,14 @@
 use std::collections::{BTreeMap, HashSet};
 use std::io::Cursor;
 
-use acadrust::entities::{Dimension, DimensionAligned, Insert, Line};
-use acadrust::io::dwg::dwg_stream_readers::{
+use snipe_acadrust::entities::{Dimension, DimensionAligned, Insert, Line};
+use snipe_acadrust::io::dwg::dwg_stream_readers::{
     handle_reader::read_handles,
     object_reader::{tables, DwgObjectReader},
 };
-use acadrust::io::dwg::dwg_version::DwgVersion;
-use acadrust::tables::BlockRecord;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, EntityType, Vector3};
+use snipe_acadrust::io::dwg::dwg_version::DwgVersion;
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion, EntityType, Vector3};
 
 const VERSIONS: [DxfVersion; 6] = [
     DxfVersion::AC1015,

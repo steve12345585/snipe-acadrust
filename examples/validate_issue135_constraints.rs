@@ -7,7 +7,7 @@ mod validation;
 
 use std::path::{Path, PathBuf};
 
-use acadrust::{DwgWriter, DxfWriter};
+use snipe_acadrust::{DwgWriter, DxfWriter};
 use validation::{
     compare_groups, constraint_groups, disable_record_passthrough, print_summary, read_strict,
     ValidationResult,

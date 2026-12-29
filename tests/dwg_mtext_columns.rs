@@ -5,9 +5,9 @@
 //! (`ACAD_MTEXT_COLUMN_INFO_BEGIN` ... `ACAD_MTEXT_COLUMN_INFO_END`), as the
 //! DXF of those versions does. The DWG writer used to drop the columns there.
 
-use acadrust::entities::{EntityType, MText, MTextColumnData};
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::entities::{EntityType, MText, MTextColumnData};
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 use std::io::Cursor;
 
 const VERSIONS: [DxfVersion; 4] = [

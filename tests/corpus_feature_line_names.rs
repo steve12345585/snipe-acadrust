@@ -9,8 +9,8 @@
 //! lines across its eight carrier drawings (Grading-3/3A/4/5/6/7/8,
 //! Assembly-3a). Runs when `ACADRUST_CIVIL_TUTORIALS_DIR` is set.
 
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::DwgReader;
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::DwgReader;
 use std::collections::BTreeMap;
 
 #[test]

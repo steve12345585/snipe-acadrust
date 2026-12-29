@@ -5,7 +5,7 @@
 //! Every table here is a small synthetic one, written out with `to_bytes` and read back with
 //! `from_bytes`, so the numbers go through the same text the parser reads from a file.
 
-use acadrust::plot_style::PlotStyleTable;
+use snipe_acadrust::plot_style::PlotStyleTable;
 
 /// A table with the four listed widths 0.0, 0.5, 1.0 and 2.0 mm, and one style per case:
 /// ACI 1 to 4 hold the numbers 1 to 4, ACI 5 holds one past the list, ACI 6 holds 0 and

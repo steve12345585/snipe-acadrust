@@ -1,9 +1,9 @@
 //! A HATCH's pattern rotation (52) and definition-line angle (53) read back
 //! from ASCII DXF with the exact radians they were written with (#132).
 
-use acadrust::entities::hatch::*;
-use acadrust::types::{DxfVersion, Vector2};
-use acadrust::{CadDocument, DxfReader, DxfWriter, EntityType};
+use snipe_acadrust::entities::hatch::*;
+use snipe_acadrust::types::{DxfVersion, Vector2};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter, EntityType};
 use std::f64::consts::TAU;
 use std::io::Cursor;
 

@@ -5,11 +5,11 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::attribute_definition::MTextFlag;
-use acadrust::entities::{AttributeEntity, EntityType, Insert, MText};
-use acadrust::tables::BlockRecord;
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::entities::attribute_definition::MTextFlag;
+use snipe_acadrust::entities::{AttributeEntity, EntityType, Insert, MText};
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 
 type Res = Result<(), Box<dyn std::error::Error>>;
 

@@ -5,9 +5,9 @@
 
 use std::io::Cursor;
 
-use acadrust::tables::DimStyle;
-use acadrust::types::{DxfVersion, Handle};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::tables::DimStyle;
+use snipe_acadrust::types::{DxfVersion, Handle};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 /// A drawing as other CAD programs save it: the Standard text style at #11,
 /// the ByBlock linetype at #14 and ISO-25 as its only dimension style.
@@ -82,7 +82,7 @@ fn a_dwg_written_again_names_a_text_style_in_every_dim_style() {
 #[test]
 fn a_files_own_standard_dim_style_keeps_its_text_style() {
     let mut doc = CadDocument::with_version(DxfVersion::AC1032);
-    let mut romans = acadrust::tables::TextStyle::new("ROMANS");
+    let mut romans = snipe_acadrust::tables::TextStyle::new("ROMANS");
     romans.handle = doc.allocate_handle();
     let romans_handle = romans.handle;
     doc.text_styles.add(romans).unwrap();

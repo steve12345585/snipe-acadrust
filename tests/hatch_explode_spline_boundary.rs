@@ -6,10 +6,10 @@
 
 use std::time::{Duration, Instant};
 
-use acadrust::entities::{
+use snipe_acadrust::entities::{
     BoundaryEdge, BoundaryPath, EntityType, Hatch, HatchPattern, HatchPatternLine, SplineEdge,
 };
-use acadrust::types::{Vector2, Vector3};
+use snipe_acadrust::types::{Vector2, Vector3};
 
 /// Closed cubic B-spline through `spans` control points on a circle of
 /// radius 100, hatched with horizontal lines 0.5 apart (about 400 scan lines).

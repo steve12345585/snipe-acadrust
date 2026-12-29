@@ -9,8 +9,8 @@
 //! 2026-12-01 finding, 39 records over 23 drawings) decode with their
 //! recorded edge ids.
 
-use acadrust::objects::ObjectType;
-use acadrust::{CadDocument, DwgReader};
+use snipe_acadrust::objects::ObjectType;
+use snipe_acadrust::{CadDocument, DwgReader};
 use std::collections::BTreeMap;
 use std::path::Path;
 

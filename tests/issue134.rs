@@ -2,14 +2,14 @@
 
 use std::io::Cursor;
 
-use acadrust::classes::DxfClass;
-use acadrust::entities::{EntityType, Line};
-use acadrust::io::dwg::dwg_reference_type::DwgReferenceType;
-use acadrust::io::dwg::dwg_stream_writers::DwgMergedWriter;
-use acadrust::io::dwg::{DwgReadOptions, DwgVersion};
-use acadrust::objects::{Dictionary, ObjectContextData, ObjectContextKind, ObjectType, Scale};
-use acadrust::types::{DxfVersion, Handle};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfWriter};
+use snipe_acadrust::classes::DxfClass;
+use snipe_acadrust::entities::{EntityType, Line};
+use snipe_acadrust::io::dwg::dwg_reference_type::DwgReferenceType;
+use snipe_acadrust::io::dwg::dwg_stream_writers::DwgMergedWriter;
+use snipe_acadrust::io::dwg::{DwgReadOptions, DwgVersion};
+use snipe_acadrust::objects::{Dictionary, ObjectContextData, ObjectContextKind, ObjectType, Scale};
+use snipe_acadrust::types::{DxfVersion, Handle};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfWriter};
 
 const CONTEXT: &str = "ACDB_MLEADEROBJECTCONTEXTDATA_CLASS";
 
@@ -181,7 +181,7 @@ fn named_auxiliary_failures_are_preserved_in_strict_and_failsafe_reads() {
                         .get_record("ACAD")
                         .unwrap()
                         .values,
-                    vec![acadrust::xdata::XDataValue::Integer16(42)]
+                    vec![snipe_acadrust::xdata::XDataValue::Integer16(42)]
                 );
                 if name == CONTEXT {
                     let scale = outcome.document.context_scales[&auxiliary];
@@ -296,7 +296,7 @@ fn other_known_object_decode_failures_still_fail_strict_reads() {
         ("CONTEXTDATAMANAGER", 540),
         (
             "LAYER",
-            acadrust::io::dwg::dwg_stream_readers::object_reader::common::OBJ_LAYER,
+            snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::common::OBJ_LAYER,
         ),
     ] {
         let (source, ..) = auxiliary_fixture(DxfVersion::AC1032, name, type_code, false, false);
@@ -328,9 +328,9 @@ fn invalid_constraint_counts_keep_source_records_without_silent_dxf_loss() {
                     writer.write_bit_long(2); // group version
                     writer.write_bit(false);
                     for point in [
-                        acadrust::types::Vector3::ZERO,
-                        acadrust::types::Vector3::UNIT_X,
-                        acadrust::types::Vector3::UNIT_Y,
+                        snipe_acadrust::types::Vector3::ZERO,
+                        snipe_acadrust::types::Vector3::UNIT_X,
+                        snipe_acadrust::types::Vector3::UNIT_Y,
                     ] {
                         writer.write_3bit_double(point);
                     }
@@ -410,7 +410,7 @@ fn strict_error_identifies_the_failed_record_after_auxiliary_recovery() {
 
 #[test]
 fn native_mleader_base_flags_and_context_payload_decode_from_oda_layout() {
-    use acadrust::types::Vector3;
+    use snipe_acadrust::types::Vector3;
 
     // ODA DWG specification §20.4.89 (pp. 219): BS version,
     // B file-to-xdict, B default. The following MLeader context fields are
@@ -487,11 +487,11 @@ fn native_mleader_base_flags_and_context_payload_decode_from_oda_layout() {
         assert_eq!(context.leader_roots.len(), 1);
         assert_eq!(
             context.text_top_attachment,
-            acadrust::entities::TextAttachmentType::from(8)
+            snipe_acadrust::entities::TextAttachmentType::from(8)
         );
         assert_eq!(
             context.text_bottom_attachment,
-            acadrust::entities::TextAttachmentType::from(9)
+            snipe_acadrust::entities::TextAttachmentType::from(9)
         );
 
         // A save always writes the native one-bit base.
@@ -571,11 +571,11 @@ fn valid_mleader_context_still_decodes_to_fields_without_recovery() {
         .objects
         .insert(scale_handle, ObjectType::Scale(scale));
     let auxiliary = source.allocate_handle();
-    let mut context = acadrust::entities::MultiLeaderAnnotContext::new();
+    let mut context = snipe_acadrust::entities::MultiLeaderAnnotContext::new();
     context.standalone_uses_root_flags = true;
-    context.set_text_content("issue134", acadrust::types::Vector3::new(1.0, 2.0, 3.0));
-    context.text_top_attachment = acadrust::entities::TextAttachmentType::from(8);
-    context.text_bottom_attachment = acadrust::entities::TextAttachmentType::from(9);
+    context.set_text_content("issue134", snipe_acadrust::types::Vector3::new(1.0, 2.0, 3.0));
+    context.text_top_attachment = snipe_acadrust::entities::TextAttachmentType::from(8);
+    context.text_bottom_attachment = snipe_acadrust::entities::TextAttachmentType::from(9);
     let object = ObjectContextData {
         handle: auxiliary,
         owner_handle: Handle::NULL,

@@ -20,15 +20,15 @@
 use std::io::Cursor;
 use std::path::PathBuf;
 
-use acadrust::entities::{
+use snipe_acadrust::entities::{
     BoundaryEdge, BoundaryPath, BoundaryPathFlags, HatchPatternLine, LineEdge,
 };
-use acadrust::objects::{
+use snipe_acadrust::objects::{
     DimContext, DimSubtype, HatchLoopContext, HatchScaleContext, HatchViewContext, MTextColumns,
     MTextContext, ObjectContextData, ObjectContextKind, ObjectType, Scale,
 };
-use acadrust::types::{DxfVersion, Vector2, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, Handle};
+use snipe_acadrust::types::{DxfVersion, Vector2, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, Handle};
 
 /// Environment variable holding the path of the golden drawing.
 const GOLDEN_ENV: &str = "ACADRUST_GOLDEN_0718";

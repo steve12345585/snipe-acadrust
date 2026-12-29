@@ -8,11 +8,11 @@
 //! `docs/civil-write.md` documents for the written records.
 #![allow(dead_code)]
 
-use acadrust::classes::arch::{ArchEntityData, ArchObject};
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::objects::ObjectType;
-use acadrust::types::{DxfVersion, Handle};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::classes::arch::{ArchEntityData, ArchObject};
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::objects::ObjectType;
+use snipe_acadrust::types::{DxfVersion, Handle};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 /// A new AC1032 drawing. The civil writers bootstrap their own support
 /// records (style and settings tree) the first time one runs.

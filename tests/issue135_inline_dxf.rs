@@ -1,9 +1,9 @@
 use std::io::Cursor;
 
-use acadrust::objects::{
+use snipe_acadrust::objects::{
     Assoc2dConstraintGroup, AssocConstraintNodeData, AssociativeData, ObjectType,
 };
-use acadrust::{CadDocument, DxfReader, DxfWriter, Vector3};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter, Vector3};
 
 type Pairs = Vec<(i32, String)>;
 

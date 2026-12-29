@@ -1,8 +1,8 @@
 use std::io::Cursor;
 
-use acadrust::tables::{DimStyle, TextStyle};
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::tables::{DimStyle, TextStyle};
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 
 fn dxf_roundtrip(doc: &CadDocument) -> CadDocument {
     let bytes = DxfWriter::new(doc)

@@ -9,9 +9,9 @@
 //! on screen. Enable the `export` feature.
 //!
 //! ```rust,ignore
-//! use acadrust::io::export::gltf::{export_document, GlbOptions};
+//! use snipe_acadrust::io::export::gltf::{export_document, GlbOptions};
 //!
-//! let doc = acadrust::DwgReader::from_file("oven.dwg")?.read()?;
+//! let doc = snipe_acadrust::DwgReader::from_file("oven.dwg")?.read()?;
 //! let options = GlbOptions { chord_tolerance: Some(0.1), ..GlbOptions::default() };
 //! let export = export_document(&doc, &options);
 //! std::fs::write("oven.glb", &export.glb)?;

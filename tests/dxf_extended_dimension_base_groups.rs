@@ -6,11 +6,11 @@
 //! reader used by the two entity types had no arms for them, so the
 //! values were dropped — including on files the library itself writes.
 
-use acadrust::entities::{
+use snipe_acadrust::entities::{
     Dimension, DimensionAligned, DimensionArc, DimensionBase, DimensionLargeRadial, EntityType,
 };
-use acadrust::types::{DxfVersion, Vector3};
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::types::{DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 use std::io::Cursor;
 
 fn round_trip(doc: &CadDocument) -> CadDocument {

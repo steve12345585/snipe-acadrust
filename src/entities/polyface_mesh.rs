@@ -380,8 +380,8 @@ impl Default for PolyfaceFace {
 /// # Example
 ///
 /// ```ignore
-/// use acadrust::entities::{PolyfaceMesh, PolyfaceVertex, PolyfaceFace};
-/// use acadrust::types::Vector3;
+/// use snipe_acadrust::entities::{PolyfaceMesh, PolyfaceVertex, PolyfaceFace};
+/// use snipe_acadrust::types::Vector3;
 ///
 /// // Create a simple pyramid
 /// let mut mesh = PolyfaceMesh::new();

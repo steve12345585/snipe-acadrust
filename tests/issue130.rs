@@ -3,9 +3,9 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{CellRange, EntityType, Table};
-use acadrust::objects::{ObjectType, TableStyle, TableStyleFlags};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfVersion, DxfWriter, Vector3};
+use snipe_acadrust::entities::{CellRange, EntityType, Table};
+use snipe_acadrust::objects::{ObjectType, TableStyle, TableStyleFlags};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfVersion, DxfWriter, Vector3};
 
 const MODERN_VERSIONS: [DxfVersion; 3] =
     [DxfVersion::AC1024, DxfVersion::AC1027, DxfVersion::AC1032];

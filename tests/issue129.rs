@@ -1,18 +1,18 @@
 use std::io::Cursor;
 
-use acadrust::entities::acis::primitives::build_box;
-use acadrust::entities::solid3d::{AcisData, AcisRevision, Body, Region, Solid3D, Wire};
-use acadrust::entities::surface::{Surface, SurfaceKind};
-use acadrust::entities::EntityType;
-use acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
-use acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
-use acadrust::io::dwg::dwg_stream_readers::object_reader::entities::{
+use snipe_acadrust::entities::acis::primitives::build_box;
+use snipe_acadrust::entities::solid3d::{AcisData, AcisRevision, Body, Region, Solid3D, Wire};
+use snipe_acadrust::entities::surface::{Surface, SurfaceKind};
+use snipe_acadrust::entities::EntityType;
+use snipe_acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::entities::{
     read_acis_entity, read_surface,
 };
-use acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
-use acadrust::io::dwg::DwgVersion;
-use acadrust::types::{Color, DxfVersion, Vector3};
-use acadrust::{CadDocument, DwgReadOptions, DwgReader, DwgWriter, SabReader, SabWriter};
+use snipe_acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
+use snipe_acadrust::io::dwg::DwgVersion;
+use snipe_acadrust::types::{Color, DxfVersion, Vector3};
+use snipe_acadrust::{CadDocument, DwgReadOptions, DwgReader, DwgWriter, SabReader, SabWriter};
 
 const VERSIONS: [DxfVersion; 8] = [
     DxfVersion::AC1012,

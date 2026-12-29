@@ -3,13 +3,13 @@
 //! Fixture tests are explicitly ignored. Running them with `--ignored` requires
 //! the named local drawings; missing files are test failures.
 
-use acadrust::classes::arch::{
+use snipe_acadrust::classes::arch::{
     continuous_wall_outline, continuous_walls, set_continuous_wall, set_profile_bounds, set_wall,
     ArchKind,
 };
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::types::Vector3;
-use acadrust::{DwgReader, DwgWriter};
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::types::Vector3;
+use snipe_acadrust::{DwgReader, DwgWriter};
 
 const DIAGONAL_WALL: &str = r"C:\Users\Hakan\AppData\Local\Temp\aec-made-diag.dwg";
 
@@ -245,7 +245,7 @@ fn autocad_keeps_the_native_vertical_wall_baseline() {
     assert!((wall.height - 3200.0).abs() < 1.0, "height {}", wall.height);
 }
 
-fn count_class(doc: &acadrust::CadDocument, class_name: &str) -> usize {
+fn count_class(doc: &snipe_acadrust::CadDocument, class_name: &str) -> usize {
     doc.entities()
         .filter(|entity| {
             matches!(
@@ -257,7 +257,7 @@ fn count_class(doc: &acadrust::CadDocument, class_name: &str) -> usize {
         .count()
 }
 
-fn wall_handles(doc: &acadrust::CadDocument) -> Vec<acadrust::types::Handle> {
+fn wall_handles(doc: &snipe_acadrust::CadDocument) -> Vec<snipe_acadrust::types::Handle> {
     doc.entities()
         .filter_map(|entity| {
             let EntityType::Extended(entity) = entity else {
@@ -345,7 +345,7 @@ fn removing_a_wall_removes_openings_anchored_to_it() {
             doc.objects.values().all(|object| {
                 !matches!(
                     object,
-                    acadrust::objects::ObjectType::Arch(object)
+                    snipe_acadrust::objects::ObjectType::Arch(object)
                         if object.dxf_name.contains("ANCHOR_OPENINGBASE_TO_WALL")
                 )
             }),
@@ -420,7 +420,7 @@ fn autocad_keeps_a_moved_continuous_wall() {
 
 #[test]
 fn wall_door_and_window_can_be_created_without_an_input_drawing() {
-    let wall = acadrust::classes::arch::wall(
+    let wall = snipe_acadrust::classes::arch::wall(
         Vector3::new(25000.0, 15000.0, 0.0),
         Vector3::new(25000.0, 21000.0, 0.0),
         300.0,
@@ -431,7 +431,7 @@ fn wall_door_and_window_can_be_created_without_an_input_drawing() {
     assert_eq!(count_class(&wall, "AEC_WALL"), 1);
     assert_eq!(count_class(&wall, "AEC_DOOR"), 0);
     assert_eq!(count_class(&wall, "AEC_WINDOW"), 0);
-    let horizontal = acadrust::classes::arch::wall(
+    let horizontal = snipe_acadrust::classes::arch::wall(
         Vector3::new(0.0, 0.0, 0.0),
         Vector3::new(8000.0, 0.0, 0.0),
         240.0,
@@ -446,25 +446,25 @@ fn wall_door_and_window_can_be_created_without_an_input_drawing() {
     assert!(geometry.start.x.abs() < 1.0 && geometry.start.y.abs() < 1.0);
     assert!((geometry.end.x - 8000.0).abs() < 1.0 && geometry.end.y.abs() < 1.0);
     assert!((geometry.width - 240.0).abs() < 1.0);
-    let door = acadrust::classes::arch::door(900.0, 2100.0, None).unwrap();
+    let door = snipe_acadrust::classes::arch::door(900.0, 2100.0, None).unwrap();
     assert_eq!(count_class(&door, "AEC_WALL"), 0);
     assert_eq!(count_class(&door, "AEC_DOOR"), 1);
     let door_entity = read_first(&door, "AEC_DOOR").unwrap();
-    let size = acadrust::classes::arch::door_size(&door_entity).unwrap();
+    let size = snipe_acadrust::classes::arch::door_size(&door_entity).unwrap();
     assert!((size.width - 900.0).abs() < 1.0, "{}", size.width);
     assert!((size.height - 2100.0).abs() < 1.0, "{}", size.height);
-    let window = acadrust::classes::arch::window(1200.0, 1500.0, None).unwrap();
+    let window = snipe_acadrust::classes::arch::window(1200.0, 1500.0, None).unwrap();
     assert_eq!(count_class(&window, "AEC_WALL"), 0);
     assert_eq!(count_class(&window, "AEC_WINDOW"), 1);
     let window_entity = read_first(&window, "AEC_WINDOW").unwrap();
-    let size = acadrust::classes::arch::window_size(&window_entity).unwrap();
+    let size = snipe_acadrust::classes::arch::window_size(&window_entity).unwrap();
     assert!((size.width - 1200.0).abs() < 1.0, "{}", size.width);
     assert!((size.height - 1500.0).abs() < 1.0, "{}", size.height);
 }
 
 #[test]
 fn any_constructed_aec_class_decodes_without_a_private_schema() {
-    let wall = acadrust::classes::arch::wall(
+    let wall = snipe_acadrust::classes::arch::wall(
         Vector3::new(10.0, 20.0, 0.0),
         Vector3::new(8010.0, 20.0, 0.0),
         240.0,
@@ -472,8 +472,8 @@ fn any_constructed_aec_class_decodes_without_a_private_schema() {
         None,
     )
     .unwrap();
-    let door = acadrust::classes::arch::door(900.0, 2100.0, None).unwrap();
-    let window = acadrust::classes::arch::window(1200.0, 1500.0, None).unwrap();
+    let door = snipe_acadrust::classes::arch::door(900.0, 2100.0, None).unwrap();
+    let window = snipe_acadrust::classes::arch::window(1200.0, 1500.0, None).unwrap();
     for (document, class_name, schema) in [
         (wall, "AEC_WALL", 569),
         (door, "AEC_DOOR", 558),
@@ -489,7 +489,7 @@ fn any_constructed_aec_class_decodes_without_a_private_schema() {
         assert!(!decoded.strings.is_empty(), "{class_name}");
         assert!(!decoded.handles.is_empty(), "{class_name}");
     }
-    let wall = acadrust::classes::arch::wall(
+    let wall = snipe_acadrust::classes::arch::wall(
         Vector3::new(10.0, 20.0, 0.0),
         Vector3::new(8010.0, 20.0, 0.0),
         240.0,
@@ -498,7 +498,7 @@ fn any_constructed_aec_class_decodes_without_a_private_schema() {
     )
     .unwrap();
     let style = wall.objects.values().find_map(|object| {
-        let acadrust::objects::ObjectType::Arch(object) = object else {
+        let snipe_acadrust::objects::ObjectType::Arch(object) = object else {
             return None;
         };
         (object.dxf_name == "AEC_WALL_STYLE").then_some(object.decode())
@@ -578,7 +578,7 @@ fn sample_aec_records_share_one_envelope() {
             }
         }
         for object in doc.objects.values() {
-            let acadrust::objects::ObjectType::Arch(object) = object else {
+            let snipe_acadrust::objects::ObjectType::Arch(object) = object else {
                 continue;
             };
             objects += 1;
@@ -601,7 +601,7 @@ fn sample_aec_records_share_one_envelope() {
 fn constructors_use_autocad_architecture_layers_unless_one_is_requested() {
     let cases = [
         (
-            acadrust::classes::arch::wall(
+            snipe_acadrust::classes::arch::wall(
                 Vector3::ZERO,
                 Vector3::new(1000.0, 0.0, 0.0),
                 240.0,
@@ -615,14 +615,14 @@ fn constructors_use_autocad_architecture_layers_unless_one_is_requested() {
             50,
         ),
         (
-            acadrust::classes::arch::door(900.0, 2100.0, None).unwrap(),
+            snipe_acadrust::classes::arch::door(900.0, 2100.0, None).unwrap(),
             "AEC_DOOR",
             "A-Door",
             31,
             25,
         ),
         (
-            acadrust::classes::arch::window(1200.0, 1500.0, None).unwrap(),
+            snipe_acadrust::classes::arch::window(1200.0, 1500.0, None).unwrap(),
             "AEC_WINDOW",
             "A-Glaz",
             151,
@@ -631,10 +631,10 @@ fn constructors_use_autocad_architecture_layers_unless_one_is_requested() {
     ];
     for (document, class_name, layer_name, color, line_weight) in cases {
         let layer = document.layers.get(layer_name).expect(layer_name);
-        assert_eq!(layer.color, acadrust::types::Color::from_index(color));
+        assert_eq!(layer.color, snipe_acadrust::types::Color::from_index(color));
         assert_eq!(
             layer.line_weight,
-            acadrust::types::LineWeight::from_value(line_weight)
+            snipe_acadrust::types::LineWeight::from_value(line_weight)
         );
         assert_eq!(document.header.current_layer_name, layer_name);
         let entity_layer = document.entities().find_map(|entity| {
@@ -664,7 +664,7 @@ fn constructors_use_autocad_architecture_layers_unless_one_is_requested() {
         assert_eq!(reread_layer.as_deref(), Some(layer_name));
     }
 
-    let custom = acadrust::classes::arch::wall(
+    let custom = snipe_acadrust::classes::arch::wall(
         Vector3::ZERO,
         Vector3::new(500.0, 0.0, 0.0),
         200.0,
@@ -676,22 +676,22 @@ fn constructors_use_autocad_architecture_layers_unless_one_is_requested() {
     assert!(custom.layers.get("A-Wall").is_none());
     assert_eq!(
         custom.layers.get("Partitions").unwrap().color,
-        acadrust::types::Color::WHITE
+        snipe_acadrust::types::Color::WHITE
     );
-    let known = acadrust::classes::arch::door(800.0, 2000.0, Some("a-glaz")).unwrap();
+    let known = snipe_acadrust::classes::arch::door(800.0, 2000.0, Some("a-glaz")).unwrap();
     let glazing = known.layers.get("A-Glaz").unwrap();
-    assert_eq!(glazing.color, acadrust::types::Color::from_index(151));
-    assert!(acadrust::classes::arch::window(1000.0, 1000.0, Some("   ")).is_err());
+    assert_eq!(glazing.color, snipe_acadrust::types::Color::from_index(151));
+    assert!(snipe_acadrust::classes::arch::window(1000.0, 1000.0, Some("   ")).is_err());
 }
 
 #[test]
 fn architecture_area_group_has_a_distinct_kind() {
     assert_eq!(
-        acadrust::classes::arch::kind_of("AEC_AREA"),
+        snipe_acadrust::classes::arch::kind_of("AEC_AREA"),
         Some(ArchKind::Area)
     );
     assert_eq!(
-        acadrust::classes::arch::kind_of("AEC_AREAGROUP"),
+        snipe_acadrust::classes::arch::kind_of("AEC_AREAGROUP"),
         Some(ArchKind::AreaGroup)
     );
 }
@@ -703,16 +703,16 @@ fn constructed_entities_survive_dwg_serialization_without_fixture_state() {
     let documents = [
         (
             "AEC_WALL",
-            acadrust::classes::arch::wall(expected_start, expected_end, 175.0, 2800.0, None)
+            snipe_acadrust::classes::arch::wall(expected_start, expected_end, 175.0, 2800.0, None)
                 .unwrap(),
         ),
         (
             "AEC_DOOR",
-            acadrust::classes::arch::door(2600.0, 2100.0, None).unwrap(),
+            snipe_acadrust::classes::arch::door(2600.0, 2100.0, None).unwrap(),
         ),
         (
             "AEC_WINDOW",
-            acadrust::classes::arch::window(1800.0, 2400.0, None).unwrap(),
+            snipe_acadrust::classes::arch::window(1800.0, 2400.0, None).unwrap(),
         ),
     ];
     for (class_name, document) in documents {
@@ -745,12 +745,12 @@ fn constructed_entities_survive_dwg_serialization_without_fixture_state() {
                 assert!((geometry.height - 2800.0).abs() < 1e-6);
             }
             "AEC_DOOR" => {
-                let size = acadrust::classes::arch::door_size(&data).expect("native door fields");
+                let size = snipe_acadrust::classes::arch::door_size(&data).expect("native door fields");
                 assert_eq!((size.width, size.height), (2600.0, 2100.0));
             }
             "AEC_WINDOW" => {
                 let size =
-                    acadrust::classes::arch::window_size(&data).expect("native window fields");
+                    snipe_acadrust::classes::arch::window_size(&data).expect("native window fields");
                 assert_eq!((size.width, size.height), (1800.0, 2400.0));
             }
             _ => unreachable!(),
@@ -759,7 +759,7 @@ fn constructed_entities_survive_dwg_serialization_without_fixture_state() {
 }
 
 fn assert_native_entity_prefix_and_self_reference(
-    document: &acadrust::CadDocument,
+    document: &snipe_acadrust::CadDocument,
     class_name: &str,
     schema: i16,
     location: Vector3,
@@ -790,7 +790,7 @@ fn assert_native_entity_prefix_and_self_reference(
     }
     record.extend(raw);
 
-    let object_reader = acadrust::io::dwg::dwg_stream_readers::object_reader::DwgObjectReader::new(
+    let object_reader = snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::DwgObjectReader::new(
         record,
         document.version,
         Default::default(),
@@ -830,7 +830,7 @@ fn assert_native_entity_prefix_and_self_reference(
         handles.last(),
         Some(&(
             entity_handle.value(),
-            acadrust::io::dwg::dwg_reference_type::DwgReferenceType::SoftPointer
+            snipe_acadrust::io::dwg::dwg_reference_type::DwgReferenceType::SoftPointer
         )),
         "{class_name} must end with its native self-reference"
     );
@@ -843,7 +843,7 @@ fn constructed_aec_styles_match_native_filefiler_body_ends() {
             "AEC_WALL_STYLE",
             595,
             140,
-            acadrust::classes::arch::wall(
+            snipe_acadrust::classes::arch::wall(
                 Vector3::ZERO,
                 Vector3::new(8000.0, 0.0, 0.0),
                 240.0,
@@ -856,13 +856,13 @@ fn constructed_aec_styles_match_native_filefiler_body_ends() {
             "AEC_DOOR_STYLE",
             515,
             4,
-            acadrust::classes::arch::door(900.0, 2100.0, None).unwrap(),
+            snipe_acadrust::classes::arch::door(900.0, 2100.0, None).unwrap(),
         ),
         (
             "AEC_WINDOW_STYLE",
             453,
             4,
-            acadrust::classes::arch::window(1200.0, 1500.0, None).unwrap(),
+            snipe_acadrust::classes::arch::window(1200.0, 1500.0, None).unwrap(),
         ),
     ];
     let tail = "1101001011010101010000010101000001000000011101110001000101010000010101000001010100001001010100000101010000";
@@ -872,7 +872,7 @@ fn constructed_aec_styles_match_native_filefiler_body_ends() {
             .objects
             .values()
             .find_map(|object| match object {
-                acadrust::objects::ObjectType::Arch(object) if object.dxf_name == class_name => {
+                snipe_acadrust::objects::ObjectType::Arch(object) if object.dxf_name == class_name => {
                     Some(object)
                 }
                 _ => None,
@@ -891,7 +891,7 @@ fn constructed_aec_styles_match_native_filefiler_body_ends() {
         }
         record.extend(raw);
 
-        let reader = acadrust::io::dwg::dwg_stream_readers::object_reader::DwgObjectReader::new(
+        let reader = snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::DwgObjectReader::new(
             record,
             document.version,
             Default::default(),
@@ -930,23 +930,23 @@ fn constructed_aec_styles_match_native_filefiler_body_ends() {
 #[test]
 fn constructor_parameters_are_validated_before_encoding() {
     for bad in [0.0, -1.0, f64::NAN, f64::INFINITY] {
-        assert!(acadrust::classes::arch::door(bad, 2100.0, None).is_err());
-        assert!(acadrust::classes::arch::door(900.0, bad, None).is_err());
-        assert!(acadrust::classes::arch::window(bad, 1500.0, None).is_err());
-        assert!(acadrust::classes::arch::window(1200.0, bad, None).is_err());
+        assert!(snipe_acadrust::classes::arch::door(bad, 2100.0, None).is_err());
+        assert!(snipe_acadrust::classes::arch::door(900.0, bad, None).is_err());
+        assert!(snipe_acadrust::classes::arch::window(bad, 1500.0, None).is_err());
+        assert!(snipe_acadrust::classes::arch::window(1200.0, bad, None).is_err());
         assert!(
-            acadrust::classes::arch::wall(Vector3::ZERO, Vector3::UNIT_X, bad, 3000.0, None)
+            snipe_acadrust::classes::arch::wall(Vector3::ZERO, Vector3::UNIT_X, bad, 3000.0, None)
                 .is_err()
         );
         assert!(
-            acadrust::classes::arch::wall(Vector3::ZERO, Vector3::UNIT_X, 240.0, bad, None)
+            snipe_acadrust::classes::arch::wall(Vector3::ZERO, Vector3::UNIT_X, 240.0, bad, None)
                 .is_err()
         );
     }
     assert!(
-        acadrust::classes::arch::wall(Vector3::ZERO, Vector3::ZERO, 240.0, 3000.0, None).is_err()
+        snipe_acadrust::classes::arch::wall(Vector3::ZERO, Vector3::ZERO, 240.0, 3000.0, None).is_err()
     );
-    assert!(acadrust::classes::arch::wall(
+    assert!(snipe_acadrust::classes::arch::wall(
         Vector3::ZERO,
         Vector3::new(1.0, 0.0, 1.0),
         240.0,
@@ -954,7 +954,7 @@ fn constructor_parameters_are_validated_before_encoding() {
         None,
     )
     .is_err());
-    assert!(acadrust::classes::arch::wall(
+    assert!(snipe_acadrust::classes::arch::wall(
         Vector3::new(f64::NAN, 0.0, 0.0),
         Vector3::UNIT_X,
         240.0,
@@ -965,9 +965,9 @@ fn constructor_parameters_are_validated_before_encoding() {
 }
 
 fn read_first(
-    doc: &acadrust::CadDocument,
+    doc: &snipe_acadrust::CadDocument,
     class_name: &str,
-) -> Option<acadrust::classes::arch::ArchEntityData> {
+) -> Option<snipe_acadrust::classes::arch::ArchEntityData> {
     doc.entities().find_map(|entity| {
         let EntityType::Extended(entity) = entity else {
             return None;
@@ -984,62 +984,62 @@ fn read_first(
 fn deciphered_sizes_match_the_samples_and_can_be_rewritten() {
     {
         let mut data = read_class("WALL_VERTICAL_PLUS_DOOR.dwg", "AEC_DOOR");
-        let size = acadrust::classes::arch::door_size(&data).expect("door");
+        let size = snipe_acadrust::classes::arch::door_size(&data).expect("door");
         assert!((size.width - 1010.0).abs() < 1.0, "{}", size.width);
         assert!((size.height - 2000.0).abs() < 1.0, "{}", size.height);
         let mut graphics = None;
-        assert!(acadrust::classes::arch::set_door(&mut data, &mut graphics, 900.0, 2100.0).is_ok());
-        let updated = acadrust::classes::arch::door_size(&data).unwrap();
+        assert!(snipe_acadrust::classes::arch::set_door(&mut data, &mut graphics, 900.0, 2100.0).is_ok());
+        let updated = snipe_acadrust::classes::arch::door_size(&data).unwrap();
         assert!((updated.width - 900.0).abs() < 1.0);
         assert!((updated.height - 2100.0).abs() < 1.0);
         let mut loaded = read_class("WALL_VERTICAL_PLUS_DOOR.dwg", "AEC_DOOR");
         loaded.decode_fields();
         assert!(loaded.fields.iter().any(|field| {
-            field.role == acadrust::classes::arch::NumberRole::Height
+            field.role == snipe_acadrust::classes::arch::NumberRole::Height
                 && (field.value - 2000.0).abs() < 1.0
         }));
         assert!(loaded.fields.iter().any(|field| {
-            field.role == acadrust::classes::arch::NumberRole::Width
+            field.role == snipe_acadrust::classes::arch::NumberRole::Width
                 && (field.value - 1010.0).abs() < 1.0
         }));
         assert!(!loaded.preview.is_empty() || loaded.profiles.is_empty());
     }
     {
         let data = read_class("WALL_VERTICAL_PLUS_WINDOW.dwg", "AEC_WINDOW");
-        let size = acadrust::classes::arch::window_size(&data).expect("window");
+        let size = snipe_acadrust::classes::arch::window_size(&data).expect("window");
         assert!((size.width - 1010.0).abs() < 1.0, "{}", size.width);
         // The 1000-unit native frame elevation is the sill, not the height.
         assert!((size.height - 1510.0).abs() < 1.0, "{}", size.height);
     }
     {
         let data = read_class("WALL_VERTICAL_PLUS_OPENING.dwg", "AEC_OPENING");
-        let size = acadrust::classes::arch::opening_size(&data).expect("opening");
+        let size = snipe_acadrust::classes::arch::opening_size(&data).expect("opening");
         assert!((size.width - 1000.0).abs() < 1.0, "{}", size.width);
         assert!((size.height - 2000.0).abs() < 1.0, "{}", size.height);
     }
     {
         let data = read_class("HORIZONTAL_STAIR.dwg", "AEC_STAIR");
-        let size = acadrust::classes::arch::stair_size(&data).expect("stair");
+        let size = snipe_acadrust::classes::arch::stair_size(&data).expect("stair");
         assert!((size.run - 4320.0).abs() < 1.0, "{}", size.run);
         assert!((size.width - 1000.0).abs() < 1.0, "{}", size.width);
         assert!((size.height - 3000.0).abs() < 1.0, "{}", size.height);
     }
     {
         let data = read_class("BEAM.dwg", "AECS_MEMBER");
-        let size = acadrust::classes::arch::member_size(&data).expect("beam");
+        let size = snipe_acadrust::classes::arch::member_size(&data).expect("beam");
         assert!((size.length - 3047.0).abs() < 1.0, "{}", size.length);
         assert!((size.breadth - 300.0).abs() < 1.0, "{}", size.breadth);
         assert!((size.depth - 300.0).abs() < 1.0, "{}", size.depth);
     }
     {
         let data = read_class("COLUMN.dwg", "AECS_MEMBER");
-        let size = acadrust::classes::arch::member_size(&data).expect("column");
+        let size = snipe_acadrust::classes::arch::member_size(&data).expect("column");
         assert!((size.length - 3000.0).abs() < 1.0, "{}", size.length);
         assert!((size.breadth - 300.0).abs() < 1.0 && (size.depth - 300.0).abs() < 1.0);
     }
 }
 
-fn read_class(file_name: &str, class_name: &str) -> acadrust::classes::arch::ArchEntityData {
+fn read_class(file_name: &str, class_name: &str) -> snipe_acadrust::classes::arch::ArchEntityData {
     let path = sample_dir().join(file_name);
     assert!(path.is_file(), "missing fixture: {}", path.display());
     let doc = DwgReader::from_file(&path).unwrap().read().unwrap();

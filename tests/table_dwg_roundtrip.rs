@@ -7,12 +7,12 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::{EntityType, Table, TableCell};
-use acadrust::objects::{
+use snipe_acadrust::entities::{EntityType, Table, TableCell};
+use snipe_acadrust::objects::{
     CellStyleMap, DataObject, DataObjectData, NamedTableCellStyle, ObjectType, TableCellStyleData,
 };
-use acadrust::types::{DxfVersion, Handle, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::types::{DxfVersion, Handle, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 fn sample_table() -> Table {
     let mut t = Table::new(Vector3::new(1.0, 2.0, 0.0), 2, 3);

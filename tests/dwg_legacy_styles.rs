@@ -4,9 +4,9 @@
 //! (AC1021), and also on R2004 when the MLEADERSTYLE class is already
 //! declared. Earlier saves drop the dictionary and the style it holds.
 
-use acadrust::objects::ObjectType;
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::objects::ObjectType;
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 use std::collections::BTreeMap;
 
 const FIXTURE: &str = "tests/fixtures/dynamic-blocks/point.dwg";
@@ -142,7 +142,7 @@ fn legacy_mleader_styles_carry_their_record_version() {
                 let record = record.unwrap_or_else(|| panic!("{version:?}: ACAD_MLEADERVER"));
                 assert_eq!(
                     record.values,
-                    vec![acadrust::xdata::XDataValue::Integer16(2)],
+                    vec![snipe_acadrust::xdata::XDataValue::Integer16(2)],
                     "{version:?}"
                 );
             } else {

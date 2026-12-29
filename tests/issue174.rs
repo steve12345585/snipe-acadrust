@@ -7,11 +7,11 @@
 use std::f64::consts::PI;
 use std::io::Cursor;
 
-use acadrust::entities::{
+use snipe_acadrust::entities::{
     BoundaryEdge, BoundaryPath, CircularArcEdge, EllipticArcEdge, EntityType, Hatch,
 };
-use acadrust::types::Vector2;
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::types::Vector2;
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 
 fn read_dxf(text: &str) -> CadDocument {
     DxfReader::from_reader(Cursor::new(text.as_bytes().to_vec()))

@@ -1,5 +1,5 @@
-use acadrust::objects::{Dictionary, Material, ObjectType, XRecord, XRecordEntry};
-use acadrust::{CadDocument, Handle};
+use snipe_acadrust::objects::{Dictionary, Material, ObjectType, XRecord, XRecordEntry};
+use snipe_acadrust::{CadDocument, Handle};
 
 fn checker_record(name: &str, handle: Handle, owner: Handle) -> XRecord {
     let mut record = XRecord::named(name);

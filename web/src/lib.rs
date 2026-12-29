@@ -1,11 +1,11 @@
 use std::io::Cursor;
 
-use acadrust::objects::ObjectType;
-use acadrust::render::{
+use snipe_acadrust::objects::ObjectType;
+use snipe_acadrust::render::{
     compile, CompileOptions, DisplaySpace, Renderer, RendererConfig, Scene, StandardVisualStyle,
     View, VisualStyleRequest,
 };
-use acadrust::{CadDocument, DwgReader, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, Vector3};
 use wasm_bindgen::prelude::*;
 use web_sys::HtmlCanvasElement;
 
@@ -289,7 +289,7 @@ impl Viewer {
         x: f64,
         y: f64,
         tolerance: f64,
-    ) -> Result<Option<acadrust::Handle>, JsValue> {
+    ) -> Result<Option<snipe_acadrust::Handle>, JsValue> {
         if !x.is_finite() || !y.is_finite() || !tolerance.is_finite() {
             return Err(js_error("pick position must be finite"));
         }

@@ -4,9 +4,9 @@
 
 use std::io::Cursor;
 
-use acadrust::objects::{ObjectContextData, ObjectContextKind, ObjectType, Scale};
-use acadrust::types::{DxfVersion, Vector2, Vector3};
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::objects::{ObjectContextData, ObjectContextKind, ObjectType, Scale};
+use snipe_acadrust::types::{DxfVersion, Vector2, Vector3};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 
 const BLKREF: &str = "ACDB_BLKREFOBJECTCONTEXTDATA_CLASS";
 const TEXT: &str = "ACDB_TEXTOBJECTCONTEXTDATA_CLASS";

@@ -4,11 +4,11 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::EntityType;
-use acadrust::io::dwg::crc::{crc16, CRC16_SEED};
-use acadrust::io::dwg::DwgReadOptions;
-use acadrust::tables::{Layer, VPort};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion};
+use snipe_acadrust::entities::EntityType;
+use snipe_acadrust::io::dwg::crc::{crc16, CRC16_SEED};
+use snipe_acadrust::io::dwg::DwgReadOptions;
+use snipe_acadrust::tables::{Layer, VPort};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfVersion};
 
 const LAYER_ROW: usize = 41;
 const VPORT_ROW: usize = 253;
@@ -19,7 +19,7 @@ const VPORT_NAME: &str = "STALEVPORT";
 fn drawing() -> Vec<u8> {
     let mut document = CadDocument::with_version(DxfVersion::AC1009);
     document
-        .add_entity(EntityType::Line(acadrust::Line::from_coords(
+        .add_entity(EntityType::Line(snipe_acadrust::Line::from_coords(
             0.0, 0.0, 0.0, 1.0, 1.0, 0.0,
         )))
         .unwrap();
@@ -64,7 +64,7 @@ fn set_vport_first_double(row: &mut [u8], value: f64) {
     row[35..43].copy_from_slice(&value.to_le_bytes());
 }
 
-fn read(data: Vec<u8>) -> acadrust::Result<CadDocument> {
+fn read(data: Vec<u8>) -> snipe_acadrust::Result<CadDocument> {
     DwgReader::from_stream(Cursor::new(data)).read()
 }
 

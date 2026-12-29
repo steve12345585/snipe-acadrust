@@ -2,7 +2,7 @@
 //! the drawing's code page. For a stand-in row every well-formed escape
 //! decodes, as it did before the gate.
 
-use acadrust::io::dxf::code_page::{
+use snipe_acadrust::io::dxf::code_page::{
     code_page_is_faithful, decode_cif_escapes_in, encoding_from_code_page,
     encoding_from_dwg_code_page,
 };
@@ -44,7 +44,7 @@ fn issue_216_an_index_outside_the_table_names_no_code_page() {
 
 #[test]
 fn issue_216_a_bare_row_names_no_code_page() {
-    let bare = acadrust::io::dxf::code_page::LegacyEncoding::from(encoding_rs::WINDOWS_1252);
+    let bare = snipe_acadrust::io::dxf::code_page::LegacyEncoding::from(encoding_rs::WINDOWS_1252);
     assert!(!bare.is_faithful());
     assert_eq!(decode_cif_escapes_in("94\\U+00B0", bare), "94\u{B0}");
 }

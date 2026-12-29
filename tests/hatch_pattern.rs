@@ -6,12 +6,12 @@
 //! the next (it may slide along the line as well as across it).
 #![cfg(feature = "render")]
 
-use acadrust::entities::{
+use snipe_acadrust::entities::{
     BoundaryEdge, BoundaryPath, EntityType, Hatch, HatchPattern, HatchPatternLine, LineEdge,
 };
-use acadrust::render::{compile, CompileOptions, DrawPath, Scene};
-use acadrust::types::{Vector2, Vector3};
-use acadrust::CadDocument;
+use snipe_acadrust::render::{compile, CompileOptions, DrawPath, Scene};
+use snipe_acadrust::types::{Vector2, Vector3};
+use snipe_acadrust::CadDocument;
 
 const EPS: f64 = 1e-9;
 

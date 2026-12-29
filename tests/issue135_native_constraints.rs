@@ -7,8 +7,8 @@ mod validation;
 
 use std::io::Cursor;
 
-use acadrust::objects::{AssociativeData, ObjectType};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfVersion, DxfWriter};
+use snipe_acadrust::objects::{AssociativeData, ObjectType};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfVersion, DxfWriter};
 use validation::{class_counts, compare_groups, constraint_groups, disable_record_passthrough};
 
 fn assert_native_coverage(document: &CadDocument) {

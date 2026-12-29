@@ -4,12 +4,12 @@
 //! content is in the external file) is reported as unresolved.
 #![cfg(feature = "render")]
 
-use acadrust::entities::{EntityType, Insert, Line};
-use acadrust::render::{compile, CompileOptions};
-use acadrust::types::Vector3;
-use acadrust::{BlockRecord, CadDocument};
+use snipe_acadrust::entities::{EntityType, Insert, Line};
+use snipe_acadrust::render::{compile, CompileOptions};
+use snipe_acadrust::types::Vector3;
+use snipe_acadrust::{BlockRecord, CadDocument};
 
-fn doc_with_block(xref_path: &str, flagged: bool, with_content: bool) -> (CadDocument, acadrust::types::Handle) {
+fn doc_with_block(xref_path: &str, flagged: bool, with_content: bool) -> (CadDocument, snipe_acadrust::types::Handle) {
     let mut doc = CadDocument::new();
     let mut record = BlockRecord::new("REF");
     record.xref_path = xref_path.to_string();

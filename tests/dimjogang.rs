@@ -1,4 +1,4 @@
-use acadrust::{CadDocument, DxfReader, DxfVersion, DxfWriter};
+use snipe_acadrust::{CadDocument, DxfReader, DxfVersion, DxfWriter};
 use std::io::Cursor;
 
 #[test]

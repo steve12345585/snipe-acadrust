@@ -11,11 +11,11 @@
 //!   only (2), or both (anything else).
 #![cfg(feature = "render")]
 
-use acadrust::entities::{BoundaryEdge, BoundaryPath, EntityType, Hatch, PolylineEdge};
-use acadrust::render::{compile, CompileOptions, Scene};
-use acadrust::tables::Layer;
-use acadrust::types::{Color, Vector2};
-use acadrust::CadDocument;
+use snipe_acadrust::entities::{BoundaryEdge, BoundaryPath, EntityType, Hatch, PolylineEdge};
+use snipe_acadrust::render::{compile, CompileOptions, Scene};
+use snipe_acadrust::tables::Layer;
+use snipe_acadrust::types::{Color, Vector2};
+use snipe_acadrust::CadDocument;
 
 fn square(x: f64, y: f64, size: f64) -> BoundaryPath {
     let mut path = BoundaryPath::new();

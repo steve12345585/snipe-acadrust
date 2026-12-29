@@ -1,7 +1,7 @@
-use acadrust::entities::Line;
-use acadrust::objects::{Dictionary, ObjectType};
-use acadrust::types::{Handle, Vector3};
-use acadrust::{CadDocument, EntityType};
+use snipe_acadrust::entities::Line;
+use snipe_acadrust::objects::{Dictionary, ObjectType};
+use snipe_acadrust::types::{Handle, Vector3};
+use snipe_acadrust::{CadDocument, EntityType};
 
 #[test]
 fn remaps_entity_xdictionary_reference_with_colliding_object() {

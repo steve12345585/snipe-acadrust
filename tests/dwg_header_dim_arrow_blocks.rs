@@ -4,9 +4,9 @@
 
 use std::io::Cursor;
 
-use acadrust::tables::BlockRecord;
-use acadrust::types::{DxfVersion, Handle};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::types::{DxfVersion, Handle};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 const VERSIONS: [DxfVersion; 6] = [
     DxfVersion::AC1015,

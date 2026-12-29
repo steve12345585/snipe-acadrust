@@ -2,10 +2,10 @@
 //! margins from the row and column overrides too, not only from the cell and the table
 //! style. A table scaled as a whole states the text height on each row.
 
-use acadrust::entities::table::{CellStyle, CellStylePropertyFlags as P};
-use acadrust::entities::{MText, Table};
-use acadrust::types::{Handle, Vector3};
-use acadrust::{CadDocument, EntityType};
+use snipe_acadrust::entities::table::{CellStyle, CellStylePropertyFlags as P};
+use snipe_acadrust::entities::{MText, Table};
+use snipe_acadrust::types::{Handle, Vector3};
+use snipe_acadrust::{CadDocument, EntityType};
 
 fn texts(doc: &CadDocument, table: Handle) -> Vec<MText> {
     let EntityType::Table(table) = doc.get_entity(table).unwrap() else {
@@ -137,7 +137,7 @@ fn margin_overrides_place_the_text_and_set_its_width() {
 
 #[test]
 fn row_and_column_alignment_overrides_reach_the_picture() {
-    use acadrust::entities::AttachmentPoint;
+    use snipe_acadrust::entities::AttachmentPoint;
     let mut doc = CadDocument::new();
     let mut table = table();
     // Row 2 is bottom left; column B is middle right, which wins where they cross.

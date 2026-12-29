@@ -3,12 +3,12 @@
 //! capture and does not claim host editing/regeneration coverage.
 use std::io::Cursor;
 
-use acadrust::entities::{Dimension, DimensionArc, EntityType};
-use acadrust::objects::{
+use snipe_acadrust::entities::{Dimension, DimensionArc, EntityType};
+use snipe_acadrust::objects::{
     Dictionary, DimContext, DimSubtype, ObjectContextData, ObjectContextKind, ObjectType, Scale,
 };
-use acadrust::types::{DxfVersion, Vector2, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, Handle};
+use snipe_acadrust::types::{DxfVersion, Vector2, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter, Handle};
 
 fn child_dictionary(document: &mut CadDocument, owner: Handle, key: &str) -> Handle {
     let handle = document.allocate_handle();

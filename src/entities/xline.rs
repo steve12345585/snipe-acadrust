@@ -15,8 +15,8 @@ use crate::types::{BoundingBox3D, Color, Vector3};
 ///
 /// # Example
 /// ```ignore
-/// use acadrust::entities::XLine;
-/// use acadrust::types::Vector3;
+/// use snipe_acadrust::entities::XLine;
+/// use snipe_acadrust::types::Vector3;
 ///
 /// let xline = XLine::new(
 ///     Vector3::new(0.0, 0.0, 0.0),

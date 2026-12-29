@@ -7,9 +7,9 @@ use std::io::Cursor;
 use std::sync::atomic::{AtomicIsize, Ordering};
 use std::sync::{Arc, Mutex};
 
-use acadrust::entities::{EntityType, MText};
-use acadrust::types::Vector3;
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::entities::{EntityType, MText};
+use snipe_acadrust::types::Vector3;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 /// Counts the bytes currently allocated by the whole process. This file holds
 /// one test, so no other test allocates while it measures.

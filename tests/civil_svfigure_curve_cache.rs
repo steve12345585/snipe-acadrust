@@ -21,10 +21,10 @@
 //!   (Survey-2B/3/5A: 85 each; Survey-4D/5B: 8 each), and no other
 //!   class-739 record of the survey drawings reads as a figure cache.
 
-use acadrust::classes::arch::ArchObject;
-use acadrust::classes::civil::SvFigureCurveCache;
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::types::{DxfVersion, Handle, Vector3};
+use snipe_acadrust::classes::arch::ArchObject;
+use snipe_acadrust::classes::civil::SvFigureCurveCache;
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::types::{DxfVersion, Handle, Vector3};
 use std::path::Path;
 
 /// Handle of the satellite record (0x2653) and of the figure it caches
@@ -214,7 +214,7 @@ fn corpus_class739_census() {
         if !path.exists() {
             continue;
         }
-        let doc = acadrust::io::dwg::DwgReader::from_file(&path).unwrap().read().unwrap();
+        let doc = snipe_acadrust::io::dwg::DwgReader::from_file(&path).unwrap().read().unwrap();
         // the figures' own traverse caches, by handle
         let mut figures: Vec<(u64, Vec<Vector3>)> = Vec::new();
         for e in doc.entities() {
@@ -229,7 +229,7 @@ fn corpus_class739_census() {
         let figure_handles: Vec<u64> = figures.iter().map(|(h, _)| *h).collect();
         let (mut class739, mut got_decoded_linked) = (0usize, 0usize);
         for o in doc.objects.values() {
-            let acadrust::objects::ObjectType::Arch(a) = o else { continue };
+            let snipe_acadrust::objects::ObjectType::Arch(a) = o else { continue };
             if !a.dxf_name.eq_ignore_ascii_case("AECC_FEATURE_STYLE") {
                 continue;
             }

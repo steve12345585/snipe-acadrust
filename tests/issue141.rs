@@ -1,7 +1,7 @@
 use std::io::Cursor;
 
-use acadrust::entities::Mesh;
-use acadrust::{CadDocument, DwgReadOptions, DwgReader, DwgWriter, EntityType, Vector3};
+use snipe_acadrust::entities::Mesh;
+use snipe_acadrust::{CadDocument, DwgReadOptions, DwgReader, DwgWriter, EntityType, Vector3};
 
 fn dense_mesh() -> Mesh {
     let mut mesh = Mesh::new();

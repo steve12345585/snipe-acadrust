@@ -10,7 +10,7 @@
 //! # Quick start
 //!
 //! ```rust,ignore
-//! use acadrust::io::import::{import_file, ImportConfig};
+//! use snipe_acadrust::io::import::{import_file, ImportConfig};
 //!
 //! let doc = import_file("model.stl", &ImportConfig::default())?;
 //! println!("Imported {} entities", doc.entities().count());

@@ -4,15 +4,15 @@
 
 use std::io::Cursor;
 
-use acadrust::entities::solid3d::{AcisVersion, Solid3D};
-use acadrust::entities::{EntityType, Line};
-use acadrust::io::dwg::compression::DwgLZ77AC18Compressor;
-use acadrust::io::dwg::decompressor_ac18::decompress_ac18;
-use acadrust::io::dwg::decompressor_ac21::decompress_ac21;
-use acadrust::io::dwg::dwg21_metadata::Dwg21CompressedMetadata;
-use acadrust::notification::NotificationType;
-use acadrust::types::Handle;
-use acadrust::{CadDocument, DwgReadOptions, DwgReader, DwgWriter, DxfVersion};
+use snipe_acadrust::entities::solid3d::{AcisVersion, Solid3D};
+use snipe_acadrust::entities::{EntityType, Line};
+use snipe_acadrust::io::dwg::compression::DwgLZ77AC18Compressor;
+use snipe_acadrust::io::dwg::decompressor_ac18::decompress_ac18;
+use snipe_acadrust::io::dwg::decompressor_ac21::decompress_ac21;
+use snipe_acadrust::io::dwg::dwg21_metadata::Dwg21CompressedMetadata;
+use snipe_acadrust::notification::NotificationType;
+use snipe_acadrust::types::Handle;
+use snipe_acadrust::{CadDocument, DwgReadOptions, DwgReader, DwgWriter, DxfVersion};
 
 /// Section types of the AC18 page map and section map (system pages, headers not masked).
 const PAGE_MAP: u32 = 0x4163_0E3B;
@@ -78,7 +78,7 @@ fn failsafe_diagnostics(bytes: &[u8]) -> String {
     diagnostics(&outcome.stats.diagnostics)
 }
 
-fn diagnostics(list: &[acadrust::io::read::ReadDiagnostic]) -> String {
+fn diagnostics(list: &[snipe_acadrust::io::read::ReadDiagnostic]) -> String {
     list.iter()
         .map(|d| d.message.as_str())
         .collect::<Vec<_>>()

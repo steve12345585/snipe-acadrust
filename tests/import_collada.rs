@@ -2,9 +2,9 @@
 
 #![cfg(feature = "import")]
 
-use acadrust::entities::EntityType;
-use acadrust::io::import::collada::ColladaImporter;
-use acadrust::io::import::ImportConfig;
+use snipe_acadrust::entities::EntityType;
+use snipe_acadrust::io::import::collada::ColladaImporter;
+use snipe_acadrust::io::import::ImportConfig;
 
 const TRIANGLE_DAE: &str = r##"<?xml version="1.0" encoding="utf-8"?>
 <COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">

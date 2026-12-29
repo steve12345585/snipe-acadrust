@@ -1,7 +1,7 @@
 use std::io::Cursor;
 
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 fn document_with_properties(version: DxfVersion) -> CadDocument {
     let mut document = CadDocument::with_version(version);

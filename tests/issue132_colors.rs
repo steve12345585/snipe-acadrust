@@ -1,16 +1,16 @@
 use std::collections::BTreeMap;
 use std::io::Cursor;
 
-use acadrust::entities::{AttributeEntity, EntityType, Insert};
-use acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
-use acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
-use acadrust::io::dwg::dwg_stream_readers::object_reader::objects::read_book_color;
-use acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
-use acadrust::io::dwg::DwgVersion;
-use acadrust::objects::{BookColor, ObjectType};
-use acadrust::tables::BlockRecord;
-use acadrust::types::{Color, DxfVersion, Handle, Vector3};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::entities::{AttributeEntity, EntityType, Insert};
+use snipe_acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::merged_reader::DwgMergedReader;
+use snipe_acadrust::io::dwg::dwg_stream_readers::object_reader::objects::read_book_color;
+use snipe_acadrust::io::dwg::dwg_stream_writers::bit_writer::DwgBitWriter;
+use snipe_acadrust::io::dwg::DwgVersion;
+use snipe_acadrust::objects::{BookColor, ObjectType};
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::types::{Color, DxfVersion, Handle, Vector3};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 
 const VERSIONS: &[DxfVersion] = &[
     DxfVersion::AC1018,

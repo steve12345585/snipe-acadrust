@@ -4,8 +4,8 @@
 //! The drawing is synthetic: a DATALINK built here, with a data map in the form AutoCAD writes in
 //! DXF (a count, then for each item its name and a value ending with `ACVALUE_END`).
 
-use acadrust::objects::{ClassObject, ClassObjectData, DataLink, ObjectType};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::objects::{ClassObject, ClassObjectData, DataLink, ObjectType};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 use std::io::Cursor;
 
 const CONNECTION: &str = "C:\\Data\\Quantities.xlsx!Sheet1";
@@ -202,7 +202,7 @@ fn data_map_block(dxf: &str) -> &str {
 #[test]
 fn dxf_2004_data_map_items_have_no_value_end() {
     let mut document = read_dxf(&link_dxf());
-    document.version = acadrust::types::DxfVersion::AC1018;
+    document.version = snipe_acadrust::types::DxfVersion::AC1018;
     let dxf = write_dxf(&document);
     let block = data_map_block(&dxf);
     assert_eq!(block.matches("DATAMAP_VALUE").count(), 3, "{block}");
@@ -227,7 +227,7 @@ fn dxf_2004_data_map_items_have_no_value_end() {
 fn dxf_2004_data_map_without_value_end_reads_every_item() {
     const DATE_2004: &str = "0102030405060708";
     let mut document = read_dxf(&link_dxf());
-    document.version = acadrust::types::DxfVersion::AC1018;
+    document.version = snipe_acadrust::types::DxfVersion::AC1018;
     let dxf = write_dxf(&document);
     let eol = if dxf.contains("\r\n") { "\r\n" } else { "\n" };
     let begin = dxf.find("DATAMAP_BEGIN").expect("DATAMAP_BEGIN") + "DATAMAP_BEGIN".len();

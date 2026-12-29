@@ -5,10 +5,10 @@
 //! when the optional group 42 is missing, so a diagonal pair of origins on a
 //! horizontal or vertical dimension read back with the wrong measurement.
 
-use acadrust::entities::{Dimension, DimensionLinear};
-use acadrust::io::dxf::DxfReader;
-use acadrust::types::Vector3;
-use acadrust::EntityType;
+use snipe_acadrust::entities::{Dimension, DimensionLinear};
+use snipe_acadrust::io::dxf::DxfReader;
+use snipe_acadrust::types::Vector3;
+use snipe_acadrust::EntityType;
 use std::io::Cursor;
 
 /// A minimal AC1015 DXF holding one rotated DIMENSION as AutoCAD writes it:

@@ -4,9 +4,9 @@
 //! `91 0`, without an error. The writer used to copy the stored count,
 //! which is 0 for a new drawing and stale after records are added or erased.
 
-use acadrust::entities::{EntityType, Wipeout};
-use acadrust::types::{DxfVersion, Handle, Vector3};
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::entities::{EntityType, Wipeout};
+use snipe_acadrust::types::{DxfVersion, Handle, Vector3};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 use std::io::Cursor;
 
 fn write(doc: &CadDocument) -> String {

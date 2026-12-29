@@ -3,10 +3,10 @@
 
 use std::io::Cursor;
 
-use acadrust::objects::{MLineStyle, MLineStyleElement, ObjectType};
-use acadrust::tables::LineType;
-use acadrust::types::{Color, DxfVersion};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::objects::{MLineStyle, MLineStyleElement, ObjectType};
+use snipe_acadrust::tables::LineType;
+use snipe_acadrust::types::{Color, DxfVersion};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 #[test]
 fn byblock_element_linetype_survives_dwg() {

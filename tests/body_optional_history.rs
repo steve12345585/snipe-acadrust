@@ -1,9 +1,9 @@
-use acadrust::entities::UnknownEntity;
-use acadrust::io::dwg::dwg_reference_type::DwgReferenceType;
-use acadrust::io::dwg::dwg_stream_writers::DwgMergedWriter;
-use acadrust::io::dwg::DwgVersion;
-use acadrust::types::Transparency;
-use acadrust::{CadDocument, Color, DwgReader, DwgWriter, DxfVersion, EntityType, Handle};
+use snipe_acadrust::entities::UnknownEntity;
+use snipe_acadrust::io::dwg::dwg_reference_type::DwgReferenceType;
+use snipe_acadrust::io::dwg::dwg_stream_writers::DwgMergedWriter;
+use snipe_acadrust::io::dwg::DwgVersion;
+use snipe_acadrust::types::Transparency;
+use snipe_acadrust::{CadDocument, Color, DwgReader, DwgWriter, DxfVersion, EntityType, Handle};
 use std::io::Cursor;
 
 // Assemble a small BODY independently of the production BODY writer. Native

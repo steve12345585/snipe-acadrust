@@ -8,11 +8,11 @@
 //! to run without the bound, where they fail on the stroke count.
 #![cfg(feature = "render")]
 
-use acadrust::entities::{Circle, EntityType, Line, XLine};
-use acadrust::render::{compile, CompileOptions};
-use acadrust::tables::{LineType, LineTypeElement};
-use acadrust::types::Vector3;
-use acadrust::CadDocument;
+use snipe_acadrust::entities::{Circle, EntityType, Line, XLine};
+use snipe_acadrust::render::{compile, CompileOptions};
+use snipe_acadrust::tables::{LineType, LineTypeElement};
+use snipe_acadrust::types::Vector3;
+use snipe_acadrust::CadDocument;
 
 /// Dash 1, gap 1 (period 2) at `LTSCALE` = `ltscale`.
 fn dashed_doc(ltscale: f64) -> CadDocument {

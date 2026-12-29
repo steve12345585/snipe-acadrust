@@ -4,8 +4,8 @@
 //! reader had kept from the source file, so every DXF read and write of a
 //! TrueType style doubled it.
 
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DxfReader, DxfWriter};
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter};
 use std::io::Cursor;
 
 fn write(doc: &CadDocument) -> String {

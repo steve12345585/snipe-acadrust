@@ -5,12 +5,12 @@
 //! wrote the handle, and the reader parsed only the hex form, so AutoCAD's
 //! own files read with a null block.
 
-use acadrust::objects::{
+use snipe_acadrust::objects::{
     DimContext, DimSubtype, ObjectContextData, ObjectContextKind, ObjectType, Scale,
 };
-use acadrust::tables::BlockRecord;
-use acadrust::types::{DxfVersion, Vector2, Vector3};
-use acadrust::{CadDocument, DxfReader, DxfWriter, Handle};
+use snipe_acadrust::tables::BlockRecord;
+use snipe_acadrust::types::{DxfVersion, Vector2, Vector3};
+use snipe_acadrust::{CadDocument, DxfReader, DxfWriter, Handle};
 use std::io::Cursor;
 
 fn document() -> (CadDocument, Handle, Handle) {

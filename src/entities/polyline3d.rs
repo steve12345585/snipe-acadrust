@@ -181,8 +181,8 @@ impl Default for Vertex3DPolyline {
 ///
 /// # Example
 /// ```ignore
-/// use acadrust::entities::Polyline3D;
-/// use acadrust::types::Vector3;
+/// use snipe_acadrust::entities::Polyline3D;
+/// use snipe_acadrust::types::Vector3;
 ///
 /// let mut polyline = Polyline3D::new();
 /// polyline.add_vertex(Vector3::new(0.0, 0.0, 0.0));

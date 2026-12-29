@@ -12,8 +12,8 @@
 //! the `BL 1, BL 1` head), so the chain from this record to points stops
 //! at the edge id — pinned as refused, not silently dropped.
 
-use acadrust::classes::arch::ArchEntityData;
-use acadrust::types::{DxfVersion, Handle};
+use snipe_acadrust::classes::arch::ArchEntityData;
+use snipe_acadrust::types::{DxfVersion, Handle};
 
 /// The application's auto feature line "Feature 1" (creator
 /// "Administrator", layer C-TOPO-GRAD-FLIN), handle 0x12f8, owner 0x1f;
@@ -48,7 +48,7 @@ fn record(dxf: &str) -> ArchEntityData {
     ArchEntityData {
         dxf_name: dxf.to_string(),
         cpp_class_name: "AeccDbAutoFeatureLine".to_string(),
-        kind: acadrust::classes::arch::ArchKind::Other,
+        kind: snipe_acadrust::classes::arch::ArchKind::Other,
         profiles: Vec::new(),
         dwg_type_code: 897,
         dwg_handle_bits: 132,
@@ -107,7 +107,7 @@ const CORRIDOR_CONTAINER: &str = "650084c1aa2f812a481d20320300200010083a0a808014
 
 #[test]
 fn the_corridor_site_container_s_count_form_edges_head_reads() {
-    let mut o = acadrust::classes::arch::ArchObject::new(
+    let mut o = snipe_acadrust::classes::arch::ArchObject::new(
         "AECC_FEATURE_STYLE",
         Handle::new(0x1306),
         Handle::new(0x1305),
@@ -136,16 +136,16 @@ fn the_corridor_site_container_s_count_form_edges_head_reads() {
 /// the live PIs bit for bit.
 #[test]
 fn the_corridor_feature_line_s_vertices_are_the_container_edge_s_nodes() {
-    let mut doc = acadrust::CadDocument::new();
-    let mut common = acadrust::entities::EntityCommon::default();
+    let mut doc = snipe_acadrust::CadDocument::new();
+    let mut common = snipe_acadrust::entities::EntityCommon::default();
     common.handle = doc.allocate_handle();
     let fl = doc
-        .add_entity(acadrust::entities::EntityType::Extended(Box::new(acadrust::entities::ExtendedEntity {
+        .add_entity(snipe_acadrust::entities::EntityType::Extended(Box::new(snipe_acadrust::entities::ExtendedEntity {
             common,
-            data: acadrust::entities::ExtendedEntityData::Arch(record("AECC_AUTO_FEATURE_LINE")),
+            data: snipe_acadrust::entities::ExtendedEntityData::Arch(record("AECC_AUTO_FEATURE_LINE")),
         })))
         .expect("the auto feature line entity");
-    let mut o = acadrust::classes::arch::ArchObject::new(
+    let mut o = snipe_acadrust::classes::arch::ArchObject::new(
         "AECC_FEATURE_STYLE",
         Handle::new(0x1306),
         Handle::new(0x1305),
@@ -156,9 +156,9 @@ fn the_corridor_feature_line_s_vertices_are_the_container_edge_s_nodes() {
             .collect(),
     );
     o.raw_dwg_handle_bits = 75;
-    doc.objects.insert(Handle::new(0x1306), acadrust::objects::ObjectType::Arch(o));
+    doc.objects.insert(Handle::new(0x1306), snipe_acadrust::objects::ObjectType::Arch(o));
 
-    let verts = acadrust::classes::civil::auto_feature_line_vertices(&doc, fl)
+    let verts = snipe_acadrust::classes::civil::auto_feature_line_vertices(&doc, fl)
         .expect("the corridor feature line's vertices via its container edge");
     let expected: [( (f64, f64, f64), f64); 5] = [
         ((5291.483859234955, 4902.347749042325, 627.7777376193553), 0.0),
@@ -180,26 +180,26 @@ fn the_corridor_feature_line_s_vertices_are_the_container_edge_s_nodes() {
 /// `None` — never a guess.
 #[test]
 fn the_vertices_read_refuses_without_the_container_or_the_class() {
-    let mut doc = acadrust::CadDocument::new();
-    let mut common = acadrust::entities::EntityCommon::default();
+    let mut doc = snipe_acadrust::CadDocument::new();
+    let mut common = snipe_acadrust::entities::EntityCommon::default();
     common.handle = doc.allocate_handle();
     let fl = doc
-        .add_entity(acadrust::entities::EntityType::Extended(Box::new(acadrust::entities::ExtendedEntity {
+        .add_entity(snipe_acadrust::entities::EntityType::Extended(Box::new(snipe_acadrust::entities::ExtendedEntity {
             common,
-            data: acadrust::entities::ExtendedEntityData::Arch(record("AECC_AUTO_FEATURE_LINE")),
+            data: snipe_acadrust::entities::ExtendedEntityData::Arch(record("AECC_AUTO_FEATURE_LINE")),
         })))
         .expect("the auto feature line entity");
-    assert!(acadrust::classes::civil::auto_feature_line_vertices(&doc, fl).is_none());
+    assert!(snipe_acadrust::classes::civil::auto_feature_line_vertices(&doc, fl).is_none());
 
-    let mut common = acadrust::entities::EntityCommon::default();
+    let mut common = snipe_acadrust::entities::EntityCommon::default();
     common.handle = doc.allocate_handle();
     let not_auto = doc
-        .add_entity(acadrust::entities::EntityType::Extended(Box::new(acadrust::entities::ExtendedEntity {
+        .add_entity(snipe_acadrust::entities::EntityType::Extended(Box::new(snipe_acadrust::entities::ExtendedEntity {
             common,
-            data: acadrust::entities::ExtendedEntityData::Arch(record("AECC_FEATURE_LINE")),
+            data: snipe_acadrust::entities::ExtendedEntityData::Arch(record("AECC_FEATURE_LINE")),
         })))
         .expect("the regular feature line entity");
-    let mut o = acadrust::classes::arch::ArchObject::new(
+    let mut o = snipe_acadrust::classes::arch::ArchObject::new(
         "AECC_FEATURE_STYLE",
         Handle::new(0x1306),
         Handle::new(0x1305),
@@ -210,15 +210,15 @@ fn the_vertices_read_refuses_without_the_container_or_the_class() {
             .collect(),
     );
     o.raw_dwg_handle_bits = 75;
-    doc.objects.insert(Handle::new(0x1306), acadrust::objects::ObjectType::Arch(o));
-    assert!(acadrust::classes::civil::auto_feature_line_vertices(&doc, not_auto).is_none());
+    doc.objects.insert(Handle::new(0x1306), snipe_acadrust::objects::ObjectType::Arch(o));
+    assert!(snipe_acadrust::classes::civil::auto_feature_line_vertices(&doc, not_auto).is_none());
 }
 
 /// A container edge id the record does not name refuses: the single slot
 /// must carry the referencing line's own edge id.
 #[test]
 fn the_corridor_edge_read_refuses_another_edge_id() {
-    let mut o = acadrust::classes::arch::ArchObject::new(
+    let mut o = snipe_acadrust::classes::arch::ArchObject::new(
         "AECC_FEATURE_STYLE",
         Handle::new(0x1306),
         Handle::new(0x1305),

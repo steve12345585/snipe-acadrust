@@ -8,11 +8,11 @@
 //! band number. The reader refuses a record that stores any other form;
 //! the drawing carries none.
 
-use acadrust::classes::civil::SectionDataBandGroup;
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::io::dwg::DwgReader;
+use snipe_acadrust::classes::civil::SectionDataBandGroup;
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::io::dwg::DwgReader;
 
-fn oracle() -> Option<acadrust::CadDocument> {
+fn oracle() -> Option<snipe_acadrust::CadDocument> {
     let dir = std::env::var_os("ACADRUST_CIVIL_TUTORIALS_DIR")?;
     let path = std::path::Path::new(&dir).join("Sections-Project-Objects.dwg");
     if !path.exists() {
@@ -21,7 +21,7 @@ fn oracle() -> Option<acadrust::CadDocument> {
     Some(DwgReader::from_file(&path).unwrap().read().unwrap())
 }
 
-fn groups(doc: &acadrust::CadDocument) -> Vec<SectionDataBandGroup> {
+fn groups(doc: &snipe_acadrust::CadDocument) -> Vec<SectionDataBandGroup> {
     doc.entities()
         .filter_map(|e| match e {
             EntityType::Extended(x) => match &x.data {
@@ -43,12 +43,12 @@ fn the_drawing_data_bands_read_by_their_fields() {
         assert_eq!(g.labels.len(), 61);
         // The band's edges: the start mark, then the offsets, then the
         // end mark; the offsets step 10 over the full width, 0 unlabeled.
-        assert_eq!(g.labels[0].keys[0], (0x0302_C108, acadrust::classes::civil::BandKeyValue::Byte(1)));
-        assert_eq!(g.labels[60].keys[0], (0x0302_C109, acadrust::classes::civil::BandKeyValue::Byte(1)));
+        assert_eq!(g.labels[0].keys[0], (0x0302_C108, snipe_acadrust::classes::civil::BandKeyValue::Byte(1)));
+        assert_eq!(g.labels[60].keys[0], (0x0302_C109, snipe_acadrust::classes::civil::BandKeyValue::Byte(1)));
         assert_eq!(g.offsets(), offsets);
         // The offset-0 label between the negative and positive offsets:
         // the band number alone, run 0xA003, its one key id.
-        assert_eq!(g.labels[30].keys, vec![(0x0101_5013, acadrust::classes::civil::BandKeyValue::Long(1))]);
+        assert_eq!(g.labels[30].keys, vec![(0x0101_5013, snipe_acadrust::classes::civil::BandKeyValue::Long(1))]);
         assert_eq!(g.labels[30].run, 0xA003);
         assert_eq!(g.labels[30].ids, vec![0x0101_5013]);
         assert!(g.labels.iter().enumerate().all(|(i, l)| i == 30 || (l.run == 0xA001 && l.ids == [0x0101_5013, 0x0202_C012, 0x0302_C108, 0x0302_C109])));

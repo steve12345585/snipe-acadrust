@@ -1,12 +1,12 @@
 use std::io::Cursor;
 
-use acadrust::objects::{
+use snipe_acadrust::objects::{
     AssocArrayActionBody, AssocArrayItem, AssocArrayModifyActionBody, AssocDimensionAssociation,
     AssociativeData, AssociativeObject, ObjectType, PlaceHolder,
 };
-use acadrust::tables::TextStyle;
-use acadrust::types::{DxfVersion, Handle};
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
+use snipe_acadrust::tables::TextStyle;
+use snipe_acadrust::types::{DxfVersion, Handle};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfWriter};
 
 fn dwg_roundtrip(document: &CadDocument) -> CadDocument {
     DwgReader::from_stream(Cursor::new(DwgWriter::write_to_vec(document).unwrap()))

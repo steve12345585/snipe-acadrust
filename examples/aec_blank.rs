@@ -1,11 +1,11 @@
-use acadrust::classes::arch::{window_size, NumberRole};
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::DwgReader;
+use snipe_acadrust::classes::arch::{window_size, NumberRole};
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::DwgReader;
 
 fn window_numbers(path: &str) -> Vec<(i64, f64)> {
-    use acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
-    use acadrust::io::dwg::DwgVersion;
-    use acadrust::types::DxfVersion;
+    use snipe_acadrust::io::dwg::dwg_stream_readers::bit_reader::DwgBitReader;
+    use snipe_acadrust::io::dwg::DwgVersion;
+    use snipe_acadrust::types::DxfVersion;
     let doc = DwgReader::from_file(path).unwrap().read().unwrap();
     for entity in doc.entities() {
         let EntityType::Extended(entity) = entity else {
@@ -75,8 +75,8 @@ fn diff_windows() {
 }
 
 fn variants() -> Result<(), Box<dyn std::error::Error>> {
-    use acadrust::DwgWriter;
-    let doc = acadrust::classes::arch::window(1200.0, 1500.0, None)?;
+    use snipe_acadrust::DwgWriter;
+    let doc = snipe_acadrust::classes::arch::window(1200.0, 1500.0, None)?;
     DwgWriter::write_to_file(r"C:\Users\Hakan\AppData\Local\Temp\window-fixed.dwg", &doc)?;
     println!("wrote window-fixed");
     Ok(())
@@ -109,12 +109,12 @@ fn main() {
             let ExtendedEntityData::Arch(data) = &entity.data else {
                 return None;
             };
-            (data.kind == acadrust::classes::arch::ArchKind::Wall).then_some(entity.common.handle)
+            (data.kind == snipe_acadrust::classes::arch::ArchKind::Wall).then_some(entity.common.handle)
         });
         if let Some(wall) = wall {
             println!(
                 "  anchored {:?}",
-                acadrust::classes::arch::entities_anchored_to(&doc, wall)
+                snipe_acadrust::classes::arch::entities_anchored_to(&doc, wall)
             );
         }
         for entity in doc.entities() {
@@ -134,16 +134,16 @@ fn main() {
             if data.dxf_name == "AEC_WINDOW" {
                 for (index, part) in data.preview.iter().enumerate() {
                     match part {
-                        acadrust::classes::arch::PreviewRecord::Polyline(points) => {
+                        snipe_acadrust::classes::arch::PreviewRecord::Polyline(points) => {
                             println!("    preview {index} polyline {}", points.len());
                         }
-                        acadrust::classes::arch::PreviewRecord::Text(text) => {
+                        snipe_acadrust::classes::arch::PreviewRecord::Text(text) => {
                             println!("    preview {index} text {text}");
                         }
-                        acadrust::classes::arch::PreviewRecord::FillOff => {
+                        snipe_acadrust::classes::arch::PreviewRecord::FillOff => {
                             println!("    preview {index} filloff");
                         }
-                        acadrust::classes::arch::PreviewRecord::Other(kind) => {
+                        snipe_acadrust::classes::arch::PreviewRecord::Other(kind) => {
                             println!("    preview {index} other {kind}");
                         }
                     }

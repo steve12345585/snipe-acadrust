@@ -9,13 +9,13 @@
 //! 10 bits, `BL n`, then n fixed-tangent records (the design entity
 //! grammar) chained end to start — n records, n + 1 points.
 
-use acadrust::classes::civil::Pvi;
-use acadrust::entities::{EntityType, ExtendedEntityData};
-use acadrust::DwgReader;
+use snipe_acadrust::classes::civil::Pvi;
+use snipe_acadrust::entities::{EntityType, ExtendedEntityData};
+use snipe_acadrust::DwgReader;
 
 /// A drawing from the application's tutorials folder
 /// (`ACADRUST_CIVIL_TUTORIALS_DIR`).
-fn app_drawing(name: &str) -> Option<acadrust::CadDocument> {
+fn app_drawing(name: &str) -> Option<snipe_acadrust::CadDocument> {
     let dir = std::env::var_os("ACADRUST_CIVIL_TUTORIALS_DIR")?;
     let path = std::path::Path::new(&dir).join(name);
     if !path.exists() {
@@ -32,7 +32,7 @@ struct ProfileRow {
     pvis: usize,
 }
 
-fn profiles(doc: &acadrust::CadDocument) -> Vec<ProfileRow> {
+fn profiles(doc: &snipe_acadrust::CadDocument) -> Vec<ProfileRow> {
     let mut out = Vec::new();
     for e in doc.entities() {
         let EntityType::Extended(x) = e else { continue };

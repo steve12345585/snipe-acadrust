@@ -15,7 +15,7 @@
 //! formats millimetres, Z up, with their unit field set where they have one.
 //!
 //! ```rust,ignore
-//! use acadrust::io::interchange::{read_file, write_file, ReadOptions};
+//! use snipe_acadrust::io::interchange::{read_file, write_file, ReadOptions};
 //! let scene = read_file("cabinet.fbx", &ReadOptions::default())?;
 //! write_file(&scene, "cabinet.glb")?;
 //! ```

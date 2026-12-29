@@ -1,10 +1,10 @@
 use std::io::Cursor;
 
-use acadrust::entities::{EntityType, LwPolyline, LwVertex};
-use acadrust::tables::linetype::LineTypeComplexContent;
-use acadrust::tables::{LineType, LineTypeComplexData, LineTypeElement};
-use acadrust::types::{DxfVersion, Vector2};
-use acadrust::{CadDocument, DwgReader, DwgWriter};
+use snipe_acadrust::entities::{EntityType, LwPolyline, LwVertex};
+use snipe_acadrust::tables::linetype::LineTypeComplexContent;
+use snipe_acadrust::tables::{LineType, LineTypeComplexData, LineTypeElement};
+use snipe_acadrust::types::{DxfVersion, Vector2};
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter};
 
 /// A drawing keeps a nonfinite bulge and a shape segment without a style as
 /// stored; the read reports both instead of looking clean (acadrust #139, #141).

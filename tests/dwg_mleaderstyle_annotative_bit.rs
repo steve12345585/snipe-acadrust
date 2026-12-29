@@ -8,9 +8,9 @@
 
 use std::io::Cursor;
 
-use acadrust::objects::{MultiLeaderStyle, ObjectType};
-use acadrust::types::DxfVersion;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader};
+use snipe_acadrust::objects::{MultiLeaderStyle, ObjectType};
+use snipe_acadrust::types::DxfVersion;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader};
 
 const DWG: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),

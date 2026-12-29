@@ -3,8 +3,8 @@
 //! layout in another program leaves the dictionary's entry pointing at an
 //! erased object.
 
-use acadrust::objects::ObjectType;
-use acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfVersion, DxfWriter, Handle};
+use snipe_acadrust::objects::ObjectType;
+use snipe_acadrust::{CadDocument, DwgReader, DwgWriter, DxfReader, DxfVersion, DxfWriter, Handle};
 use std::io::Cursor;
 
 fn reactors(doc: &CadDocument, name: &str) -> (Handle, Vec<Handle>) {

@@ -16,7 +16,7 @@
 //! The table here is built in code and written by the DWG writer, which
 //! stores the groups one after another, each in its type's form.
 
-use acadrust::{
+use snipe_acadrust::{
     objects::{
         BlockPropertiesTable, BlockPropertiesTableField as Field,
         BlockPropertiesTableValue as Value, DynamicBlockData, DynamicBlockObject, ObjectType,
